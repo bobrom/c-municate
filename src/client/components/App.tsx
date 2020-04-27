@@ -111,13 +111,13 @@ export default class App extends React.PureComponent<AppProps, AppState> {
             onRemoveStream={this.props.removeStream}
           />
         </Side>
-        <Side className={chatVisibleClassName} top zIndex={1}>
+        {/* <Side className={chatVisibleClassName} top zIndex={1}>
           <Notifications
             dismiss={dismissNotification}
             notifications={notifications}
           />
           <Media />
-        </Side>
+        </Side> */}
         <Chat
           messages={messages}
           nicknames={nicknames}

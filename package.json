@@ -10,6 +10,8 @@
   },
   "scripts": {
     "start": "node lib/index.js",
+    "start:test": "ts-node src/index.ts",
+    "start:wtest": "yarn js:watch && yarn css:watch && yarn start:test",
     "start:server": "nodemon -e ts,tsx --ignore src/client -x ts-node src/index.ts",
     "start:watch": "chastifol [ npm run js:watch ] [ npm run css:watch ] [ npm run start:server ]",
     "prepublishOnly": "npm run build",
@@ -49,12 +51,14 @@
   "author": "Jerko Steiner",
   "license": "MIT",
   "dependencies": {
+    "@types/react-router-dom": "^5.1.5",
     "debug": "^4.1.1",
     "ejs": "^3.0.1",
     "express": "^4.17.1",
     "ioredis": "^4.16.0",
     "js-yaml": "^3.13.1",
     "lodash": "^4.17.15",
+    "react-router-dom": "^5.1.2",
     "socket.io": "^2.3.0",
     "socket.io-redis": "^5.2.0",
     "uuid": "^7.0.2"

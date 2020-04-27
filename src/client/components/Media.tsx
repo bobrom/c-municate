@@ -8,8 +8,8 @@ import { info, warning, error } from '../actions/NotifyActions'
 import { ME, DialState, DIAL_STATE_HUNG_UP } from '../constants'
 import { dial } from '../actions/CallActions'
 import { setNickname } from '../actions/NicknameActions'
-
-export type MediaProps = MediaState & {
+import { withRouter,RouteComponentProps,StaticContext } from "react-router";
+interface MediaProps extends RouteComponentProps<any>,MediaState{
   dial: typeof dial
   dialState: DialState
   visible: boolean
@@ -48,11 +48,11 @@ const mapDispatchToProps = {
 
 const c = connect(mapStateToProps, mapDispatchToProps)
 
-export class MediaForm extends React.PureComponent<MediaProps> {
+class MediaForm extends React.Component<MediaProps> {
   componentDidMount() {
     this.props.enumerateDevices()
   }
-  handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  handleSubmit = async (event:any) => {
     event.preventDefault()
     const { props } = this
     const { audio, video } = props
@@ -64,6 +64,8 @@ export class MediaForm extends React.PureComponent<MediaProps> {
 
     props.logInfo('Dialling...')
     try {
+      const { match, location, history } = this.props;
+      history.push("/room/1")
       await props.dial()
     } catch (err) {
       props.logError('Error dialling: {0}', err)
@@ -95,7 +97,7 @@ export class MediaForm extends React.PureComponent<MediaProps> {
     const audioId = JSON.stringify(props.audio)
 
     return (
-      <form className='media' onSubmit={this.handleSubmit}>
+      <form className='media'>
         <input
           required
           name='nickname'
@@ -137,6 +139,8 @@ export class MediaForm extends React.PureComponent<MediaProps> {
   }
 }
 
+const MediaFormWithRouter = withRouter(MediaForm);
+
 export interface AutoplayProps {
   play: () => void
 }
@@ -167,7 +171,7 @@ export const Media = c(React.memo(function Media(props: MediaProps) {
         )}
       </Alerts>
 
-      <MediaForm {...props} />
+      <MediaFormWithRouter {...props} />
     </div>
   )
 }))
@@ -191,15 +195,15 @@ function Options(props: OptionsProps) {
       <option value={props.default}>Default {label}</option>
       {
         props.devices
-        .filter(device => device.type === props.type)
-        .map(device =>
-          <option
-            key={device.id}
-            value={JSON.stringify({deviceId: device.id})}
-          >
-            {device.name || device.type}
-          </option>,
-        )
+          .filter(device => device.type === props.type)
+          .map(device =>
+            <option
+              key={device.id}
+              value={JSON.stringify({ deviceId: device.id })}
+            >
+              {device.name || device.type}
+            </option>,
+          )
       }
     </React.Fragment>
   )

@@ -2,9 +2,10 @@ import { GetAsyncAction, makeAction } from '../async'
 import { DIAL, HANG_UP, SOCKET_EVENT_USERS } from '../constants'
 import socket from '../socket'
 import store, { ThunkResult } from '../store'
-import { callId, userId } from '../window'
+import { userId } from '../window'
 import * as NotifyActions from './NotifyActions'
 import * as SocketActions from './SocketActions'
+import { v4 } from 'uuid'
 
 export interface InitAction {
   type: 'INIT'
@@ -37,7 +38,7 @@ export const dial = makeAction(
   () => new Promise<void>((resolve, reject) => {
     SocketActions.handshake({
       socket,
-      roomName: callId,
+      roomName: v4(),
       userId,
       store,
     })

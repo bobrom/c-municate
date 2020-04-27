@@ -16,7 +16,7 @@ html, body {
 }
 
 body {
-  background-color: $color-bg;
+  // background-color: $color-bg;
   color: $color-fg;
   margin: 0;
   font-family: $font-sans-serif;
@@ -35,7 +35,7 @@ footer {
 }
 
 body.call {
-  background-image: url('../res/peer-calls.svg');
+  // background-image: url('../res/peer-calls.svg');
   background-size: 200px;
   background-position: 50% 50%;
   background-repeat: no-repeat;
