@@ -9,7 +9,9 @@ import { ME, DialState, DIAL_STATE_HUNG_UP } from '../constants'
 import { dial } from '../actions/CallActions'
 import { setNickname } from '../actions/NicknameActions'
 import { withRouter,RouteComponentProps,StaticContext } from "react-router";
-interface MediaProps extends RouteComponentProps<any>,MediaState{
+
+// Type whatever you expect in 'this.props.match.params.*'
+type MediaProps = MediaState & {
   dial: typeof dial
   dialState: DialState
   visible: boolean
@@ -24,6 +26,8 @@ interface MediaProps extends RouteComponentProps<any>,MediaState{
   onSetNickname: typeof setNickname
   nickname?: string
 }
+
+type IProps = RouteComponentProps<any> & MediaState & MediaProps
 
 function mapStateToProps(state: State) {
   return {
@@ -48,7 +52,7 @@ const mapDispatchToProps = {
 
 const c = connect(mapStateToProps, mapDispatchToProps)
 
-class MediaForm extends React.Component<MediaProps> {
+class MediaForm extends React.Component<IProps> {
   componentDidMount() {
     this.props.enumerateDevices()
   }
@@ -139,7 +143,7 @@ class MediaForm extends React.Component<MediaProps> {
   }
 }
 
-const MediaFormWithRouter = withRouter(MediaForm);
+const MediaFormWithRouter = withRouter<IProps,any>(MediaForm);
 
 export interface AutoplayProps {
   play: () => void
