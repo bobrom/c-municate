@@ -9,6 +9,7 @@ import { ME, DialState, DIAL_STATE_HUNG_UP } from '../constants'
 import { dial } from '../actions/CallActions'
 import { setNickname } from '../actions/NicknameActions'
 import { withRouter,RouteComponentProps,StaticContext } from "react-router";
+import { Button, Form } from 'react-bootstrap';
 
 // Type whatever you expect in 'this.props.match.params.*'
 type MediaProps = MediaState & {
