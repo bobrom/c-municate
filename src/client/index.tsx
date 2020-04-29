@@ -19,12 +19,8 @@ const component = (
     <Router>
       <Switch>
         <Route exact path="/" component={Home}>
-          {/* <div>
-            <Link to="/room/1">About</Link>
-          </div> */}
         </Route>
         <Route path="/room/:roomId" component={App}>
-          {/* <App /> */}
         </Route>
       </Switch>
     </Router>

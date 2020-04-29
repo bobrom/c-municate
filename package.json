@@ -11,7 +11,7 @@
   "scripts": {
     "start": "node lib/index.js",
     "start:test": "ts-node src/index.ts",
-    "start:wtest": "yarn js:watch && yarn css:watch && yarn start:test",
+    "start:wtest": "yarn js:watch & yarn start:server",
     "start:server": "nodemon -e ts,tsx --ignore src/client -x ts-node src/index.ts",
     "start:watch": "chastifol [ npm run js:watch ] [ npm run css:watch ] [ npm run start:server ]",
     "prepublishOnly": "npm run build",

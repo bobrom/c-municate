@@ -1,108 +1,39 @@
-import classnames from 'classnames'
-import forEach from 'lodash/forEach'
-import keyBy from 'lodash/keyBy'
-import React from 'react'
-import Peer from 'simple-peer'
-import { hangUp } from '../actions/CallActions'
-import { Message } from '../actions/ChatActions'
-import { getDesktopStream } from '../actions/MediaActions'
-import { dismissNotification, Notification } from '../actions/NotifyActions'
-import { Message as MessageType } from '../actions/PeerActions'
-import { MinimizeTogglePayload, removeStream } from '../actions/StreamActions'
-import * as constants from '../constants'
-import { Nicknames } from '../reducers/nicknames'
-import { StreamsState } from '../reducers/streams'
-import { WindowStates } from '../reducers/windowStates'
-import Chat from './Chat'
-import { Media } from './Media'
-import Notifications from './Notifications'
-import { Side } from './Side'
-import Toolbar from './Toolbar'
-import Videos from './Videos'
+import React, { FunctionComponent, useState, useEffect } from 'react'
+import { CreateRoomFormModal } from './CreateRoomFormModal'
+import { Button, Col, Row, Container } from 'react-bootstrap';
+
 
 export interface AppProps {
-  dialState: constants.DialState
-  dismissNotification: typeof dismissNotification
   init: () => void
-  nicknames: Nicknames
-  notifications: Record<string, Notification>
-  messages: Message[]
-  messagesCount: number
-  peers: Record<string, Peer.Instance>
-  play: () => void
-  sendMessage: (message: MessageType) => void
-  streams: StreamsState
-  getDesktopStream: typeof getDesktopStream
-  removeStream: typeof removeStream
-  onSendFile: (file: File) => void
-  windowStates: WindowStates
-  minimizeToggle: (payload: MinimizeTogglePayload) => void
-  hangUp: typeof hangUp
 }
 
-export interface AppState {
-  chatVisible: boolean
-}
+export const Home: FunctionComponent<AppProps> = ({
+  init
+}) => {
+  const [showModal, setShowModal] = useState(false)
 
-export default class App extends React.PureComponent<AppProps, AppState> {
-  state: AppState = {
-    chatVisible: false,
-  }
-  handleShowChat = () => {
-    this.setState({
-      chatVisible: true,
-    })
-  }
-  handleHideChat = () => {
-    this.setState({
-      chatVisible: false,
-    })
-  }
-  handleToggleChat = () => {
-    return this.state.chatVisible
-      ? this.handleHideChat()
-      : this.handleShowChat()
-  }
-  componentDidMount () {
-    const { init } = this.props
+  useEffect(() => {
     init()
-  }
-  onHangup = () => {
-    const localStreams = this.getLocalStreams()
-    forEach(localStreams, s => {
-      this.props.removeStream(constants.ME, s.stream)
-    })
-    this.props.hangUp()
-  }
-  getLocalStreams() {
-    const ls = this.props.streams[constants.ME]
-    return ls ? keyBy(ls.streams, 'type') : {}
-  }
-  render () {
-    const {
-      dismissNotification,
-      notifications,
-      nicknames,
-      messages,
-      messagesCount,
-      onSendFile,
-      sendMessage,
-    } = this.props
+  }, [])
 
-    const chatVisibleClassName = classnames({
-      'chat-visible': this.state.chatVisible,
-    })
-
-    const localStreams = this.getLocalStreams()
-
-    return (
-      <div className="app">
-          <Notifications
-            dismiss={dismissNotification}
-            notifications={notifications}
-          />
-          <Media />
-      </div>
-    )
-  }
+  return (<Container>
+    <Row>
+      <Col>
+        <h1 className="display-1  text-center">C-COMUNICATE</h1>
+        <h1 className="display-4 text-center">Description</h1>
+      </Col>
+    </Row>
+    <Row>
+      <Col>
+        <Button variant="primary" type="submit" onClick={() => { setShowModal(true) }}>
+          Create Room
+  </Button>
+      </Col>
+    </Row>
+    <CreateRoomFormModal
+      show={showModal}
+      onHide={() => { setShowModal(false) }}
+    />
+  </Container>
+  )
 }

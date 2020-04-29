@@ -64,8 +64,7 @@ export default class App extends React.PureComponent<AppProps, AppState> {
       : this.handleShowChat()
   }
   componentDidMount () {
-    const { init } = this.props
-    init()
+    // const { init } = this.props //TODO в HOME тоже init()
   }
   onHangup = () => {
     const localStreams = this.getLocalStreams()

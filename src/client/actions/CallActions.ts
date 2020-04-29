@@ -27,6 +27,9 @@ export const init = (): ThunkResult<Promise<void>> => async dispatch => {
       dispatch(initialize())
       resolve()
     })
+    socket.on('rooms', (rooms) => {
+      console.log('rooms', rooms) //TODO добавить в redux
+    })
     socket.on('disconnect', () => {
       dispatch(NotifyActions.error('Server socket disconnected'))
     })
@@ -46,6 +49,14 @@ export const dial = makeAction(
     setTimeout(reject, 10000, new Error('Dial timed out!'))
   }),
 )
+
+export const createRoom = (room: any) => {//TODO разобраться как организовать со статусами запросов через makeAction
+  console.log('createRoom')
+  socket.emit('createRoom', room)
+  socket.once('roomCreated',(room)=>{
+console.log('roomCreated', room)
+  })
+}
 
 export type HangUpAction = {
   type: 'HANG_UP'

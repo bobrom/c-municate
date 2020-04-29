@@ -2,6 +2,9 @@
 import _debug from 'debug'
 import { ServerSocket, TypedIO } from '../shared'
 import { Store } from './store'
+import { v4 } from 'uuid'
+
+const rooms:any={}
 
 const debug = _debug('peercalls:socket')
 
@@ -58,7 +61,17 @@ export default function handleSocket(
     })
   })
 
-  async function getUsers (room: string) {
+  socket.on('createRoom', async payload => {
+    console.log('createRoom')
+//TODO проверка на существование такого названия комнаты
+    const roomId=v4()
+    rooms[roomId]={...payload,createTime:new Date().getTime()}
+    console.log('rooms %o', rooms)
+    socket.emit('roomCreated',{roomId})
+    io.sockets.emit('rooms',rooms)
+  })
+
+  async function getUsers(room: string) {
     const socketIds = await getClientsInRoom(room)
     const userIds = await stores.userIdBySocketId.getMany(socketIds)
     return socketIds.map((socketId, i) => ({

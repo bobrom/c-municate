@@ -24,6 +24,9 @@ export interface SocketEvent {
   connect: undefined
   disconnect: undefined
   ready: Ready
+  createRoom:any
+  roomCreated:any
+  rooms:any
 }
 
 export type ServerSocket =
