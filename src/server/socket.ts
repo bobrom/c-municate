@@ -70,6 +70,10 @@ export default function handleSocket(
     socket.emit('roomCreated',{roomId})
     io.sockets.emit('rooms',rooms)
   })
+//TODO сделать обычный гет запрос после переноса rooms в базу
+  socket.on('getRooms', async payload => {
+    socket.emit('rooms',rooms)
+  })
 
   async function getUsers(room: string) {
     const socketIds = await getClientsInRoom(room)

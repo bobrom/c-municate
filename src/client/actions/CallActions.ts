@@ -6,6 +6,7 @@ import { userId } from '../window'
 import * as NotifyActions from './NotifyActions'
 import * as SocketActions from './SocketActions'
 import { v4 } from 'uuid'
+import {setRooms} from '../reducers/rooms'
 
 export interface InitAction {
   type: 'INIT'
@@ -28,11 +29,12 @@ export const init = (): ThunkResult<Promise<void>> => async dispatch => {
       resolve()
     })
     socket.on('rooms', (rooms) => {
-      console.log('rooms', rooms) //TODO добавить в redux
+      store.dispatch(setRooms(rooms))
     })
     socket.on('disconnect', () => {
       dispatch(NotifyActions.error('Server socket disconnected'))
     })
+    socket.emit('getRooms', {})
   })
 }
 

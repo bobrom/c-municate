@@ -8,8 +8,7 @@ import { info, warning, error } from '../actions/NotifyActions'
 import { ME, DialState, DIAL_STATE_HUNG_UP } from '../constants'
 import { dial } from '../actions/CallActions'
 import { setNickname } from '../actions/NicknameActions'
-import { withRouter,RouteComponentProps,StaticContext } from "react-router";
-import { Button, Form } from 'react-bootstrap';
+import { withRouter,RouteComponentProps } from "react-router";
 
 // Type whatever you expect in 'this.props.match.params.*'
 type MediaProps = MediaState & {
@@ -70,7 +69,7 @@ class MediaForm extends React.Component<IProps> {
     props.logInfo('Dialling...')
     try {
       const { match, location, history } = this.props;
-      history.push("/room/1")
+      // history.push("/room/1")
       await props.dial()
     } catch (err) {
       props.logError('Error dialling: {0}', err)
@@ -136,7 +135,7 @@ class MediaForm extends React.Component<IProps> {
           />
         </select>
 
-        <button type='submit'>
+        <button type='submit' onClick={this.handleSubmit}>
           Join Call
         </button>
       </form>

@@ -27,6 +27,7 @@ export interface SocketEvent {
   createRoom:any
   roomCreated:any
   rooms:any
+  getRooms:any
 }
 
 export type ServerSocket =
