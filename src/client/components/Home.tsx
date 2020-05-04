@@ -33,10 +33,6 @@ export const Home: FunctionComponent<AppProps> = ({
         </Button>
       </Col>
     </Row>
-    <CreateRoomFormModal
-      show={showModal}
-      onHide={() => { setShowModal(false) }}
-    />
     <Row>
       <Col>
         <ListRoom
@@ -44,6 +40,10 @@ export const Home: FunctionComponent<AppProps> = ({
         />
       </Col>
     </Row>
+    <CreateRoomFormModal
+      show={showModal}
+      onHide={() => { setShowModal(false) }}
+    />
   </Container>
   )
 }
