@@ -11,7 +11,7 @@ export const baseUrl = valueOf('baseUrl')!
 // export const callId = valueOf('callId')!
 export const userId = valueOf('userId')!
 export const iceServers = JSON.parse(valueOf('iceServers')!)
-export const nickname = "testNick";//valueOf('nickname')!
+// export const nickname = "testNick";//valueOf('nickname')!
 
 export const MediaStream = window.MediaStream
 export const MediaStreamTrack = window.MediaStreamTrack

@@ -1,6 +1,8 @@
 import React from 'react'
 import { NicknameMessage } from '../actions/PeerActions'
-import { nickname } from '../window'
+import {useSelector} from 'react-redux'
+import { State } from '../store'
+import * as constants from '../constants'
 
 export interface NicknameProps {
   value: string
@@ -30,6 +32,7 @@ interface EditableNicknameProps {
 const MemoEditableNickname = React.memo(EditableNickname)
 
 function EditableNickname(props: EditableNicknameProps) {
+  const nickname:string=useSelector((state: State) => state.nicknames[constants.ME]) as string;
 
   const [value, setValue] = React.useState(props.value)
   const handleChange =
