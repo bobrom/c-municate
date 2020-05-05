@@ -1,12 +1,20 @@
 import { GetAsyncAction, makeAction } from '../async'
-import { DIAL, HANG_UP, SOCKET_EVENT_USERS } from '../constants'
+import {
+  DIAL,
+  HANG_UP,
+  SOCKET_EVENT_USERS,
+  SOCKET_EVENT_ROOMS,
+  SOCKET_EVENT_GET_ROOMS,
+  SOCKET_EVENT_CREATE_ROOM,
+  SOCKET_EVENT_ROOM_CREATED,
+} from '../constants'
 import socket from '../socket'
 import store, { ThunkResult } from '../store'
 import { userId } from '../window'
 import * as NotifyActions from './NotifyActions'
 import * as SocketActions from './SocketActions'
 import { v4 } from 'uuid'
-import {setRooms} from '../reducers/rooms'
+import { setRooms } from '../reducers/rooms'
 
 export interface InitAction {
   type: 'INIT'
@@ -33,13 +41,13 @@ export const init = (): ThunkResult<Promise<void>> => async dispatch => {
       dispatch(initialize())
       resolve()
     })
-    socket.on('rooms', (rooms) => {
+    socket.on(SOCKET_EVENT_ROOMS, (rooms) => {
       store.dispatch(setRooms(rooms))
     })
     socket.on('disconnect', () => {
       dispatch(NotifyActions.error('Server socket disconnected'))
     })
-    socket.emit('getRooms', {})
+    socket.emit(SOCKET_EVENT_GET_ROOMS, {})
   })
 }
 
@@ -58,10 +66,9 @@ export const dial = makeAction(
 )
 
 export const createRoom = (room: any) => {//TODO разобраться как организовать со статусами запросов через makeAction
-  console.log('createRoom')
-  socket.emit('createRoom', room)
-  socket.once('roomCreated',(room)=>{
-console.log('roomCreated', room)
+  socket.emit(SOCKET_EVENT_CREATE_ROOM, room)
+  socket.once(SOCKET_EVENT_ROOM_CREATED, (room) => {
+    console.log('roomCreated', room)
   })
 }
 
