@@ -1,30 +1,42 @@
 import '@babel/polyfill'
 import 'webrtc-adapter'
-import App from './containers/App'
+import { Room } from './components/Room'
 import Home from './containers/Home'
+import { init } from './actions/CallActions'
 
-import React from 'react'
+
+import React, { useEffect } from 'react'
 import ReactDOM from 'react-dom'
 import store from './store'
-import { Provider } from 'react-redux'
+import { Provider, useDispatch } from 'react-redux'
 import {
   BrowserRouter as Router,
   Switch,
-  Route,
-  Link
+  Route
 } from "react-router-dom";
+
+const App = () => {
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(init());
+  }, []);
+
+  return (
+    <Switch>
+      <Route exact path="/" component={Home}>
+      </Route>
+      <Route path="/room/:roomId" component={Room}>
+      </Route>
+    </Switch>
+  )
+}
 
 const component = (
   <Provider store={store}>
     <Router>
-      <Switch>
-        <Route exact path="/" component={Home}>
-        </Route>
-        <Route path="/room/:roomId" component={App}>
-        </Route>
-      </Switch>
+      <App />
     </Router>
-
   </Provider >
 )
 
