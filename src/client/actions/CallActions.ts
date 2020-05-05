@@ -17,6 +17,11 @@ interface InitializeAction {
   type: 'INIT'
 }
 
+interface DialActionProps {
+  roomId: string
+  userName: string
+}
+
 const initialize = (): InitializeAction => ({
   type: 'INIT',
 })
@@ -40,10 +45,10 @@ export const init = (): ThunkResult<Promise<void>> => async dispatch => {
 
 export const dial = makeAction(
   DIAL,
-  () => new Promise<void>((resolve, reject) => {
+  ({ roomId, userName }: DialActionProps) => new Promise<void>((resolve, reject) => {
     SocketActions.handshake({
       socket,
-      roomName: v4(),
+      roomName: roomId,
       userId,
       store,
     })
