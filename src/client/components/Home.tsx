@@ -5,19 +5,13 @@ import { ListRoom } from './ListRoom'
 
 
 export interface AppProps {
-  init: () => void
   rooms: any
 }
 
 export const Home: FunctionComponent<AppProps> = ({
-  init,
   rooms
 }) => {
   const [showModal, setShowModal] = useState(false)
-  console.log('component rooms', rooms)
-  useEffect(() => {
-    init()
-  }, [])
 
   return (<Container>
     <Row>
