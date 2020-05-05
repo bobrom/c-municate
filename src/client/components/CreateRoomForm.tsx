@@ -10,6 +10,7 @@ type MediaProps = {
   logInfo: typeof info
   logWarning: typeof warning
   logError: typeof error
+  onCloseModal:()=>void
 }
 
 type IProps = RouteComponentProps<any> & MediaProps
@@ -38,6 +39,7 @@ class CreateRoomFormComponent extends React.Component<IProps, any> {
         title:this.state.title,
         description:this.state.description
       });
+      props.onCloseModal()
     } catch (err) {
       props.logError('Error dialling: {0}', err)
     }

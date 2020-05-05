@@ -1,8 +1,8 @@
 import React from 'react'
 import { CreateRoomForm } from './CreateRoomForm'
-import { Button, Col, Row, Container,Modal } from 'react-bootstrap';
+import { Button, Col, Row, Container, Modal } from 'react-bootstrap';
 
-export const CreateRoomFormModal = (props: any)=> {
+export const CreateRoomFormModal = (props: any) => {
   return (
     <Modal
       {...props}
@@ -16,13 +16,15 @@ export const CreateRoomFormModal = (props: any)=> {
         </Modal.Title>
       </Modal.Header>
       <Modal.Body>
-      <Container>
-      <Row>
-        <Col>
-          <CreateRoomForm />
-        </Col>
-      </Row>
-      </Container>
+        <Container>
+          <Row>
+            <Col>
+              <CreateRoomForm
+                onCloseModal={props.onHide}
+              />
+            </Col>
+          </Row>
+        </Container>
       </Modal.Body>
       <Modal.Footer>
         <Button onClick={props.onHide}>Close</Button>

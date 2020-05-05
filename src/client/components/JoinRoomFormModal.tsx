@@ -10,7 +10,7 @@ export const JoinRoomFormModal = (props: any) => {
       aria-labelledby="contained-modal-title-vcenter"
       centered
     >
-      <Modal.Header closeButton>
+      <Modal.Header closeButton onHide={()=>{}}>
         <Modal.Title id="contained-modal-title-vcenter">
           Join Room
         </Modal.Title>
@@ -21,14 +21,15 @@ export const JoinRoomFormModal = (props: any) => {
             <Col>
               <JoinRoomForm
                 roomId={props.roomId}
+                onCloseModal={props.onHide}
               />
             </Col>
           </Row>
         </Container>
       </Modal.Body>
-      <Modal.Footer>
+      {/* <Modal.Footer>
         <Button onClick={props.onHide}>Close</Button>
-      </Modal.Footer>
+      </Modal.Footer> */}
     </Modal>
   )
 }

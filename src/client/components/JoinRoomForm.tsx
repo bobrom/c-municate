@@ -25,6 +25,7 @@ type MediaProps = {
   onSetNickname: typeof setNickname
   nickname?: string
   roomId:string
+  onCloseModal:()=>void
 }
 
 type IProps = RouteComponentProps<any> & MediaProps
@@ -58,6 +59,7 @@ class JoinRoomFormComponent extends React.Component<IProps, any> {
         userId: ME,
       })
       await props.dial({roomId:props.roomId,userName:state.name})
+      props.onCloseModal()
     } catch (err) {
       props.logError('Error dialling: {0}', err)
     }
