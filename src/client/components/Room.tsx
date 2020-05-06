@@ -10,19 +10,18 @@ export const Room: FunctionComponent<RoomProps> = ({ }) => {
   const [showModal, setShowModal] = useState(true)
 
   let { roomId } = useParams();
-  return (
-    <Col>
-      <Row>
-        <Col>
-          <h1 className="display-1  text-center">C-COMUNICATE</h1>
-        </Col>
-      </Row>
-      <JoinRoomFormModal
-        show={showModal}
-        onHide={() => { setShowModal(false) }}
-        roomId={roomId}
-      />
-      <App />
-    </Col>
+  return (<Container fluid>
+    <Row>
+      <Col>
+        <h1 className="display-1  text-center">C-COMUNICATE</h1>
+      </Col>
+    </Row>
+    <JoinRoomFormModal
+      show={showModal}
+      onHide={() => { setShowModal(false) }}
+      roomId={roomId}
+    />
+    <App/>
+  </Container>
   )
 }
