@@ -15,6 +15,7 @@ import * as NotifyActions from './NotifyActions'
 import * as SocketActions from './SocketActions'
 import { v4 } from 'uuid'
 import { setRooms } from '../reducers/rooms'
+import { history } from '../history'
 
 export interface InitAction {
   type: 'INIT'
@@ -69,6 +70,7 @@ export const createRoom = (room: any) => {//TODO разобраться как �
   socket.emit(SOCKET_EVENT_CREATE_ROOM, room)
   socket.once(SOCKET_EVENT_ROOM_CREATED, (room) => {
     console.log('roomCreated', room)
+    history.push(`/room/${room.roomId}`)
   })
 }
 
