@@ -10,10 +10,11 @@ import ReactDOM from 'react-dom'
 import store from './store'
 import { Provider, useDispatch } from 'react-redux'
 import {
-  BrowserRouter as Router,
+  Router,
   Switch,
   Route
 } from "react-router-dom";
+import { history } from "./history";
 
 const App = () => {
   const dispatch = useDispatch();
@@ -34,7 +35,7 @@ const App = () => {
 
 const component = (
   <Provider store={store}>
-    <Router>
+    <Router history={history}>
       <App />
     </Router>
   </Provider >
