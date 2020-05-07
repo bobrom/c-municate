@@ -19,6 +19,7 @@ import Notifications from './Notifications'
 import { Side } from './Side'
 import Toolbar from './Toolbar'
 import Videos from './Videos'
+import { history } from '../history'
 
 export interface AppProps {
   dialState: constants.DialState
@@ -72,6 +73,7 @@ export default class App extends React.PureComponent<AppProps, AppState> {
       this.props.removeStream(constants.ME, s.stream)
     })
     this.props.hangUp()
+    history.push(`/`)
   }
   getLocalStreams() {
     const ls = this.props.streams[constants.ME]
