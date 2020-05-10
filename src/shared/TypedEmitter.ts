@@ -1,4 +1,4 @@
-type Callback<A> = (a: A) => void
+export type Callback<A> = (a: A,fn:(props:any)=>void) => void
 
 // eslint-disable-next-line
 type Events = Record<string | symbol, any>
