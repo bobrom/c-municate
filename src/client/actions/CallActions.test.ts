@@ -44,7 +44,7 @@ describe('CallActions', () => {
 
     it('dispatches init action when connected', async () => {
       const promise = callActions.init()
-      socket.emit('connect', undefined)
+      socket.emit('connect', undefined,()=>{})
       await promise
       expect(store.getState().allActions.slice(1)).toEqual([{
         type: constants.NOTIFY,
