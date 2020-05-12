@@ -26,7 +26,7 @@ npm run start:watch
 ## Building Docker Image
 
 ```bash
-docker build . -t c-municate .
+docker build -t c-municate .
 docker run --rm -it -p 3000:3000 c-municate:latest
 ```
 
