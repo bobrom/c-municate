@@ -94,6 +94,9 @@ export function handshake (options: HandshakeOptions) {
   socket.emit(constants.SOCKET_EVENT_READY, {
     room: roomName,
     userId,
+  },
+  (props?:any)=>{
+    // console.log("") //TODO callback проверки на уникальность имени
   })
 }
 

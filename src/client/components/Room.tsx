@@ -1,15 +1,42 @@
-import React, { FunctionComponent, useState } from 'react'
+import React, { FunctionComponent, useState, useEffect } from 'react'
 import { JoinRoomFormModal } from './JoinRoomFormModal'
 import { Col, Row, Container } from 'react-bootstrap';
 import App from '../containers/App'
 import { useParams } from "react-router-dom";
+import socket from '../socket'
 
 export interface RoomProps { }
 
 export const Room: FunctionComponent<RoomProps> = ({ }) => {
   const [showModal, setShowModal] = useState(true)
+  const [roomIsExist, setRoomIsExist] = useState(false)
+  const [pending, setPending] = useState(true)
 
   let { roomId } = useParams();
+
+  useEffect(() => {
+    socket.emit("checkRoom", {roomId:roomId}, (roomIsExist:any):void=>{
+      setRoomIsExist(roomIsExist)
+      setPending(false)
+    })
+  }, []);
+
+  if (!roomIsExist) {
+    return (<Container fluid> 
+      <Row>
+        <Col>
+          <h1 className="display-1  text-center">C-COMUNICATE</h1>
+          {pending
+          ? <h1 className="display-4  text-center">Подключение ...</h1>
+          : <h1 className="display-4  text-center">Комната не существует или была покинута всеми участниками.</h1>
+          }
+        </Col>
+      </Row>
+    </Container>
+    )
+  }
+
+
   return (<Container fluid>
     <Row>
       <Col>
