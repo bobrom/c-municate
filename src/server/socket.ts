@@ -40,7 +40,7 @@ export default function handleSocket(
     }
   })
 
-  socket.on('ready', async payload => {
+  socket.on('ready', async (payload,fn?) => {
     const { userId, room } = payload
     debug('ready: %s, room: %s', userId, room)
     // no need to leave rooms because there will be only one room for the
@@ -49,6 +49,13 @@ export default function handleSocket(
       stores.socketIdByUserId.set(userId, socket.id),
       stores.userIdBySocketId.set(socket.id, userId),
     ])
+
+    if (!rooms[room]) {
+      console.log('room not find')
+      fn();
+      return;
+    }
+
     socket.join(room)
 
     const users = await getUsers(room)
@@ -70,6 +77,20 @@ export default function handleSocket(
     socket.emit('roomCreated',{roomId})
     io.sockets.emit('rooms',rooms)
   })
+
+  socket.on('checkRoom', async (payload,fn?) => {
+    const { roomId } = payload
+    // no need to leave rooms because there will be only one room for the
+    // duration of the socket connection
+
+    if (!!rooms[roomId]) {
+      fn(true);
+      return;
+    } else {
+      fn(false);
+    }
+  })
+
 //TODO сделать обычный гет запрос после переноса rooms в базу
   socket.on('getRooms', async payload => {
     socket.emit('rooms',rooms)
