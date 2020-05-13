@@ -7,7 +7,7 @@ import Peer, { SignalData } from 'simple-peer'
 import forEach from 'lodash/forEach'
 import _debug from 'debug'
 import { iceServers } from '../window'
-import { Dispatch, GetState } from '../store'
+import { Dispatch, GetState } from '../redux/store'
 import { ClientSocket } from '../socket'
 import { getNickname } from '../nickname'
 

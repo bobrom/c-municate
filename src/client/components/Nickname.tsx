@@ -1,7 +1,7 @@
 import React from 'react'
 import { NicknameMessage } from '../actions/PeerActions'
 import {useSelector} from 'react-redux'
-import { State } from '../store'
+import { State } from '../redux/store'
 import * as constants from '../constants'
 
 export interface NicknameProps {

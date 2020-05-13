@@ -3,7 +3,7 @@ import React from 'react'
 import screenfull from 'screenfull'
 import { removeStream } from '../actions/StreamActions'
 import { getDesktopStream } from '../actions/MediaActions'
-import { StreamWithURL } from '../reducers/streams'
+import { StreamWithURL } from '../redux/reducers/streams'
 import { ME, DIAL_STATE_IN_CALL, DialState } from '../constants'
 
 const hidden = {

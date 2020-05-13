@@ -9,12 +9,12 @@ import {
   SOCKET_EVENT_ROOM_CREATED,
 } from '../constants'
 import socket from '../socket'
-import store, { ThunkResult } from '../store'
+import store, { ThunkResult } from '../redux/store'
 import { userId } from '../window'
 import * as NotifyActions from './NotifyActions'
 import * as SocketActions from './SocketActions'
 import { v4 } from 'uuid'
-import { setRooms } from '../reducers/rooms'
+import { setRooms } from '../redux/reducers/rooms'
 import { history } from '../history'
 
 export interface InitAction {

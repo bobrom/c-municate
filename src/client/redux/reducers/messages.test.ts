@@ -1,4 +1,4 @@
-import * as ChatActions from '../actions/ChatActions'
+import * as ChatActions from '../../actions/ChatActions'
 import messages from './messages'
 
 describe('reducers/messages', () => {

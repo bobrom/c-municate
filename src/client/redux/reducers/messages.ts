@@ -1,6 +1,6 @@
-import * as constants from '../constants'
-import { Message, MessageAddAction } from '../actions/ChatActions'
-import { NotificationAddAction } from '../actions/NotifyActions'
+import * as constants from '../../constants'
+import { Message, MessageAddAction } from '../../actions/ChatActions'
+import { NotificationAddAction } from '../../actions/NotifyActions'
 
 export interface MessagesState {
   list: Message[]

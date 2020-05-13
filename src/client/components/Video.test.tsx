@@ -5,9 +5,9 @@ import TestUtils from 'react-dom/test-utils'
 import Video, { VideoProps } from './Video'
 import { MediaStream } from '../window'
 import { STREAM_TYPE_CAMERA } from '../constants'
-import { StreamWithURL } from '../reducers/streams'
+import { StreamWithURL } from '../redux/reducers/streams'
 import { NicknameMessage } from '../actions/PeerActions'
-import { WindowState } from '../reducers/windowStates'
+import { WindowState } from '../redux/reducers/windowStates'
 import { MinimizeTogglePayload } from '../actions/StreamActions'
 
 describe('components/Video', () => {

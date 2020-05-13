@@ -7,7 +7,7 @@ import { dial, createRoom } from '../actions/CallActions'
 import { withRouter, RouteComponentProps } from "react-router";
 import { Button, Form } from 'react-bootstrap';
 import { ME, DialState, DIAL_STATE_HUNG_UP } from '../constants'
-import { State } from '../store'
+import { State } from '../redux/store'
 
 // Type whatever you expect in 'this.props.match.params.*'
 type MediaProps = {

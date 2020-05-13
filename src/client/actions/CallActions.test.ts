@@ -7,8 +7,8 @@ import * as SocketActions from './SocketActions'
 import * as constants from '../constants'
 import socket from '../socket'
 import { bindActionCreators, createStore, AnyAction, combineReducers, applyMiddleware } from 'redux'
-import reducers from '../reducers'
-import { middlewares } from '../middlewares'
+import reducers from '../redux/reducers'
+import { middlewares } from '../redux/middlewares'
 
 jest.useFakeTimers()
 

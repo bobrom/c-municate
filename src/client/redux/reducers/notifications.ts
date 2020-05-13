@@ -1,6 +1,6 @@
-import * as constants from '../constants'
-import { error, Notification, NotificationActionType } from '../actions/NotifyActions'
-import { isRejectedAction } from '../async'
+import * as constants from '../../constants'
+import { error, Notification, NotificationActionType } from '../../actions/NotifyActions'
+import { isRejectedAction } from '../../async'
 import { AnyAction } from 'redux'
 
 export type NotificationState = Record<string, Notification>

@@ -1,11 +1,11 @@
 import _debug from 'debug'
 import forEach from 'lodash/forEach'
 import omit from 'lodash/omit'
-import { HangUpAction } from '../actions/CallActions'
-import { MediaStreamAction } from '../actions/MediaActions'
-import { AddStreamAction, AddStreamTrackAction, RemoveStreamAction, RemoveStreamTrackAction, StreamAction, StreamType } from '../actions/StreamActions'
-import { HANG_UP, MEDIA_STREAM, STREAM_ADD, STREAM_REMOVE, STREAM_TRACK_ADD, STREAM_TRACK_REMOVE } from '../constants'
-import { createObjectURL, revokeObjectURL } from '../window'
+import { HangUpAction } from '../../actions/CallActions'
+import { MediaStreamAction } from '../../actions/MediaActions'
+import { AddStreamAction, AddStreamTrackAction, RemoveStreamAction, RemoveStreamTrackAction, StreamAction, StreamType } from '../../actions/StreamActions'
+import { HANG_UP, MEDIA_STREAM, STREAM_ADD, STREAM_REMOVE, STREAM_TRACK_ADD, STREAM_TRACK_REMOVE } from '../../constants'
+import { createObjectURL, revokeObjectURL } from '../../window'
 
 const debug = _debug('peercalls')
 const defaultState = Object.freeze({})

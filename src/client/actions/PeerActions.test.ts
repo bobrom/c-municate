@@ -5,7 +5,7 @@ jest.useFakeTimers()
 import * as PeerActions from './PeerActions'
 import Peer from 'simple-peer'
 import { EventEmitter } from 'events'
-import { createStore, Store, GetState } from '../store'
+import { createStore, Store, GetState } from '../redux/store'
 import { Dispatch } from 'redux'
 import { ClientSocket } from '../socket'
 import { PEERCALLS, PEER_EVENT_DATA, ME, HANG_UP } from '../constants'

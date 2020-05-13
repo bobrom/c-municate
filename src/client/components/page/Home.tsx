@@ -4,7 +4,7 @@ import {useSelector} from 'react-redux'
 import { CreateRoomFormModal } from '../CreateRoomFormModal'
 import { Button, Col, Row, Container } from 'react-bootstrap';
 import { ListRoom } from '../ListRoom'
-import { State } from '../../store'
+import { State } from '../../redux/store'
 import * as constants from '../../constants'
 
 export interface HomeProps {}

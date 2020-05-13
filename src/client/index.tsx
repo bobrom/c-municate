@@ -7,7 +7,7 @@ import { init } from './actions/CallActions'
 
 import React, { useEffect } from 'react'
 import ReactDOM from 'react-dom'
-import store from './store'
+import store from './redux/store'
 import { Provider, useDispatch } from 'react-redux'
 import {
   Router,

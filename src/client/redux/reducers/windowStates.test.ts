@@ -1,4 +1,4 @@
-import * as StreamActions from '../actions/StreamActions'
+import * as StreamActions from '../../actions/StreamActions'
 import windowStates from './windowStates'
 
 describe('reducers/windowStates', () => {

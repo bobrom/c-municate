@@ -1,12 +1,12 @@
 import React from 'react'
-import { StreamWithURL, StreamsState } from '../reducers/streams'
+import { StreamWithURL, StreamsState } from '../redux/reducers/streams'
 import forEach from 'lodash/forEach'
 import { ME } from '../constants'
 import { getNickname } from '../nickname'
 import Video from './Video'
-import { Nicknames } from '../reducers/nicknames'
+import { Nicknames } from '../redux/reducers/nicknames'
 import { NicknameMessage } from '../actions/PeerActions'
-import { getStreamKey, WindowStates, WindowState } from '../reducers/windowStates'
+import { getStreamKey, WindowStates, WindowState } from '../redux/reducers/windowStates'
 import { MinimizeTogglePayload } from '../actions/StreamActions'
 
 export interface VideosProps {
