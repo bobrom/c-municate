@@ -1,17 +1,18 @@
 import React, { FunctionComponent, useState, useEffect } from 'react'
-import { CreateRoomFormModal } from './CreateRoomFormModal'
+import {useSelector} from 'react-redux'
+
+import { CreateRoomFormModal } from '../CreateRoomFormModal'
 import { Button, Col, Row, Container } from 'react-bootstrap';
-import { ListRoom } from './ListRoom'
+import { ListRoom } from '../ListRoom'
+import { State } from '../../store'
+import * as constants from '../../constants'
 
+export interface HomeProps {}
 
-export interface AppProps {
-  rooms: any
-}
-
-export const Home: FunctionComponent<AppProps> = ({
-  rooms
-}) => {
+export const Home: FunctionComponent<HomeProps> = () => {
   const [showModal, setShowModal] = useState(false)
+  const rooms:string=useSelector((state: State) => state.rooms.rooms) as string;
+  
 
   return (<Container>
     <Row>

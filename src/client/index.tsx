@@ -1,7 +1,7 @@
 import '@babel/polyfill'
 import 'webrtc-adapter'
-import { Room } from './components/Room'
-import Home from './containers/Home'
+import { Room } from './components/page/Room'
+import {Home} from './components/page/Home'
 import { init } from './actions/CallActions'
 
 

@@ -1,9 +1,9 @@
 import React, { FunctionComponent, useState, useEffect } from 'react'
-import { JoinRoomFormModal } from './JoinRoomFormModal'
+import { JoinRoomFormModal } from '../JoinRoomFormModal'
 import { Col, Row, Container } from 'react-bootstrap';
-import App from '../containers/App'
+import App from '../App'
 import { useParams } from "react-router-dom";
-import socket from '../socket'
+import socket from '../../socket'
 
 export interface RoomProps { }
 
@@ -27,8 +27,8 @@ export const Room: FunctionComponent<RoomProps> = ({ }) => {
         <Col>
           <h1 className="display-1  text-center">C-COMUNICATE</h1>
           {pending
-          ? <h1 className="display-4  text-center">Подключение ...</h1>
-          : <h1 className="display-4  text-center">Комната не существует или была покинута всеми участниками.</h1>
+          ? <h1 className="display-4  text-center">Connecting ...</h1>
+          : <h1 className="display-4  text-center">The room does not exist or has been abandoned by all participants.</h1>
           }
         </Col>
       </Row>
