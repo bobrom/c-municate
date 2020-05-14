@@ -4,7 +4,7 @@ import { ServerSocket, TypedIO } from '../shared'
 import { Store } from './store'
 import { v4 } from 'uuid'
 
-const rooms:any={}
+const rooms: any = {}
 
 const debug = _debug('peercalls:socket')
 
@@ -40,7 +40,7 @@ export default function handleSocket(
     }
   })
 
-  socket.on('ready', async (payload,fn?) => {
+  socket.on('ready', async (payload, fn?) => {
     const { userId, room } = payload
     debug('ready: %s, room: %s', userId, room)
     // no need to leave rooms because there will be only one room for the
@@ -70,30 +70,39 @@ export default function handleSocket(
 
   socket.on('createRoom', async payload => {
     console.log('createRoom')
-//TODO проверка на существование такого названия комнаты
-    const roomId=v4()
-    rooms[roomId]={...payload,createTime:new Date().getTime()}
+    //TODO проверка на существование такого названия комнаты
+    const roomId = v4()
+    rooms[roomId] = { ...payload, createTime: new Date().getTime() }
     console.log('rooms %o', rooms)
-    socket.emit('roomCreated',{roomId})
-    io.sockets.emit('rooms',rooms)
+    socket.emit('roomCreated', { roomId })
+    io.sockets.emit('rooms', rooms)
   })
 
-  socket.on('checkRoom', async (payload,fn?) => {
+  socket.on('checkRoom', (payload, fn?) => {
     const { roomId } = payload
     // no need to leave rooms because there will be only one room for the
     // duration of the socket connection
 
     if (!!rooms[roomId]) {
       fn(true);
-      return;
     } else {
       fn(false);
     }
   })
 
-//TODO сделать обычный гет запрос после переноса rooms в базу
+  socket.on('checkRoomTitle', (payload, fn?) => {
+    const { title } = payload
+    const titleFree = !Object.values(rooms).some((room: any) => room.title === title)
+    if (titleFree) {
+      fn(true);
+    } else {
+      fn(false);
+    }
+  })
+
+  //TODO сделать обычный гет запрос после переноса rooms в базу
   socket.on('getRooms', async payload => {
-    socket.emit('rooms',rooms)
+    socket.emit('rooms', rooms)
   })
 
   async function getUsers(room: string) {
