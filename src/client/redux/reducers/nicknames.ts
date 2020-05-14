@@ -1,6 +1,6 @@
-import { NICKNAME_SET, PEER_REMOVE, ME } from '../constants'
-import { NicknameActions } from '../actions/NicknameActions'
-import { RemovePeerAction } from '../actions/PeerActions'
+import { NICKNAME_SET, PEER_REMOVE, ME } from '../../constants'
+import { NicknameActions } from '../../actions/NicknameActions'
+import { RemovePeerAction } from '../../actions/PeerActions'
 import omit from 'lodash/omit'
 
 export type Nicknames = Record<string, string | undefined>

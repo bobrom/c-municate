@@ -1,8 +1,8 @@
 jest.mock('../window')
 
-import * as StreamActions from '../actions/StreamActions'
+import * as StreamActions from '../../actions/StreamActions'
 import reducers from './index'
-import { createObjectURL, MediaStream, MediaStreamTrack } from '../window'
+import { createObjectURL, MediaStream, MediaStreamTrack } from '../../window'
 import { applyMiddleware, createStore, Store } from 'redux'
 import { create } from '../middlewares'
 

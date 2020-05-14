@@ -1,4 +1,4 @@
-import { Nicknames } from './reducers/nicknames'
+import { Nicknames } from './redux/reducers/nicknames'
 import { ME } from './constants'
 
 export function getNickname(nicknames: Nicknames, userId: string): string {

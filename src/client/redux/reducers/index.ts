@@ -6,6 +6,8 @@ import media from './media'
 import streams from './streams'
 import nicknames from './nicknames'
 import rooms from './rooms'
+import { reducer as form } from 'redux-form'
+import { reducer as modal } from 'redux-modal'
 import { combineReducers } from 'redux'
 
 export default combineReducers({
@@ -17,4 +19,6 @@ export default combineReducers({
   streams,
   windowStates,
   rooms,
+  form,
+  modal,
 })

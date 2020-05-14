@@ -1,5 +1,5 @@
-import * as constants from '../constants'
-import { MinimizeToggleAction, StreamAction } from '../actions/StreamActions'
+import * as constants from '../../constants'
+import { MinimizeToggleAction, StreamAction } from '../../actions/StreamActions'
 
 export type ActiveState = null | string
 

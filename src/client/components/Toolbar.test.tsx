@@ -5,7 +5,7 @@ import TestUtils from 'react-dom/test-utils'
 import { getDesktopStream } from '../actions/MediaActions'
 import { AddStreamPayload, removeStream } from '../actions/StreamActions'
 import { STREAM_TYPE_CAMERA, STREAM_TYPE_DESKTOP, DIAL_STATE_IN_CALL, DialState } from '../constants'
-import { StreamWithURL } from '../reducers/streams'
+import { StreamWithURL } from '../redux/reducers/streams'
 import { MediaStream } from '../window'
 import Toolbar, { ToolbarProps } from './Toolbar'
 

@@ -2,11 +2,11 @@ import _debug from 'debug'
 import forEach from 'lodash/forEach'
 import omit from 'lodash/omit'
 import Peer from 'simple-peer'
-import { PeerAction } from '../actions/PeerActions'
-import * as constants from '../constants'
-import { MediaStreamAction } from '../actions/MediaActions'
-import { RemoveStreamAction, StreamType } from '../actions/StreamActions'
-import { HangUpAction } from '../actions/CallActions'
+import { PeerAction } from '../../actions/PeerActions'
+import * as constants from '../../constants'
+import { MediaStreamAction } from '../../actions/MediaActions'
+import { RemoveStreamAction, StreamType } from '../../actions/StreamActions'
+import { HangUpAction } from '../../actions/CallActions'
 
 const debug = _debug('peercalls')
 

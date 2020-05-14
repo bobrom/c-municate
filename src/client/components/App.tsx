@@ -3,16 +3,17 @@ import forEach from 'lodash/forEach'
 import keyBy from 'lodash/keyBy'
 import React from 'react'
 import Peer from 'simple-peer'
-import { hangUp } from '../actions/CallActions'
+import { connect } from 'react-redux'
+
 import { Message } from '../actions/ChatActions'
-import { getDesktopStream } from '../actions/MediaActions'
+import { getDesktopStream, play } from '../actions/MediaActions'
 import { dismissNotification, Notification } from '../actions/NotifyActions'
 import { Message as MessageType } from '../actions/PeerActions'
-import { MinimizeTogglePayload, removeStream } from '../actions/StreamActions'
+import { MinimizeTogglePayload, removeStream, minimizeToggle } from '../actions/StreamActions'
 import * as constants from '../constants'
-import { Nicknames } from '../reducers/nicknames'
-import { StreamsState } from '../reducers/streams'
-import { WindowStates } from '../reducers/windowStates'
+import { Nicknames } from '../redux/reducers/nicknames'
+import { StreamsState } from '../redux/reducers/streams'
+import { WindowStates } from '../redux/reducers/windowStates'
 import Chat from './Chat'
 import { Media } from './Media'
 import Notifications from './Notifications'
@@ -20,6 +21,9 @@ import { Side } from './Side'
 import Toolbar from './Toolbar'
 import Videos from './Videos'
 import { history } from '../history'
+import { init, hangUp } from '../actions/CallActions'
+import { sendFile, sendMessage } from '../actions/PeerActions'
+import { State } from '../redux/store'
 
 export interface AppProps {
   dialState: constants.DialState
@@ -45,7 +49,7 @@ export interface AppState {
   chatVisible: boolean
 }
 
-export default class App extends React.PureComponent<AppProps, AppState> {
+class App extends React.PureComponent<AppProps, AppState> {
   state: AppState = {
     chatVisible: false,
   }
@@ -140,3 +144,30 @@ export default class App extends React.PureComponent<AppProps, AppState> {
     )
   }
 }
+
+function mapStateToProps (state: State) {
+  return {
+    dialState: state.media.dialState,
+    streams: state.streams,
+    peers: state.peers,
+    notifications: state.notifications,
+    nicknames: state.nicknames,
+    messages: state.messages.list,
+    messagesCount: state.messages.count,
+    windowStates: state.windowStates,
+  }
+}
+
+const mapDispatchToProps = {
+  hangUp,
+  minimizeToggle,
+  sendMessage,
+  dismissNotification,
+  getDesktopStream,
+  removeStream,
+  init,
+  onSendFile: sendFile,
+  play,
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(App)

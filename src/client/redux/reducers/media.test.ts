@@ -3,10 +3,10 @@ jest.mock('../socket')
 jest.useFakeTimers()
 
 import SimplePeer from 'simple-peer'
-import { dial, hangUp } from '../actions/CallActions'
-import * as MediaActions from '../actions/MediaActions'
-import { DIAL_STATE_DIALLING, DIAL_STATE_HUNG_UP, DIAL_STATE_IN_CALL, HANG_UP, ME, MEDIA_AUDIO_CONSTRAINT_SET, MEDIA_ENUMERATE, MEDIA_STREAM, MEDIA_VIDEO_CONSTRAINT_SET, PEER_ADD, STREAM_TYPE_CAMERA, STREAM_TYPE_DESKTOP } from '../constants'
-import socket from '../socket'
+import { dial, hangUp } from '../../actions/CallActions'
+import * as MediaActions from '../../actions/MediaActions'
+import { DIAL_STATE_DIALLING, DIAL_STATE_HUNG_UP, DIAL_STATE_IN_CALL, HANG_UP, ME, MEDIA_AUDIO_CONSTRAINT_SET, MEDIA_ENUMERATE, MEDIA_STREAM, MEDIA_VIDEO_CONSTRAINT_SET, PEER_ADD, STREAM_TYPE_CAMERA, STREAM_TYPE_DESKTOP } from '../../constants'
+import socket from '../../socket'
 import { createStore, Store } from '../store'
 
 describe('media', () => {

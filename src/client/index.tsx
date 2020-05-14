@@ -1,13 +1,13 @@
 import '@babel/polyfill'
 import 'webrtc-adapter'
-import { Room } from './components/Room'
-import Home from './containers/Home'
+import { Room } from './components/page/Room'
+import {Home} from './components/page/Home'
 import { init } from './actions/CallActions'
 
 
 import React, { useEffect } from 'react'
 import ReactDOM from 'react-dom'
-import store from './store'
+import store from './redux/store'
 import { Provider, useDispatch } from 'react-redux'
 import {
   Router,
