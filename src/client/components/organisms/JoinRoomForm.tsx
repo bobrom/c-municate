@@ -1,8 +1,11 @@
 import React, { FC } from 'react'
 import { Button, Form } from 'react-bootstrap';
 import { Field, reduxForm, InjectedFormProps } from "redux-form";
+import { required, format } from "redux-form-validators";
+
 import { InputField } from "../atom"
 import { joinRoomForm, IJoinRoomFormValues } from "../../redux/forms/joinRoomForm"
+
 
 export type Props = {
   roomId:string;
@@ -11,7 +14,7 @@ export type Props = {
 type IProps = Props & InjectedFormProps<IJoinRoomFormValues, Props>
 
 const JoinRoomFormComponent: FC<IProps> = (props) => {
-  const { handleSubmit } = props
+  const { handleSubmit, error } = props
 
   return (
     <Form>
@@ -21,9 +24,15 @@ const JoinRoomFormComponent: FC<IProps> = (props) => {
         type="text"
         component={InputField}
         placeholder={"Enter your name"}
+        validate={[required({ message: "Field is required" }), format({ with: /^[a-zA-Z0-9-_]+$/g, message: "Invalid characters" })]}
       />
 
-      <Button variant="primary" type="submit" onClick={handleSubmit}>
+      <Button 
+        disabled={!!error}
+        variant="primary" 
+        type="submit" 
+        onClick={handleSubmit}
+      >
         Join Room
         </Button>
     </Form>
