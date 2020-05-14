@@ -57,3 +57,6 @@ export const STREAM_TRACK_REMOVE = 'PEER_STREAM_TRACK_REMOVE'
 
 export const STREAM_TYPE_CAMERA = 'camera'
 export const STREAM_TYPE_DESKTOP = 'desktop'
+
+export const CREATE_ROOM_MODAL = 'CREATE_ROOM_MODAL'
+export const JOIN_ROOM_MODAL = 'JOIN_ROOM_MODAL'

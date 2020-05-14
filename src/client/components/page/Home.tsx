@@ -1,18 +1,18 @@
 import React, { FunctionComponent, useState, useEffect } from 'react'
-import {useSelector} from 'react-redux'
+import { useSelector } from 'react-redux'
 
-import { CreateRoomFormModal } from '../CreateRoomFormModal'
+import { CreateRoomFormModal } from '../organisms'
 import { Button, Col, Row, Container } from 'react-bootstrap';
 import { ListRoom } from '../ListRoom'
 import { State } from '../../redux/store'
-import * as constants from '../../constants'
+import { CREATE_ROOM_MODAL } from '../../constants'
+import { showModal } from '../../actions/ModalActions'
 
-export interface HomeProps {}
+
+export interface HomeProps { }
 
 export const Home: FunctionComponent<HomeProps> = () => {
-  const [showModal, setShowModal] = useState(false)
-  const rooms:string=useSelector((state: State) => state.rooms.rooms) as string;
-  
+  const rooms: string = useSelector((state: State) => state.rooms.rooms) as string;
 
   return (<Container>
     <Row>
@@ -23,7 +23,7 @@ export const Home: FunctionComponent<HomeProps> = () => {
     </Row>
     <Row>
       <Col>
-        <Button variant="primary" type="submit" onClick={() => { setShowModal(true) }}>
+        <Button variant="primary" type="submit" onClick={() => { showModal(CREATE_ROOM_MODAL) }}>
           Create new Room
         </Button>
       </Col>
@@ -35,10 +35,7 @@ export const Home: FunctionComponent<HomeProps> = () => {
         />
       </Col>
     </Row>
-    <CreateRoomFormModal
-      show={showModal}
-      onHide={() => { setShowModal(false) }}
-    />
+    <CreateRoomFormModal />
   </Container>
   )
 }

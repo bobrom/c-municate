@@ -1,16 +1,20 @@
 import React from 'react'
 import { JoinRoomForm } from './JoinRoomForm'
-import { Button, Col, Row, Container, Modal } from 'react-bootstrap';
-import { history } from '../history'
+import { Col, Row, Container, Modal } from 'react-bootstrap';
+import { history } from '../../history'
+import { connectModal } from 'redux-modal'
+import {JOIN_ROOM_MODAL} from '../../constants'
 
-export const JoinRoomFormModal = (props: any) => {
+const JoinRoom = (props: any) => {
+  const { show, handleHide, roomId } = props
+
   return (
     <Modal
-      {...props}
+      show={show}
+      onHide={handleHide}
       size="lg"
       aria-labelledby="contained-modal-title-vcenter"
       centered
-      backdrop={false}
     >
       <Modal.Header closeButton onHide={() => {
         history.push(`/`)
@@ -24,16 +28,14 @@ export const JoinRoomFormModal = (props: any) => {
           <Row>
             <Col>
               <JoinRoomForm
-                roomId={props.roomId}
-                onCloseModal={props.onHide}
+                roomId={roomId}
               />
             </Col>
           </Row>
         </Container>
       </Modal.Body>
-      {/* <Modal.Footer>
-        <Button onClick={props.onHide}>Close</Button>
-      </Modal.Footer> */}
     </Modal>
   )
 }
+
+export const JoinRoomFormModal= connectModal({ name: JOIN_ROOM_MODAL })(JoinRoom)
