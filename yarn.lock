@@ -6797,6 +6797,11 @@ redis@~2.8.0:
     redis-commands "^1.2.0"
     redis-parser "^2.6.0"
 
+redux-form-validators@^3.3.2:
+  version "3.3.2"
+  resolved "https://registry.yarnpkg.com/redux-form-validators/-/redux-form-validators-3.3.2.tgz#63102146bf2e5a4bcbc869fb47b6258703d0206d"
+  integrity sha512-P/gav2nabqcqB3KfsjhSqzEpAnRjs7XP5ejMFeOHTBsekmnpb9qKhVid3xV5lJOnLO57pmKm/2POVoI8j+QmTw==
+
 redux-form@^8.3.5:
   version "8.3.5"
   resolved "https://registry.yarnpkg.com/redux-form/-/redux-form-8.3.5.tgz#937629401d9249ecc557f385818a5095ca5898a8"
