@@ -26,6 +26,12 @@ export const ListRoomComponent: FunctionComponent<IProps> = ({
           <Card.Text>
             <small className="text-muted">{rooms[key].createTime}</small>
           </Card.Text>
+          <Card.Text>
+            <small className="text-muted">{rooms[key].userCount}</small>
+          </Card.Text>
+          <Card.Text>
+            <small className="text-muted">{Object.keys(rooms[key].users).length}</small>
+          </Card.Text>
           <Button
             variant="primary"
             onClick={() => {

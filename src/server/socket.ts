@@ -18,7 +18,11 @@ export default function handleSocket(
   io: TypedIO,
   stores: Stores,
 ) {
+  console.log('connect',socket.id)
+
   socket.once('disconnect', async () => {
+    console.log('disconnect',socket.id)
+
     const userId = await stores.userIdBySocketId.get(socket.id)
     if (userId) {
       await Promise.all([
@@ -58,7 +62,9 @@ export default function handleSocket(
 
     socket.join(room)
 
-    rooms[room].users[userId]={nickname}
+    rooms[room].users[userId]={nickname,joinTime:new Date().getTime()}
+    rooms[room].userCount=rooms[room].userCount+1
+
     io.sockets.emit('rooms', rooms)
     
     const users = await getUsers(room)
@@ -71,9 +77,23 @@ export default function handleSocket(
     })
   })
 
+  socket.on('leaveRoom', async (payload, fn?) => {
+    const { userId, roomId } = payload
+
+    console.log('leaveRoom roomId',roomId)
+
+    socket.leave(roomId)
+
+    let users=rooms[roomId].users
+    delete users[userId]
+    rooms[roomId].users=users
+    
+    io.sockets.emit('rooms', rooms)
+  })
+
   socket.on('createRoom', (payload, fn?) => {
     const roomId = v4()
-    rooms[roomId] = { ...payload, createTime: new Date().getTime(), users:{} }
+    rooms[roomId] = { ...payload, createTime: new Date().getTime(), users:{}, userCount:0 }
     
     fn(roomId)
     io.sockets.emit('rooms', rooms)

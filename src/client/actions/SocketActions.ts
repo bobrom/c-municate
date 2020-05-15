@@ -96,9 +96,6 @@ export function handshake (options: HandshakeOptions) {
     room: roomName,
     userId,
     nickname,
-  },
-  (props?:any)=>{
-    // console.log("") //TODO callback проверки на уникальность имени
   })
 }
 

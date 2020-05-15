@@ -16,6 +16,8 @@ import { v4 } from 'uuid'
 import { setRooms } from '../redux/reducers/rooms'
 import { history } from '../history'
 
+let currentRoomId=''
+
 export interface InitAction {
   type: 'INIT'
   payload: Promise<void>
@@ -54,6 +56,7 @@ export const init = (): ThunkResult<Promise<void>> => async dispatch => {
 export const dial = makeAction(
   DIAL,
   ({ roomId, nickname }: DialActionProps) => new Promise<void>((resolve, reject) => {
+    currentRoomId=roomId
     SocketActions.handshake({
       socket,
       roomName: roomId,
@@ -79,6 +82,9 @@ export type HangUpAction = {
 
 export const hangUp = (): HangUpAction => {
   SocketActions.removeEventListeners(socket)
+  socket.emit('leaveRoom', { userId, roomId:currentRoomId }, ()=>{
+    console.log('leaveRoom')
+  })
   return {
     type: HANG_UP,
   }
