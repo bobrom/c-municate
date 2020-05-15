@@ -6,7 +6,6 @@ import {
   SOCKET_EVENT_ROOMS,
   SOCKET_EVENT_GET_ROOMS,
   SOCKET_EVENT_CREATE_ROOM,
-  SOCKET_EVENT_ROOM_CREATED,
 } from '../constants'
 import socket from '../socket'
 import store, { ThunkResult } from '../redux/store'
@@ -67,10 +66,9 @@ export const dial = makeAction(
 )
 
 export const createRoom = (room: any) => {//TODO разобраться как организовать со статусами запросов через makeAction
-  socket.emit(SOCKET_EVENT_CREATE_ROOM, room)
-  socket.once(SOCKET_EVENT_ROOM_CREATED, (room) => {
+  socket.emit(SOCKET_EVENT_CREATE_ROOM, room, (roomId:string)=>{
     console.log('roomCreated', room)
-    history.push(`/room/${room.roomId}`)
+    history.push(`/room/${roomId}`)
   })
 }
 

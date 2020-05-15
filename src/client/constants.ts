@@ -48,7 +48,6 @@ export const SOCKET_EVENT_USERS = 'users'
 export const SOCKET_EVENT_ROOMS = 'rooms'
 export const SOCKET_EVENT_GET_ROOMS = 'getRooms'
 export const SOCKET_EVENT_CREATE_ROOM = 'createRoom'
-export const SOCKET_EVENT_ROOM_CREATED = 'roomCreated'
 
 export const STREAM_ADD = 'PEER_STREAM_ADD'
 export const STREAM_REMOVE = 'PEER_STREAM_REMOVE'

@@ -68,13 +68,11 @@ export default function handleSocket(
     })
   })
 
-  socket.on('createRoom', async payload => {
-    console.log('createRoom')
-    //TODO проверка на существование такого названия комнаты
+  socket.on('createRoom', (payload, fn?) => {
     const roomId = v4()
-    rooms[roomId] = { ...payload, createTime: new Date().getTime() }
-    console.log('rooms %o', rooms)
-    socket.emit('roomCreated', { roomId })
+    rooms[roomId] = { ...payload, createTime: new Date().getTime(), users:{} }
+    
+    fn(roomId)
     io.sockets.emit('rooms', rooms)
   })
 
