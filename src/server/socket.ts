@@ -41,7 +41,7 @@ export default function handleSocket(
   })
 
   socket.on('ready', async (payload, fn?) => {
-    const { userId, room } = payload
+    const { userId, room, nickname } = payload
     debug('ready: %s, room: %s', userId, room)
     // no need to leave rooms because there will be only one room for the
     // duration of the socket connection
@@ -58,6 +58,9 @@ export default function handleSocket(
 
     socket.join(room)
 
+    rooms[room].users[userId]={nickname}
+    io.sockets.emit('rooms', rooms)
+    
     const users = await getUsers(room)
 
     debug('ready: %s, room: %s, users: %o', userId, room, users)
@@ -68,13 +71,11 @@ export default function handleSocket(
     })
   })
 
-  socket.on('createRoom', async payload => {
-    console.log('createRoom')
-    //TODO проверка на существование такого названия комнаты
+  socket.on('createRoom', (payload, fn?) => {
     const roomId = v4()
-    rooms[roomId] = { ...payload, createTime: new Date().getTime() }
-    console.log('rooms %o', rooms)
-    socket.emit('roomCreated', { roomId })
+    rooms[roomId] = { ...payload, createTime: new Date().getTime(), users:{} }
+    
+    fn(roomId)
     io.sockets.emit('rooms', rooms)
   })
 
@@ -94,6 +95,16 @@ export default function handleSocket(
     const { title } = payload
     const titleFree = !Object.values(rooms).some((room: any) => room.title === title)
     if (titleFree) {
+      fn(true);
+    } else {
+      fn(false);
+    }
+  })
+
+  socket.on('checkRoomNickname', (payload, fn?) => {
+    const { nickname, roomId } = payload
+    const nicknameFree = !Object.values(rooms[roomId].users).some((user: any) => user.nickname === nickname)
+    if (nicknameFree) {
       fn(true);
     } else {
       fn(false);

@@ -11,7 +11,7 @@ type Props = {}
 type IProps = Props & InjectedFormProps<ICreateRoomFormValues, Props>
 
 const CreateRoomFormComponent: FC<IProps> = (props) => {
-  const { handleSubmit, submitting, error } = props
+  const { handleSubmit, submitting, invalid } = props
 
   console.log("props", props)
   return (
@@ -36,7 +36,7 @@ const CreateRoomFormComponent: FC<IProps> = (props) => {
         variant="primary"
         type="submit"
         onClick={handleSubmit}
-        disabled={!!error || submitting}
+        disabled={invalid || submitting}
       >
         Create Room
         </Button>

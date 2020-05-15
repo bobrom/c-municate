@@ -68,7 +68,7 @@ class MediaForm extends React.Component<IProps> {
 
     props.logInfo('Dialling...')
     try {
-      await props.dial({roomId:"",userName:""}) 
+      await props.dial({roomId:"",nickname:""}) 
     } catch (err) {
       props.logError('Error dialling: {0}', err)
     }

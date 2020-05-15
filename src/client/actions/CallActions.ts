@@ -6,7 +6,6 @@ import {
   SOCKET_EVENT_ROOMS,
   SOCKET_EVENT_GET_ROOMS,
   SOCKET_EVENT_CREATE_ROOM,
-  SOCKET_EVENT_ROOM_CREATED,
 } from '../constants'
 import socket from '../socket'
 import store, { ThunkResult } from '../redux/store'
@@ -28,7 +27,7 @@ interface InitializeAction {
 
 interface DialActionProps {
   roomId: string
-  userName: string
+  nickname: string
 }
 
 const initialize = (): InitializeAction => ({
@@ -54,10 +53,11 @@ export const init = (): ThunkResult<Promise<void>> => async dispatch => {
 
 export const dial = makeAction(
   DIAL,
-  ({ roomId, userName }: DialActionProps) => new Promise<void>((resolve, reject) => {
+  ({ roomId, nickname }: DialActionProps) => new Promise<void>((resolve, reject) => {
     SocketActions.handshake({
       socket,
       roomName: roomId,
+      nickname,
       userId,
       store,
     })
@@ -67,10 +67,9 @@ export const dial = makeAction(
 )
 
 export const createRoom = (room: any) => {//TODO разобраться как организовать со статусами запросов через makeAction
-  socket.emit(SOCKET_EVENT_CREATE_ROOM, room)
-  socket.once(SOCKET_EVENT_ROOM_CREATED, (room) => {
+  socket.emit(SOCKET_EVENT_CREATE_ROOM, room, (roomId:string)=>{
     console.log('roomCreated', room)
-    history.push(`/room/${room.roomId}`)
+    history.push(`/room/${roomId}`)
   })
 }
 

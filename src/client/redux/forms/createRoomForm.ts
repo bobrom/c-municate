@@ -1,7 +1,6 @@
 import { createRoom } from '../../actions/CallActions'
 import { CREATE_ROOM_MODAL } from '../../constants'
 import { hideModal } from '../../actions/ModalActions'
-import { rejects } from 'assert';
 import socket from '../../socket'
 
 
@@ -12,7 +11,7 @@ interface ICreateRoomFormValues {
   description: string;
 }
 
-const handleSubmit = (values: ICreateRoomFormValues) => {
+const handleSubmit = (values: ICreateRoomFormValues) => {//TODO переделать чтоб возвращал promise
   console.log("handleSubmit")
 
   try {
