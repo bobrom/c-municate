@@ -9,6 +9,7 @@ export interface User {
 export interface Ready {
   room: string
   userId: string
+  nickname?: string
 }
 
 export interface SocketEvent {
@@ -24,12 +25,12 @@ export interface SocketEvent {
   connect: undefined
   disconnect: undefined
   ready: Ready
-  createRoom:any
-  roomCreated:any
-  rooms:any
-  getRooms:any,
-  checkRoom:any,
-  checkRoomTitle:any,
+  createRoom: any
+  rooms: any
+  getRooms: any,
+  checkRoom: any,
+  checkRoomTitle: any,
+  checkRoomNickname: any,
 }
 
 export type ServerSocket =

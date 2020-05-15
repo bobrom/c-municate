@@ -14,7 +14,7 @@ export type Props = {
 type IProps = Props & InjectedFormProps<IJoinRoomFormValues, Props>
 
 const JoinRoomFormComponent: FC<IProps> = (props) => {
-  const { handleSubmit, error } = props
+  const { handleSubmit, invalid, submitting } = props
 
   return (
     <Form>
@@ -28,7 +28,7 @@ const JoinRoomFormComponent: FC<IProps> = (props) => {
       />
 
       <Button 
-        disabled={!!error}
+        disabled={invalid || submitting}
         variant="primary" 
         type="submit" 
         onClick={handleSubmit}

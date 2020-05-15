@@ -27,7 +27,7 @@ interface InitializeAction {
 
 interface DialActionProps {
   roomId: string
-  userName: string
+  nickname: string
 }
 
 const initialize = (): InitializeAction => ({
@@ -53,10 +53,11 @@ export const init = (): ThunkResult<Promise<void>> => async dispatch => {
 
 export const dial = makeAction(
   DIAL,
-  ({ roomId, userName }: DialActionProps) => new Promise<void>((resolve, reject) => {
+  ({ roomId, nickname }: DialActionProps) => new Promise<void>((resolve, reject) => {
     SocketActions.handshake({
       socket,
       roomName: roomId,
+      nickname,
       userId,
       store,
     })

@@ -70,10 +70,11 @@ export interface HandshakeOptions {
   roomName: string
   userId: string
   stream?: MediaStream
+  nickname?:string
 }
 
 export function handshake (options: HandshakeOptions) {
-  const { socket, roomName, stream, userId, store } = options
+  const { socket, roomName, stream, userId, store, nickname } = options
 
   const handler = new SocketHandler({
     socket,
@@ -94,6 +95,7 @@ export function handshake (options: HandshakeOptions) {
   socket.emit(constants.SOCKET_EVENT_READY, {
     room: roomName,
     userId,
+    nickname,
   },
   (props?:any)=>{
     // console.log("") //TODO callback проверки на уникальность имени
