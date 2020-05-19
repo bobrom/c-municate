@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useState, useEffect } from 'react'
-import { JoinRoomFormModal } from '../organisms'
+import { JoinRoomFormModal, RoomInfo } from '../organisms'
 import { Col, Row, Container } from 'react-bootstrap';
 import App from '../App'
 import { useParams } from "react-router-dom";
@@ -42,7 +42,7 @@ export const Room: FunctionComponent<RoomProps> = ({ }) => {
   return (<Container fluid>
     <Row>
       <Col>
-        <h1 className="display-1  text-center">C-COMUNICATE</h1>
+        <RoomInfo />
       </Col>
     </Row>
     <JoinRoomFormModal />
