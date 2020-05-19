@@ -16,7 +16,7 @@ import { v4 } from 'uuid'
 import { setRooms, setCurrentRoom } from '../redux/reducers/rooms'
 import { history } from '../history'
 
-let currentRoomId=''
+let currentRoomId='' //TODO писать в редукс
 
 export interface InitAction {
   type: 'INIT'
