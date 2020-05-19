@@ -18,17 +18,28 @@ export default function handleSocket(
   io: TypedIO,
   stores: Stores,
 ) {
-  console.log('connect',socket.id)
-
   socket.once('disconnect', async () => {
-    console.log('disconnect',socket.id)
-
     const userId = await stores.userIdBySocketId.get(socket.id)
+
     if (userId) {
+
       await Promise.all([
         stores.userIdBySocketId.remove(socket.id),
         stores.socketIdByUserId.remove(userId),
       ])
+
+      Object.keys(rooms).map((roomId)=>{ //TODO почему то socket.rooms пустой, надо придумать как удалять юзеров не перебирая все румы
+        console.log('disconnect roomId', roomId)
+        let users=rooms[roomId].users
+        delete users[userId]
+        rooms[roomId].users=users
+
+        io.to(roomId).emit('currentRoom', {
+          currentRoom:rooms[roomId]
+        })
+      })
+
+      io.sockets.emit('rooms', rooms)
     }
   })
 
@@ -75,12 +86,14 @@ export default function handleSocket(
       initiator: userId,
       users,
     })
+
+    io.to(room).emit('currentRoom', {
+      currentRoom:rooms[room]
+    })
   })
 
   socket.on('leaveRoom', async (payload, fn?) => {
     const { userId, roomId } = payload
-
-    console.log('leaveRoom roomId',roomId)
 
     socket.leave(roomId)
 
@@ -89,6 +102,14 @@ export default function handleSocket(
     rooms[roomId].users=users
     
     io.sockets.emit('rooms', rooms)
+
+    fn()
+
+    io.to(roomId).emit('currentRoom', {
+      currentRoom:rooms[roomId]
+    })
+
+
   })
 
   socket.on('createRoom', (payload, fn?) => {

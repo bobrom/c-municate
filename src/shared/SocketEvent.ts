@@ -32,6 +32,7 @@ export interface SocketEvent {
   checkRoomTitle: any,
   checkRoomNickname: any,
   leaveRoom:any,
+  currentRoom:any,
 }
 
 export type ServerSocket =

@@ -13,7 +13,7 @@ import { userId } from '../window'
 import * as NotifyActions from './NotifyActions'
 import * as SocketActions from './SocketActions'
 import { v4 } from 'uuid'
-import { setRooms } from '../redux/reducers/rooms'
+import { setRooms, setCurrentRoom } from '../redux/reducers/rooms'
 import { history } from '../history'
 
 let currentRoomId=''
@@ -49,6 +49,11 @@ export const init = (): ThunkResult<Promise<void>> => async dispatch => {
     socket.on('disconnect', () => {
       dispatch(NotifyActions.error('Server socket disconnected'))
     })
+
+    socket.on("currentRoom", (res) => {
+      store.dispatch(setCurrentRoom(res.currentRoom))
+    })
+
     socket.emit(SOCKET_EVENT_GET_ROOMS, {})
   })
 }
@@ -83,7 +88,7 @@ export type HangUpAction = {
 export const hangUp = (): HangUpAction => {
   SocketActions.removeEventListeners(socket)
   socket.emit('leaveRoom', { userId, roomId:currentRoomId }, ()=>{
-    console.log('leaveRoom')
+    store.dispatch(setCurrentRoom(null))
   })
   return {
     type: HANG_UP,
