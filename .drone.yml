@@ -5,7 +5,7 @@ name: presales/c-municate-web:staging
 steps:
   - name: build
     image: node:12
-    custom_dns: 8.8.8.8
+    dns: 8.8.8.8
     commands:
     - npm install
     - npm run ci
