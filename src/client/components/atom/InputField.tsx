@@ -18,10 +18,10 @@ export const InputField: FC<PropsType> = (props): ReactElement => {
   } = props;
 
   let message;
-  const validationState = touched && (error && "error") || (warning && "warning") || null;
+  const invalid = touched && (error || warning);
 
-  if (touched && (error || warning)) {
-    message = <span className="help-block">{error || warning}</span>;
+  if (invalid) {
+    message = <Form.Control.Feedback type="invalid">{error || warning}</Form.Control.Feedback>;
   }
 
   return (
@@ -31,6 +31,7 @@ export const InputField: FC<PropsType> = (props): ReactElement => {
         {...input}
         type={type}
         {...props}
+        isInvalid={invalid}
       />
       {message}
     </Form.Group>
