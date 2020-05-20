@@ -1,6 +1,6 @@
 kind: pipeline
 type: docker
-name: axeta/presales/c-municate/c-municate-web:staging
+name: presales/c-municate-web:staging
 
 steps:
   - name: build
@@ -20,14 +20,14 @@ steps:
         from_secret: docker_hub_username
       password:
         from_secret: docker_hub_password
-      repo: hub.docker.axeta.ru/axeta/presales/c-municate/c-municate-web
+      repo: hub.docker.axeta.ru/presales/c-municate-web
       registry: hub.docker.axeta.ru
       tags: latest
   - name: trigger-deployment
     image: plugins/webhook
     commands:
     settings:
-      urls: http://5.188.158.30:2700/hooks/axeta.presales.c-municate.c-municate-web
+      urls: http://5.188.158.30:2700/hooks/presales.c-municate-web
 
 services:
   - name: redis
