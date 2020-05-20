@@ -1,21 +1,38 @@
----
 kind: pipeline
 type: docker
-name: default
+name: axeta/presales/c-municate/c-municate-web:staging
 
 steps:
-- name: build
-  image: node:12
-  commands:
-  - npm install
-  - npm run ci
-  environment:
-    TEST_REDIS_HOST: redis
-services:
-- name: redis
-  image: redis:5-alpine
----
-kind: signature
-hmac: 6cf23314158a6b508ef5240c110304b4b8c8f155d837c393ad1beb7a75a7d990
+  - name: build
+    image: node:12
+    commands:
+    - npm install
+    - npm run ci
+    environment:
+      TEST_REDIS_HOST: redis
+  - name: build-and-push-to-registry
+    image: plugins/docker
+    commands:
+    settings:
+      debug: true
+      custom_dns: 8.8.8.8
+      username:
+        from_secret: docker_hub_username
+      password:
+        from_secret: docker_hub_password
+      repo: hub.docker.axeta.ru/axeta/presales/c-municate/c-municate-web
+      registry: hub.docker.axeta.ru
+      tags: latest
+  - name: trigger-deployment
+    image: plugins/webhook
+    commands:
+    settings:
+      urls: http://5.188.158.30:2700/hooks/axeta.presales.c-municate.c-municate-web
 
-...
+services:
+  - name: redis
+    image: redis:5-alpine
+
+trigger:
+  branch:
+  - dev
