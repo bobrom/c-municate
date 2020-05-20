@@ -1,4 +1,5 @@
 import { readConfig } from './readConfig'
+import { hostname } from 'os'
 
 export type ICEServer = {
   url: string
@@ -21,7 +22,9 @@ export interface Config {
     cert: string
     key: string
   }
-  store?: StoreConfig
+  store?: StoreConfig,
+  port: string,
+  hostname?: string, 
 }
 
 export interface StoreRedisConfig {
@@ -44,4 +47,6 @@ export const config: Config = {
   iceServers: cfg.get('iceServers'),
   ssl: cfg.get('ssl', undefined),
   store: cfg.get('store', {type: 'memory'}),
+  port: cfg.get('port',3000),
+  hostname: cfg.get('hostname', undefined),
 }

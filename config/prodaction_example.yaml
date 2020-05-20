@@ -1,0 +1,14 @@
+port: '3001'
+hostname: '192.168.0.5'
+baseUrl: ''
+store:
+  type: redis
+  host: 127.0.0.1   # redis host
+  port: 6370        # redis port
+  prefix: peercalls # all instances must use the same prefix
+iceServers:
+  - url: 'turn:rtc.example.com'
+    urls: 'turn:rtc.example.com'
+    username: 'example'
+    secret: 'PASSWORD'
+    auth: 'secret'
