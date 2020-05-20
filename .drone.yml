@@ -5,8 +5,6 @@ name: presales/c-municate-web:staging
 steps:
   - name: build
     image: node:12
-    dns:
-      - 8.8.8.8
     commands:
       - npm install
       - npm run ci
@@ -17,7 +15,6 @@ steps:
     commands:
     settings:
       debug: true
-      custom_dns: 8.8.8.8
       username:
         from_secret: docker_hub_username
       password:
@@ -29,7 +26,7 @@ steps:
     image: plugins/webhook
     commands:
     settings:
-      urls: http://5.188.158.30:2700/hooks/presales.c-municate-web
+      urls: http://axetacloud:2700/hooks/presales.c-municate-web.staging
 
 services:
   - name: redis
