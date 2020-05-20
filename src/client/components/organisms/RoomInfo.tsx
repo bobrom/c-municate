@@ -1,16 +1,19 @@
 import React, { FC } from 'react'
 import { Button, Card, Row, Col, Navbar, Nav } from 'react-bootstrap';
-import { useSelector } from 'react-redux'
+import { useSelector, useDispatch } from 'react-redux'
 
 import { State } from '../../redux/store'
 import {Timer} from '../molecules'
- 
+import { hangUp } from '../../actions/CallActions'
+import { showModal } from '../../actions/ModalActions'
+import { INVITE_FRIEND_MODAL } from '../../constants'
 
 export type Props = {
 }
 
 export const RoomInfo: FC<Props> = (props) => {
   const currentRoom: any = useSelector((state: State) => state.rooms.currentRoom);
+  const dispatch=useDispatch();
 
   console.log('currentRoom', currentRoom)
 
@@ -33,12 +36,14 @@ export const RoomInfo: FC<Props> = (props) => {
             className="mx-2"
             variant="primary"
             onClick={() => {
+              showModal(INVITE_FRIEND_MODAL)
             }}
           >Invite a friend</Button>
           <Button
             className="mx-2"
             variant="danger"
             onClick={() => {
+              dispatch(hangUp())
             }}
           >Leave room</Button>
         </Row>
