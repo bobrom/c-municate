@@ -1,5 +1,5 @@
 jest.mock('simple-peer')
-jest.mock('../socket')
+jest.mock('../../socket')
 jest.useFakeTimers()
 
 import SimplePeer from 'simple-peer'
@@ -227,7 +227,7 @@ describe('media', () => {
 
   describe('dialState', () => {
     async function successfulDial() {
-      const promise = store.dispatch(dial({roomId:"",nickname:""}))
+      const promise = store.dispatch(dial({roomId:'',nickname:''}))
       expect(store.getState().media.dialState).toBe(DIAL_STATE_DIALLING)
       socket.emit('users', {
         initiator: 'test',
@@ -242,7 +242,7 @@ describe('media', () => {
       expect(store.getState().media.dialState).toBe(DIAL_STATE_HUNG_UP)
     })
     it('changes state from DIALLING to HUNG_UP', async () => {
-      const promise = store.dispatch(dial({roomId:"",nickname:""}))
+      const promise = store.dispatch(dial({roomId:'',nickname:''}))
       expect(store.getState().media.dialState).toBe(DIAL_STATE_DIALLING)
       jest.runAllTimers()
       let err!: Error

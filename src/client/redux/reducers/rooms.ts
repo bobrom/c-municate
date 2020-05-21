@@ -1,5 +1,5 @@
-const ROOMS_SET = "ROOMS_SET"
-const CURRENT_ROOM_SET = "CURRENT_ROOM_SET"
+const ROOMS_SET = 'ROOMS_SET'
+const CURRENT_ROOM_SET = 'CURRENT_ROOM_SET'
 
 export type Rooms = {
   rooms: any
@@ -8,7 +8,7 @@ export type Rooms = {
 
 const defaultState: Rooms = {
   rooms: {},
-  currentRoom: null
+  currentRoom: null,
 }
 
 export default function rooms(
@@ -19,12 +19,12 @@ export default function rooms(
     case ROOMS_SET:
       return {
         ...state,
-        rooms: action.rooms
+        rooms: action.rooms,
       }
     case CURRENT_ROOM_SET:
       return {
         ...state,
-        currentRoom: action.room
+        currentRoom: action.room,
       }
     default:
       return state

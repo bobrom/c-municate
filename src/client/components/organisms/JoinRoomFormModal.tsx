@@ -1,6 +1,6 @@
 import React from 'react'
 import { JoinRoomForm } from './JoinRoomForm'
-import { Col, Row, Container, Modal } from 'react-bootstrap';
+import { Col, Row, Container, Modal } from 'react-bootstrap'
 import { history } from '../../history'
 import { connectModal } from 'redux-modal'
 import {JOIN_ROOM_MODAL} from '../../constants'

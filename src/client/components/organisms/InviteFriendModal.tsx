@@ -1,5 +1,5 @@
 import React from 'react'
-import { Col, Row, Container, Modal, Form, Button } from 'react-bootstrap';
+import { Col, Row, Container, Modal, Form, Button } from 'react-bootstrap'
 import { history } from '../../history'
 import { connectModal } from 'redux-modal'
 import { INVITE_FRIEND_MODAL } from '../../constants'
@@ -7,7 +7,7 @@ import { INVITE_FRIEND_MODAL } from '../../constants'
 const InviteFriend = (props: any) => {
   const { show, handleHide } = props
 
-  const roomAddress=`${document.location.host}${history.location.pathname}`;
+  const roomAddress=`${document.location.host}${history.location.pathname}`
 
   return (
     <Modal

@@ -1,25 +1,24 @@
-import React, { ReactEventHandler, ChangeEventHandler, KeyboardEventHandler, MouseEventHandler, FC, ReactElement } from 'react'
+import React, { FC, ReactElement } from 'react'
 import { Form } from 'react-bootstrap'
-import { WrappedFieldMetaProps, WrappedFieldProps } from "redux-form";
+import { WrappedFieldProps } from 'redux-form'
 
 interface PropsType extends WrappedFieldProps {
-  label: string;
+  label: string
 }
 
-export const InputField: FC<PropsType> = (props): ReactElement => {
+export const InputField: FC<PropsType> = (props: PropsType): ReactElement => {
 
   const {
     input,
     label,
     meta: { error, warning, touched },
-    meta,
-  } = props;
+  } = props
 
-  let message;
-  const invalid = touched && (error || warning);
+  let message
+  const invalid = touched && (error || warning)
 
   if (invalid) {
-    message = <Form.Control.Feedback type="invalid">{error || warning}</Form.Control.Feedback>;
+    message = <Form.Control.Feedback type="invalid">{error || warning}</Form.Control.Feedback>
   }
 
   return (
@@ -32,5 +31,5 @@ export const InputField: FC<PropsType> = (props): ReactElement => {
       />
       {message}
     </Form.Group>
-  );
+  )
 }

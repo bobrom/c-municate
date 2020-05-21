@@ -1,36 +1,36 @@
 import React, { FC } from 'react'
-import { Button, Form } from 'react-bootstrap';
-import { Field, reduxForm, InjectedFormProps } from "redux-form";
-import { required, format } from "redux-form-validators";
+import { Button, Form } from 'react-bootstrap'
+import { Field, reduxForm, InjectedFormProps } from 'redux-form'
+import { required, format } from 'redux-form-validators'
 
-import { InputField } from "../atom"
-import { createRoomForm, ICreateRoomFormValues } from "../../redux/forms/createRoomForm"
+import { InputField } from '../atom'
+import { createRoomForm, CreateRoomFormValues } from '../../redux/forms/createRoomForm'
 
 type Props = {}
 
-type IProps = Props & InjectedFormProps<ICreateRoomFormValues, Props>
+type TProps = Props & InjectedFormProps<CreateRoomFormValues, Props>
 
-const CreateRoomFormComponent: FC<IProps> = (props) => {
+const CreateRoomFormComponent: FC<TProps> = (props: TProps) => {
   const { handleSubmit, submitting, invalid } = props
 
-  console.log("props", props)
+  console.log('props', props)
   return (
     <Form>
       <Field
         name="title"
-        label={"Title"}
+        label={'Title'}
         type="text"
         component={InputField}
-        placeholder={"Enter room title"}
-        validate={[required({ message: "Field is required" }), format({ with: /^[a-zA-Z0-9-_]+$/g, message: "Invalid characters" })]}
+        placeholder={'Enter room title'}
+        validate={[required({ message: 'Field is required' }), format({ with: /^[a-zA-Z0-9-_]+$/g, message: 'Invalid characters' })]}
       />
       <Field
         name="description"
-        label={"Description"}
+        label={'Description'}
         type="text"
         component={InputField}
-        placeholder={"Enter room description"}
-        validate={[required({ message: "Field is required" }), format({ with: /^[a-zA-Z0-9-_]+$/g, message: "Invalid characters" })]}
+        placeholder={'Enter room description'}
+        validate={[required({ message: 'Field is required' }), format({ with: /^[a-zA-Z0-9-_]+$/g, message: 'Invalid characters' })]}
       />
       <Button
         variant="primary"
@@ -44,6 +44,6 @@ const CreateRoomFormComponent: FC<IProps> = (props) => {
   )
 }
 
-const ReduxForm = reduxForm<ICreateRoomFormValues, Props>(createRoomForm)(CreateRoomFormComponent);
+const ReduxForm = reduxForm<CreateRoomFormValues, Props>(createRoomForm)(CreateRoomFormComponent)
 
 export const CreateRoomForm = ReduxForm

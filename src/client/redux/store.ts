@@ -5,7 +5,7 @@ import reducers from './reducers'
 
 declare global {
   interface Window {
-    __REDUX_DEVTOOLS_EXTENSION_COMPOSE__?: typeof compose;
+    __REDUX_DEVTOOLS_EXTENSION_COMPOSE__?: typeof compose
   }
 }
 
@@ -16,14 +16,14 @@ export const middlewares = create(
 const composeEnhancers =
   typeof window === 'object' &&
   window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ ?   
-    window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ : compose;
+    window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ : compose
 
 const enhancer = composeEnhancers(
   applyMiddleware(...middlewares),
   // other store enhancers if any
-);
+)
 
-export const createStore = () => _createStore(reducers, enhancer);
+export const createStore = () => _createStore(reducers, enhancer)
 
 export default createStore()
 

@@ -2,7 +2,7 @@ import React, { FunctionComponent, useState, useEffect } from 'react'
 import { useSelector } from 'react-redux'
 
 import { CreateRoomFormModal } from '../organisms'
-import { Button, Col, Row, Container } from 'react-bootstrap';
+import { Button, Col, Row, Container } from 'react-bootstrap'
 import { ListRoom } from '../ListRoom'
 import { State } from '../../redux/store'
 import { CREATE_ROOM_MODAL } from '../../constants'
@@ -12,7 +12,7 @@ import { showModal } from '../../actions/ModalActions'
 export interface HomeProps { }
 
 export const Home: FunctionComponent<HomeProps> = () => {
-  const rooms: string = useSelector((state: State) => state.rooms.rooms) as string;
+  const rooms: string = useSelector((state: State) => state.rooms.rooms) as string
 
   return (<Container>
     <Row>

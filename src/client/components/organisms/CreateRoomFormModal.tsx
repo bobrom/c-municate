@@ -1,6 +1,6 @@
 import React from 'react'
 import { CreateRoomForm } from './CreateRoomForm'
-import { Button, Col, Row, Container, Modal } from 'react-bootstrap';
+import { Button, Col, Row, Container, Modal } from 'react-bootstrap'
 import { connectModal } from 'redux-modal'
 import {CREATE_ROOM_MODAL} from '../../constants'
 

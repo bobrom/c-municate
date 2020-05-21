@@ -12,16 +12,16 @@ import { Provider, useDispatch } from 'react-redux'
 import {
   Router,
   Switch,
-  Route
-} from "react-router-dom";
-import { history } from "./history";
+  Route,
+} from 'react-router-dom'
+import { history } from './history'
 
 const App = () => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch()
 
   useEffect(() => {
-    dispatch(init());
-  }, []);
+    dispatch(init())
+  }, [])
 
   return (
     <Switch>

@@ -1,5 +1,5 @@
 import React, { FC } from 'react'
-import { Button, Card, Row, Col, Navbar, Nav } from 'react-bootstrap';
+import { Button, Card, Row, Col, Navbar, Nav } from 'react-bootstrap'
 import { useSelector, useDispatch } from 'react-redux'
 
 import { State } from '../../redux/store'
@@ -12,12 +12,12 @@ export type Props = {
 }
 
 export const RoomInfo: FC<Props> = (props) => {
-  const currentRoom: any = useSelector((state: State) => state.rooms.currentRoom);
-  const dispatch=useDispatch();
+  const currentRoom: any = useSelector((state: State) => state.rooms.currentRoom)
+  const dispatch=useDispatch()
 
   console.log('currentRoom', currentRoom)
 
-  if (!!currentRoom) {
+  if (currentRoom) {
     return (<Row className="bg-white">
       <Col>
         <h1 className="display-4 align-text-start">{currentRoom.title}</h1>
@@ -26,7 +26,7 @@ export const RoomInfo: FC<Props> = (props) => {
       <Col>
         <h3 className="text-muted">Users: {Object.keys(currentRoom.users).length}/{currentRoom.userCount}</h3>
         <Timer
-        Component={(props:any)=><h6 className="text-muted">{props.children}</h6>}
+        Component={(props: any)=><h6 className="text-muted">{props.children}</h6>}
         startTime={currentRoom.createTime}
         />
       </Col>

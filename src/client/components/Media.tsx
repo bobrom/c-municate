@@ -8,10 +8,8 @@ import { info, warning, error } from '../actions/NotifyActions'
 import { ME, DialState, DIAL_STATE_HUNG_UP } from '../constants'
 import { dial } from '../actions/CallActions'
 import { setNickname } from '../actions/NicknameActions'
-import { withRouter,RouteComponentProps } from "react-router";
 
-// Type whatever you expect in 'this.props.match.params.*'
-type MediaProps = MediaState & {
+export type MediaProps = MediaState & {
   dial: typeof dial
   dialState: DialState
   visible: boolean
@@ -26,8 +24,6 @@ type MediaProps = MediaState & {
   onSetNickname: typeof setNickname
   nickname?: string
 }
-
-type IProps = RouteComponentProps<any> & MediaState & MediaProps
 
 function mapStateToProps(state: State) {
   return {
@@ -52,11 +48,11 @@ const mapDispatchToProps = {
 
 const c = connect(mapStateToProps, mapDispatchToProps)
 
-class MediaForm extends React.Component<IProps> {
+export class MediaForm extends React.PureComponent<MediaProps> {
   componentDidMount() {
     this.props.enumerateDevices()
   }
-  handleSubmit = async (event:any) => {
+  handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const { props } = this
     const { audio, video } = props
@@ -68,7 +64,7 @@ class MediaForm extends React.Component<IProps> {
 
     props.logInfo('Dialling...')
     try {
-      await props.dial({roomId:"",nickname:""}) 
+      // await props.dial()
     } catch (err) {
       props.logError('Error dialling: {0}', err)
     }
@@ -99,7 +95,7 @@ class MediaForm extends React.Component<IProps> {
     const audioId = JSON.stringify(props.audio)
 
     return (
-      <form className='media'>
+      <form className='media' onSubmit={this.handleSubmit}>
         <input
           required
           name='nickname'
@@ -133,15 +129,13 @@ class MediaForm extends React.Component<IProps> {
           />
         </select>
 
-        <button type='submit' onClick={this.handleSubmit}>
+        <button type='submit'>
           Join Call
         </button>
       </form>
     )
   }
 }
-
-const MediaFormWithRouter = withRouter<IProps,any>(MediaForm);
 
 export interface AutoplayProps {
   play: () => void
@@ -173,7 +167,7 @@ export const Media = c(React.memo(function Media(props: MediaProps) {
         )}
       </Alerts>
 
-      <MediaFormWithRouter {...props} />
+      <MediaForm {...props} />
     </div>
   )
 }))
@@ -197,15 +191,15 @@ function Options(props: OptionsProps) {
       <option value={props.default}>Default {label}</option>
       {
         props.devices
-          .filter(device => device.type === props.type)
-          .map(device =>
-            <option
-              key={device.id}
-              value={JSON.stringify({ deviceId: device.id })}
-            >
-              {device.name || device.type}
-            </option>,
-          )
+        .filter(device => device.type === props.type)
+        .map(device =>
+          <option
+            key={device.id}
+            value={JSON.stringify({deviceId: device.id})}
+          >
+            {device.name || device.type}
+          </option>,
+        )
       }
     </React.Fragment>
   )

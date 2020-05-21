@@ -27,12 +27,12 @@ export interface SocketEvent {
   ready: Ready
   createRoom: any
   rooms: any
-  getRooms: any,
-  checkRoom: any,
-  checkRoomTitle: any,
-  checkRoomNickname: any,
-  leaveRoom:any,
-  currentRoom:any,
+  getRooms: any
+  checkRoom: any
+  checkRoomTitle: any
+  checkRoomNickname: any
+  leaveRoom: any
+  currentRoom: any
 }
 
 export type ServerSocket =
