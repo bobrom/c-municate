@@ -20,7 +20,6 @@ import Notifications from './Notifications'
 import { Side } from './Side'
 import Toolbar from './Toolbar'
 import Videos from './Videos'
-import { history } from '../history'
 import { init, hangUp } from '../actions/CallActions'
 import { sendFile, sendMessage } from '../actions/PeerActions'
 import { State } from '../redux/store'
@@ -68,21 +67,16 @@ class App extends React.PureComponent<AppProps, AppState> {
       ? this.handleHideChat()
       : this.handleShowChat()
   }
-  componentDidMount () {
-    // const { init } = this.props //TODO в HOME тоже init()
-  }
+
   onHangup = () => {
-    const localStreams = this.getLocalStreams()
-    forEach(localStreams, s => {
-      this.props.removeStream(constants.ME, s.stream)
-    })
     this.props.hangUp()
-    history.push(`/`)
   }
+
   getLocalStreams() {
     const ls = this.props.streams[constants.ME]
     return ls ? keyBy(ls.streams, 'type') : {}
   }
+  
   render () {
     const {
       dismissNotification,

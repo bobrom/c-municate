@@ -1,3 +1,6 @@
+import keyBy from 'lodash/keyBy'
+import forEach from 'lodash/forEach'
+
 import { GetAsyncAction, makeAction } from '../async'
 import {
   DIAL,
@@ -15,8 +18,10 @@ import * as SocketActions from './SocketActions'
 import { v4 } from 'uuid'
 import { setRooms, setCurrentRoom } from '../redux/reducers/rooms'
 import { history } from '../history'
+import * as constants from '../constants'
+import { removeStream } from '../actions/StreamActions'
 
-let currentRoomId='' //TODO писать в редукс
+let currentRoomId = '' //TODO писать в редукс
 
 export interface InitAction {
   type: 'INIT'
@@ -61,7 +66,7 @@ export const init = (): ThunkResult<Promise<void>> => async dispatch => {
 export const dial = makeAction(
   DIAL,
   ({ roomId, nickname }: DialActionProps) => new Promise<void>((resolve, reject) => {
-    currentRoomId=roomId
+    currentRoomId = roomId
     SocketActions.handshake({
       socket,
       roomName: roomId,
@@ -75,7 +80,7 @@ export const dial = makeAction(
 )
 
 export const createRoom = (room: any) => {//TODO разобраться как организовать со статусами запросов через makeAction
-  socket.emit(SOCKET_EVENT_CREATE_ROOM, room, (roomId:string)=>{
+  socket.emit(SOCKET_EVENT_CREATE_ROOM, room, (roomId: string) => {
     console.log('roomCreated', room)
     history.push(`/room/${roomId}`)
   })
@@ -86,9 +91,19 @@ export type HangUpAction = {
 }
 
 export const hangUp = (): HangUpAction => {
+  const state = store.getState();
+
+  const ls = state.streams[constants.ME]
+  const localStreams = ls ? keyBy(ls.streams, 'type') : {}
+
+  forEach(localStreams, s => {
+    store.dispatch(removeStream(constants.ME, s.stream))
+  })
+
   SocketActions.removeEventListeners(socket)
-  socket.emit('leaveRoom', { userId, roomId:currentRoomId }, ()=>{
+  socket.emit('leaveRoom', { userId, roomId: currentRoomId }, () => {
     store.dispatch(setCurrentRoom(null))
+    history.push(`/`)
   })
   return {
     type: HANG_UP,
