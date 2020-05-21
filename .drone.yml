@@ -3,13 +3,13 @@ type: docker
 name: presales/c-municate-web:staging
 
 steps:
-#  - name: build
-#    image: node:12
-#    commands:
-#      - npm install
-#      - npm run ci
-#    environment:
-#      TEST_REDIS_HOST: redis
+  - name: build
+    image: node:12
+    commands:
+      - npm install
+      - npm run ci
+    environment:
+      TEST_REDIS_HOST: redis
   - name: build-and-push-to-registry
     image: plugins/docker
     commands:
