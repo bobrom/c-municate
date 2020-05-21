@@ -59,3 +59,4 @@ export const STREAM_TYPE_DESKTOP = 'desktop'
 
 export const CREATE_ROOM_MODAL = 'CREATE_ROOM_MODAL'
 export const JOIN_ROOM_MODAL = 'JOIN_ROOM_MODAL'
+export const INVITE_FRIEND_MODAL = 'INVITE_FRIEND_MODAL'

@@ -1,6 +1,7 @@
 import React, { FunctionComponent } from 'react'
-import { Button, Container, Card } from 'react-bootstrap';
+import { Button, Container, Card, Row, Col } from 'react-bootstrap';
 import { withRouter, RouteComponentProps } from "react-router";
+import { Timer } from './molecules'
 
 
 export interface ListRoomProps {
@@ -21,23 +22,29 @@ export const ListRoomComponent: FunctionComponent<IProps> = ({
         key={key}
       >
         <Card.Body>
-          <Card.Title>{rooms[key].title}</Card.Title>
-          <Card.Text>{rooms[key].description}</Card.Text>
-          <Card.Text>
-            <small className="text-muted">{rooms[key].createTime}</small>
-          </Card.Text>
-          <Card.Text>
-            <small className="text-muted">{rooms[key].userCount}</small>
-          </Card.Text>
-          <Card.Text>
-            <small className="text-muted">{Object.keys(rooms[key].users).length}</small>
-          </Card.Text>
-          <Button
-            variant="primary"
-            onClick={() => {
-              history.push(`/room/${key}`)
-            }}
-          >Join to room</Button>
+          <Row className="bg-white">
+            <Col>
+              <Card.Title>{rooms[key].title}</Card.Title>
+              <Card.Text>{rooms[key].description}</Card.Text>
+            </Col>
+            <Col>
+              <h3 className="text-muted">Users: {Object.keys(rooms[key].users).length}/{rooms[key].userCount}</h3>
+              <Timer
+                Component={(props: any) => <h6 className="text-muted">{props.children}</h6>}
+                startTime={rooms[key].createTime}
+              />
+            </Col>
+            <Col>
+              <Row className="h-100 justify-content-end align-items-center">
+                <Button
+                  variant="primary"
+                  onClick={() => {
+                    history.push(`/room/${key}`)
+                  }}
+                >Join to room</Button>
+              </Row>
+            </Col>
+          </Row>
         </Card.Body>
       </Card>)
     })}
