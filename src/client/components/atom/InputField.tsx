@@ -4,7 +4,6 @@ import { WrappedFieldMetaProps, WrappedFieldProps } from "redux-form";
 
 interface PropsType extends WrappedFieldProps {
   label: string;
-  type: string;
 }
 
 export const InputField: FC<PropsType> = (props): ReactElement => {
@@ -12,7 +11,6 @@ export const InputField: FC<PropsType> = (props): ReactElement => {
   const {
     input,
     label,
-    type,
     meta: { error, warning, touched },
     meta,
   } = props;
@@ -29,7 +27,6 @@ export const InputField: FC<PropsType> = (props): ReactElement => {
       {!!label && <Form.Label>{label}</Form.Label>}
       <Form.Control
         {...input}
-        type={type}
         {...props}
         isInvalid={invalid}
       />
