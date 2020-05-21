@@ -28,7 +28,7 @@ describe('server/app', () => {
 
   })
 
-  describe('POST /call', () => {
+  describe.skip('POST /call', () => {
 
     it('redirects to a new call', () => {
       return request(app)
@@ -47,7 +47,7 @@ describe('server/app', () => {
 
   })
 
-  describe('GET /call/<uuid>', () => {
+  describe.skip('GET /call/<uuid>', () => {
 
     it('renders call page', () => {
       return request(app)

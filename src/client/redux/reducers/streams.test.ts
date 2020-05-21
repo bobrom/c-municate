@@ -1,4 +1,4 @@
-jest.mock('../window')
+jest.mock('../../window')
 
 import * as StreamActions from '../../actions/StreamActions'
 import reducers from './index'

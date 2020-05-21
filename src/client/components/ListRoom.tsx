@@ -1,6 +1,6 @@
 import React, { FunctionComponent } from 'react'
-import { Button, Container, Card, Row, Col } from 'react-bootstrap';
-import { withRouter, RouteComponentProps } from "react-router";
+import { Button, Container, Card, Row, Col } from 'react-bootstrap'
+import { withRouter, RouteComponentProps } from 'react-router'
 import { Timer } from './molecules'
 
 
@@ -51,4 +51,4 @@ export const ListRoomComponent: FunctionComponent<IProps> = ({
   </Container>)
 }
 
-export const ListRoom = withRouter<IProps, any>(ListRoomComponent);
+export const ListRoom = withRouter<IProps, any>(ListRoomComponent)

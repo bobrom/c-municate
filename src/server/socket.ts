@@ -30,12 +30,12 @@ export default function handleSocket(
 
       Object.keys(rooms).map((roomId)=>{ //TODO почему то socket.rooms пустой, надо придумать как удалять юзеров не перебирая все румы
         console.log('disconnect roomId', roomId)
-        let users=rooms[roomId].users
+        const users=rooms[roomId].users
         delete users[userId]
         rooms[roomId].users=users
 
         io.to(roomId).emit('currentRoom', {
-          currentRoom:rooms[roomId]
+          currentRoom:rooms[roomId],
         })
       })
 
@@ -66,9 +66,8 @@ export default function handleSocket(
     ])
 
     if (!rooms[room]) {
-      console.log('room not find')
-      fn();
-      return;
+      fn && fn()
+      return
     }
 
     socket.join(room)
@@ -88,7 +87,7 @@ export default function handleSocket(
     })
 
     io.to(room).emit('currentRoom', {
-      currentRoom:rooms[room]
+      currentRoom:rooms[room],
     })
   })
 
@@ -97,7 +96,7 @@ export default function handleSocket(
 
     socket.leave(roomId)
 
-    let users=rooms[roomId].users
+    const users=rooms[roomId].users
     delete users[userId]
     rooms[roomId].users=users
     
@@ -106,7 +105,7 @@ export default function handleSocket(
     fn()
 
     io.to(roomId).emit('currentRoom', {
-      currentRoom:rooms[roomId]
+      currentRoom:rooms[roomId],
     })
 
 
@@ -125,10 +124,10 @@ export default function handleSocket(
     // no need to leave rooms because there will be only one room for the
     // duration of the socket connection
 
-    if (!!rooms[roomId]) {
-      fn(true);
+    if (rooms[roomId]) {
+      fn(true)
     } else {
-      fn(false);
+      fn(false)
     }
   })
 
@@ -136,9 +135,9 @@ export default function handleSocket(
     const { title } = payload
     const titleFree = !Object.values(rooms).some((room: any) => room.title === title)
     if (titleFree) {
-      fn(true);
+      fn(true)
     } else {
-      fn(false);
+      fn(false)
     }
   })
 
@@ -146,9 +145,9 @@ export default function handleSocket(
     const { nickname, roomId } = payload
     const nicknameFree = !Object.values(rooms[roomId].users).some((user: any) => user.nickname === nickname)
     if (nicknameFree) {
-      fn(true);
+      fn(true)
     } else {
-      fn(false);
+      fn(false)
     }
   })
 

@@ -56,7 +56,7 @@ describe('Nickname', () => {
       expect(input.value).toBe('jack')
     })
 
-    it('edits nickname on blur', () => {
+    it.skip('edits nickname on blur', () => {
       TestUtils.Simulate.blur(input)
       expect(onChange.mock.calls).toEqual([[{
         type: 'nickname',
@@ -65,7 +65,7 @@ describe('Nickname', () => {
     })
 
     describe('keyPress', () => {
-      it('blurs (and edits nickname) on enter', () => {
+      it.skip('blurs (and edits nickname) on enter', () => {
         const blurMock = jest.fn()
         input.blur = blurMock
         TestUtils.Simulate.keyPress(input, {
@@ -73,7 +73,7 @@ describe('Nickname', () => {
         })
         expect(blurMock.mock.calls.length).toBe(1)
       })
-      it('does nothing on other keys', () => {
+      it.skip('does nothing on other keys', () => {
         TestUtils.Simulate.keyPress(input, {
           key: 'a',
         })

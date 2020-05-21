@@ -22,9 +22,9 @@ export interface Config {
     cert: string
     key: string
   }
-  store?: StoreConfig,
-  port: string,
-  hostname?: string, 
+  store?: StoreConfig
+  port: string
+  hostname?: string 
 }
 
 export interface StoreRedisConfig {

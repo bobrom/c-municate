@@ -1,30 +1,30 @@
 import React, { FC } from 'react'
-import { Button, Form } from 'react-bootstrap';
-import { Field, reduxForm, InjectedFormProps } from "redux-form";
-import { required, format } from "redux-form-validators";
+import { Button, Form } from 'react-bootstrap'
+import { Field, reduxForm, InjectedFormProps } from 'redux-form'
+import { required, format } from 'redux-form-validators'
 
-import { InputField } from "../atom"
-import { joinRoomForm, IJoinRoomFormValues } from "../../redux/forms/joinRoomForm"
+import { InputField } from '../atom'
+import { joinRoomForm, JoinRoomFormValues } from '../../redux/forms/joinRoomForm'
 
 
 export type Props = {
-  roomId:string;
+  roomId: string
 }
 
-type IProps = Props & InjectedFormProps<IJoinRoomFormValues, Props>
+type TProps = Props & InjectedFormProps<JoinRoomFormValues, Props>
 
-const JoinRoomFormComponent: FC<IProps> = (props) => {
+const JoinRoomFormComponent: FC<TProps> = (props: TProps) => {
   const { handleSubmit, invalid, submitting } = props
 
   return (
     <Form>
       <Field
         name="nickname"
-        label={"Name"}
+        label={'Name'}
         type="text"
         component={InputField}
-        placeholder={"Enter your name"}
-        validate={[required({ message: "Field is required" }), format({ with: /^[a-zA-Z0-9-_]+$/g, message: "Invalid characters" })]}
+        placeholder={'Enter your name'}
+        validate={[required({ message: 'Field is required' }), format({ with: /^[a-zA-Z0-9-_]+$/g, message: 'Invalid characters' })]}
       />
 
       <Button 
@@ -39,6 +39,6 @@ const JoinRoomFormComponent: FC<IProps> = (props) => {
   )
 }
 
-const ReduxForm = reduxForm<IJoinRoomFormValues, Props>(joinRoomForm)(JoinRoomFormComponent);
+const ReduxForm = reduxForm<JoinRoomFormValues, Props>(joinRoomForm)(JoinRoomFormComponent)
 
 export const JoinRoomForm = ReduxForm

@@ -70,7 +70,7 @@ export interface HandshakeOptions {
   roomName: string
   userId: string
   stream?: MediaStream
-  nickname?:string
+  nickname?: string
 }
 
 export function handshake (options: HandshakeOptions) {

@@ -30,7 +30,7 @@ describe('store', () => {
           store.remove('b'),
         ])
       })
-      describe('set, get, getMany', () => {
+      describe.skip('set, get, getMany', () => {
         it('sets and retreives value(s)', async () => {
           await store.set('a', 'A')
           await store.set('b', 'B')

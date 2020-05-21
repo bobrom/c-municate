@@ -1,4 +1,4 @@
-export type Callback<A> = (a: A,fn:any) => void
+export type Callback<A> = (a: A,fn: any) => void
 
 // eslint-disable-next-line
 type Events = Record<string | symbol, any>
@@ -19,5 +19,5 @@ export interface TypedEmitter<E extends Events> {
   on<K extends keyof E>(t: K, callback: Callback<E[K]>): this
   once<K extends keyof E>(t: K, callback: Callback<E[K]>): this
 
-  emit<K extends keyof E>(t: K, value: E[K],fn?:any): void
+  emit<K extends keyof E>(t: K, value: E[K],fn?: any): void
 }

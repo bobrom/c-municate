@@ -15,7 +15,6 @@ import store, { ThunkResult } from '../redux/store'
 import { userId } from '../window'
 import * as NotifyActions from './NotifyActions'
 import * as SocketActions from './SocketActions'
-import { v4 } from 'uuid'
 import { setRooms, setCurrentRoom } from '../redux/reducers/rooms'
 import { history } from '../history'
 import * as constants from '../constants'
@@ -55,7 +54,7 @@ export const init = (): ThunkResult<Promise<void>> => async dispatch => {
       dispatch(NotifyActions.error('Server socket disconnected'))
     })
 
-    socket.on("currentRoom", (res) => {
+    socket.on('currentRoom', (res) => {
       store.dispatch(setCurrentRoom(res.currentRoom))
     })
 
@@ -91,7 +90,7 @@ export type HangUpAction = {
 }
 
 export const hangUp = (): HangUpAction => {
-  const state = store.getState();
+  const state = store.getState()
 
   const ls = state.streams[constants.ME]
   const localStreams = ls ? keyBy(ls.streams, 'type') : {}
