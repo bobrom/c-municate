@@ -3,13 +3,13 @@ type: docker
 name: presales/c-municate-web:staging
 
 steps:
-#  - name: build
-#    image: node:12
-#    commands:
-#      - npm install
-#      - npm run ci
-#    environment:
-#      TEST_REDIS_HOST: redis
+  - name: build
+    image: node:12
+    commands:
+      - npm install
+      - npm run ci
+    environment:
+      TEST_REDIS_HOST: redis
   - name: build-and-push-to-registry
     image: plugins/docker
     commands:
@@ -26,7 +26,7 @@ steps:
     image: plugins/webhook
     commands:
     settings:
-      urls: http://axetacloud:2700/hooks/presales.c-municate-web.staging
+      urls: http://axetacloud.ru:2700/hooks/presales.c-municate-web.staging
 
 services:
   - name: redis
