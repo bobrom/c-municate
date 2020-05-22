@@ -11,11 +11,11 @@ export const InputField: FC<PropsType> = (props: PropsType): ReactElement => {
   const {
     input,
     label,
-    meta: { error, warning, touched },
+    meta: { error, warning, visited },
   } = props
 
   let message
-  const invalid = touched && (error || warning)
+  const invalid = visited && (error || warning)
 
   if (invalid) {
     message = <Form.Control.Feedback type="invalid">{error || warning}</Form.Control.Feedback>

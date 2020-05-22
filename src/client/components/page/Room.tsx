@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useState, useEffect } from 'react'
-import { JoinRoomFormModal, RoomInfo, InviteFriendModal } from '../organisms'
+import { JoinRoomFormModal, RoomInfo, InviteFriendModal, UsersListSidebar } from '../organisms'
 import { Col, Row, Container } from 'react-bootstrap'
 import App from '../App'
 import { useParams } from 'react-router-dom'
@@ -43,6 +43,7 @@ export const Room: FunctionComponent<RoomProps> = () => {
     <Row>
       <Col>
         <RoomInfo />
+        <UsersListSidebar />
       </Col>
     </Row>
     <InviteFriendModal/>

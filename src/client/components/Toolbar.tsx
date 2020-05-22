@@ -5,6 +5,8 @@ import { removeStream } from '../actions/StreamActions'
 import { getDesktopStream } from '../actions/MediaActions'
 import { StreamWithURL } from '../redux/reducers/streams'
 import { ME, DIAL_STATE_IN_CALL, DialState } from '../constants'
+import { toggleModal } from '../actions/ModalActions'
+import { SIDEBAR_MODAL } from '../constants'
 
 const hidden = {
   display: 'none',
@@ -28,6 +30,7 @@ export interface ToolbarState {
   camDisabled: boolean
   micMuted: boolean
   fullScreenEnabled: boolean
+  showUsersList: boolean
 }
 
 export interface ToolbarButtonProps {
@@ -61,7 +64,7 @@ function ToolbarButton(props: ToolbarButtonProps) {
 }
 
 export default class Toolbar
-extends React.PureComponent<ToolbarProps, ToolbarState> {
+  extends React.PureComponent<ToolbarProps, ToolbarState> {
   file = React.createRef<HTMLInputElement>()
 
   constructor(props: ToolbarProps) {
@@ -71,6 +74,7 @@ extends React.PureComponent<ToolbarProps, ToolbarState> {
       camDisabled: false,
       micMuted: false,
       fullScreenEnabled: false,
+      showUsersList: true,
     }
   }
 
@@ -103,6 +107,14 @@ extends React.PureComponent<ToolbarProps, ToolbarState> {
       })
     }
   }
+
+  handleUserListClick = () => {
+    toggleModal(SIDEBAR_MODAL)
+    this.setState({
+      showUsersList: !this.state.showUsersList,
+    })
+  }
+
   handleHangoutClick = () => {
     window.location.href = '/'
   }
@@ -111,8 +123,8 @@ extends React.PureComponent<ToolbarProps, ToolbarState> {
   }
   handleSelectFiles = (event: React.ChangeEvent<HTMLInputElement>) => {
     Array
-    .from(event.target!.files!)
-    .forEach(file => this.props.onSendFile(file))
+      .from(event.target!.files!)
+      .forEach(file => this.props.onSendFile(file))
   }
   handleToggleChat = () => {
     this.setState({
@@ -124,10 +136,10 @@ extends React.PureComponent<ToolbarProps, ToolbarState> {
     if (this.props.desktopStream) {
       this.props.onRemoveStream(ME, this.props.desktopStream.stream)
     } else {
-      this.props.onGetDesktopStream().catch(() => {})
+      this.props.onGetDesktopStream().catch(() => { })
     }
   }
-  render () {
+  render() {
     const { messagesCount, stream } = this.props
     const unreadCount = messagesCount - this.state.readMessages
     const hasUnread = unreadCount > 0
@@ -140,6 +152,15 @@ extends React.PureComponent<ToolbarProps, ToolbarState> {
           multiple
           ref={this.file}
           onChange={this.handleSelectFiles}
+        />
+
+        <ToolbarButton
+          onClick={this.handleUserListClick}
+          className='users-list'
+          icon='icon-fullscreen_exit'
+          offIcon='icon-fullscreen'
+          on={this.state.fullScreenEnabled}
+          title='Toggle Users List'
         />
 
         <ToolbarButton
@@ -197,14 +218,14 @@ extends React.PureComponent<ToolbarProps, ToolbarState> {
           title='Toggle Fullscreen'
         />
 
-          {this.props.dialState === DIAL_STATE_IN_CALL && (
-            <ToolbarButton
-              onClick={this.props.onHangup}
-              className='hangup'
-              icon='icon-call_end'
-              title="Hang Up"
-            />
-          )}
+        {this.props.dialState === DIAL_STATE_IN_CALL && (
+          <ToolbarButton
+            onClick={this.props.onHangup}
+            className='hangup'
+            icon='icon-call_end'
+            title="Hang Up"
+          />
+        )}
 
       </div>
     )
