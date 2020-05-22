@@ -1,19 +1,17 @@
 import React, { FunctionComponent } from 'react'
 import { Button, Container, Card, Row, Col } from 'react-bootstrap'
-import { withRouter, RouteComponentProps } from 'react-router'
+import { useSelector } from 'react-redux'
+
+import { history } from '../history'
+import { State } from '../redux/store'
+
 import { Timer } from './molecules'
 
+export interface ListRoomProps {}
 
-export interface ListRoomProps {
-  rooms: any
-}
+export const ListRoomComponent: FunctionComponent<ListRoomProps> = () => {
+  const rooms: any = useSelector((state: State) => state.rooms.rooms) as any
 
-type IProps = RouteComponentProps<any> & ListRoomProps
-
-export const ListRoomComponent: FunctionComponent<IProps> = ({
-  rooms,
-  history,
-}) => {
   return (<Container>
     <h1 className="display-4 text-center">Room list</h1>
     {Object.keys(rooms).map((key) => {
@@ -51,4 +49,4 @@ export const ListRoomComponent: FunctionComponent<IProps> = ({
   </Container>)
 }
 
-export const ListRoom = withRouter<IProps, any>(ListRoomComponent)
+export const ListRoom = ListRoomComponent
