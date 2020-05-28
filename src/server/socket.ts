@@ -112,10 +112,9 @@ export default function handleSocket(
   })
 
   socket.on('createRoom', (payload, fn?) => {
-    const roomId = v4()
-    rooms[roomId] = { ...payload, createTime: new Date().getTime(), users:{}, userCount:0 }
+    rooms[payload.title] = { ...payload, createTime: new Date().getTime(), users:{}, userCount:0 }
     
-    fn(roomId)
+    fn(payload.title)
     io.sockets.emit('rooms', rooms)
   })
 
