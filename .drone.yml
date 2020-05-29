@@ -26,7 +26,11 @@ steps:
     image: plugins/webhook
     commands:
     settings:
-      urls: http://axetacloud.ru:2700/hooks/presales.c-municate-web.staging
+      urls: http://webhook.axetacloud.ru/hooks/presales.c-municate-web.staging
+      username:
+        from_secret: cloud_webhook_username
+      password:
+        from_secret: cloud_webhook_password
 
 services:
   - name: redis
