@@ -225,3 +225,10 @@ body.call {
 .app .chat-visible {
   right: 320px;
 }
+
+.flex-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}

@@ -44,6 +44,7 @@
   "author": "Jerko Steiner",
   "license": "MIT",
   "dependencies": {
+    "@fortawesome/fontawesome-free": "^5.13.0",
     "@types/react-router-dom": "^5.1.5",
     "@types/redux-form": "^8.2.5",
     "bootstrap": "^4.4.1",

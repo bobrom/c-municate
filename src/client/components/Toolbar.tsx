@@ -7,6 +7,7 @@ import { StreamWithURL } from '../redux/reducers/streams'
 import { ME, DIAL_STATE_IN_CALL, DialState } from '../constants'
 import { toggleModal } from '../actions/ModalActions'
 import { SIDEBAR_MODAL } from '../constants'
+import '@fortawesome/fontawesome-free/js/all.js';
 
 const hidden = {
   display: 'none',
@@ -42,11 +43,12 @@ export interface ToolbarButtonProps {
   offIcon?: string
   on?: boolean
   title: string
+  fa?:boolean
 }
 
 
 function ToolbarButton(props: ToolbarButtonProps) {
-  const { blink, on } = props
+  const { blink, on, fa } = props
   const icon = !on && props.offIcon ? props.offIcon : props.icon
 
   return (
@@ -55,9 +57,14 @@ function ToolbarButton(props: ToolbarButtonProps) {
       onClick={props.onClick}
       href='#'
     >
-      <span className={classnames('icon', icon)}>
-        {!!props.badge && <span className='badge'>{props.badge}</span>}
+      {fa
+      ?<span className={classnames('icon', 'flex-center')}>
+        <i className={classnames(icon)}></i>
       </span>
+      : <span className={classnames('icon', icon)}>
+      {!!props.badge && <span className='badge'>{props.badge}</span>}
+    </span>
+      }
       <span className="tooltip">{props.title}</span>
     </a>
   )
@@ -74,7 +81,7 @@ export default class Toolbar
       camDisabled: false,
       micMuted: false,
       fullScreenEnabled: false,
-      showUsersList: true,
+      showUsersList: false,
     }
   }
 
@@ -157,10 +164,11 @@ export default class Toolbar
         <ToolbarButton
           onClick={this.handleUserListClick}
           className='users-list'
-          icon='icon-fullscreen_exit'
-          offIcon='icon-fullscreen'
-          on={this.state.fullScreenEnabled}
+          icon='fas fa-users'
+          offIcon='fas fa-users'
+          on={this.state.showUsersList}
           title='Toggle Users List'
+          fa
         />
 
         <ToolbarButton
