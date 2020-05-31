@@ -2,7 +2,7 @@
 import _debug from 'debug'
 import { ServerSocket, TypedIO } from '../shared'
 import { Store } from './store'
-import { v4 } from 'uuid'
+import { config } from './config'
 
 const rooms: any = {}
 
@@ -28,14 +28,16 @@ export default function handleSocket(
         stores.socketIdByUserId.remove(userId),
       ])
 
-      Object.keys(rooms).map((roomId)=>{ //TODO почему то socket.rooms пустой, надо придумать как удалять юзеров не перебирая все румы
+      Object.keys(rooms).map((roomId) => { //TODO почему то socket.rooms пустой, надо придумать как удалять юзеров не перебирая все румы
         console.log('disconnect roomId', roomId)
-        const users=rooms[roomId].users
+        const users = rooms[roomId].users
         delete users[userId]
-        rooms[roomId].users=users
+        rooms[roomId].users = users
+
+        removeRoom(roomId,users)
 
         io.to(roomId).emit('currentRoom', {
-          currentRoom:rooms[roomId],
+          currentRoom: rooms[roomId],
         })
       })
 
@@ -72,11 +74,11 @@ export default function handleSocket(
 
     socket.join(room)
 
-    rooms[room].users[userId]={nickname,joinTime:new Date().getTime()}
-    rooms[room].userCount=rooms[room].userCount+1
+    rooms[room].users[userId] = { nickname, joinTime: new Date().getTime() }
+    rooms[room].userCount = rooms[room].userCount + 1
 
     io.sockets.emit('rooms', rooms)
-    
+
     const users = await getUsers(room)
 
     debug('ready: %s, room: %s, users: %o', userId, room, users)
@@ -87,7 +89,7 @@ export default function handleSocket(
     })
 
     io.to(room).emit('currentRoom', {
-      currentRoom:rooms[room],
+      currentRoom: rooms[room],
     })
   })
 
@@ -96,33 +98,33 @@ export default function handleSocket(
 
     socket.leave(roomId)
 
-    const users=rooms[roomId].users
+    const users = rooms[roomId].users
     delete users[userId]
-    rooms[roomId].users=users
-    
+    rooms[roomId].users = users
+
+    removeRoom(roomId,users)
+
     io.sockets.emit('rooms', rooms)
 
     fn()
 
     io.to(roomId).emit('currentRoom', {
-      currentRoom:rooms[roomId],
+      currentRoom: rooms[roomId],
     })
 
 
   })
 
   socket.on('createRoom', (payload, fn?) => {
-    rooms[payload.title] = { ...payload, createTime: new Date().getTime(), users:{}, userCount:0 }
-    
+    rooms[payload.title] = { ...payload, createTime: new Date().getTime(), users: {}, userCount: 0 }
+
     fn(payload.title)
     io.sockets.emit('rooms', rooms)
   })
 
   socket.on('checkRoom', (payload, fn?) => {
     const { roomId } = payload
-    // no need to leave rooms because there will be only one room for the
-    // duration of the socket connection
-
+    
     if (rooms[roomId]) {
       fn(true)
     } else {
@@ -142,6 +144,7 @@ export default function handleSocket(
 
   socket.on('checkRoomNickname', (payload, fn?) => {
     const { nickname, roomId } = payload
+    //TODO добавить проверку если комната не существует и возвращать ошибку через fn
     const nicknameFree = !Object.values(rooms[roomId].users).some((user: any) => user.nickname === nickname)
     if (nicknameFree) {
       fn(true)
@@ -174,6 +177,17 @@ export default function handleSocket(
         }
       })
     })
+  }
+
+  const removeRoom = (roomId: string, users:any) => {
+    //Удаление комнаты после таймаута
+    if (Object.keys(users).length === 0) {
+      setTimeout((roomId: string) => {
+        const users = rooms[roomId].users
+        if (Object.keys(users).length === 0) delete rooms[roomId]
+        io.sockets.emit('rooms', rooms)
+      }, config.timeoutRemoveRoom, roomId)
+    }
   }
 }
 

@@ -1,6 +1,7 @@
 port: '3001'
 hostname: '192.168.0.5'
 baseUrl: ''
+timeoutRemoveRoom: 10000
 store:
   type: redis
   host: 127.0.0.1   # redis host

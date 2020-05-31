@@ -24,7 +24,8 @@ export interface Config {
   }
   store?: StoreConfig
   port: string
-  hostname?: string 
+  hostname?: string
+  timeoutRemoveRoom?: number
 }
 
 export interface StoreRedisConfig {
@@ -46,7 +47,8 @@ export const config: Config = {
   baseUrl: cfg.get('baseUrl', ''),
   iceServers: cfg.get('iceServers'),
   ssl: cfg.get('ssl', undefined),
-  store: cfg.get('store', {type: 'memory'}),
-  port: cfg.get('port',3000),
+  store: cfg.get('store', { type: 'memory' }),
+  port: cfg.get('port', 3000),
   hostname: cfg.get('hostname', undefined),
+  timeoutRemoveRoom: cfg.get('timeoutRemoveRoom', 10000),
 }
