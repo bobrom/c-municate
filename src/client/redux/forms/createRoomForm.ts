@@ -9,15 +9,19 @@ const CREATE_ROOM_FORM = 'createRoomForm'
 interface CreateRoomFormValues {
   title: string
   description: string
+  privateRoom: boolean
+  password: string
 }
 
-const handleSubmit = (values: CreateRoomFormValues) => {//TODO переделать чтоб возвращал promise
+const handleSubmit = (values: CreateRoomFormValues) => {//TODO переделать чтоб возвращал promise (submitting заработает)
   console.log('handleSubmit')
 
   try {
     createRoom({
       title: values.title,
       description: values.description,
+      privateRoom: values.privateRoom,
+      password: values.password,
     })
     hideModal(CREATE_ROOM_MODAL)
   } catch (err) {
@@ -25,11 +29,11 @@ const handleSubmit = (values: CreateRoomFormValues) => {//TODO передела�
   }
 }
 
-export const checkRoomTitle = (title: any) => new Promise((resolve,reject) => {
-  socket.emit('checkRoomTitle', {title},
-  (titleFree: boolean)=>{
-    resolve(titleFree)
-  })
+export const checkRoomTitle = (title: any) => new Promise((resolve, reject) => {
+  socket.emit('checkRoomTitle', { title },
+    (titleFree: boolean) => {
+      resolve(titleFree)
+    })
 })
 
 const asyncValidate = (values: CreateRoomFormValues) => {
@@ -48,6 +52,8 @@ const createRoomForm = {
   initialValues: {
     title: '',
     description: '',
+    privateRoom: false,
+    password: '',
   },
 }
 

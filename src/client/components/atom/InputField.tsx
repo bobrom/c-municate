@@ -33,3 +33,26 @@ export const InputField: FC<PropsType> = (props: PropsType): ReactElement => {
     </Form.Group>
   )
 }
+
+export const SwitchField: FC<PropsType> = (props: PropsType): ReactElement => {
+
+  const {
+    input,
+    label,
+  } = props
+
+  let message
+  
+
+  return (
+    <Form.Group controlId={input.name} >
+      <Form.Check
+        type="switch"
+        id="custom-switch"
+        label={label}
+        {...input}
+        {...props}
+      ></Form.Check>
+    </Form.Group>
+  )
+}
