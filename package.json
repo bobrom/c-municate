@@ -47,6 +47,7 @@
     "@fortawesome/fontawesome-free": "^5.13.0",
     "@types/react-router-dom": "^5.1.5",
     "@types/redux-form": "^8.2.5",
+    "bcrypt": "^4.0.1",
     "bootstrap": "^4.4.1",
     "debug": "^4.1.1",
     "ejs": "^3.0.1",
