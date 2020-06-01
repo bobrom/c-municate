@@ -3,6 +3,7 @@ import _debug from 'debug'
 import { ServerSocket, TypedIO } from '../shared'
 import { Store } from './store'
 import { config } from './config'
+import pickBy from 'lodash/pickBy'
 
 const rooms: any = {}
 
@@ -34,7 +35,7 @@ export default function handleSocket(
         delete users[userId]
         rooms[roomId].users = users
 
-        removeRoom(roomId,users)
+        removeRoom(roomId, users)
 
         io.to(roomId).emit('currentRoom', {
           currentRoom: rooms[roomId],
@@ -68,7 +69,7 @@ export default function handleSocket(
     ])
 
     if (!rooms[room]) {
-      fn && fn({error:'ROOM_NOT_EXIST'})
+      fn && fn({ error: 'ROOM_NOT_EXIST' })
       return
     }
 
@@ -102,7 +103,7 @@ export default function handleSocket(
     delete users[userId]
     rooms[roomId].users = users
 
-    removeRoom(roomId,users)
+    removeRoom(roomId, users)
 
     io.sockets.emit('rooms', rooms)
 
@@ -124,7 +125,7 @@ export default function handleSocket(
 
   socket.on('checkRoom', (payload, fn?) => {
     const { roomId } = payload
-    
+
     if (rooms[roomId]) {
       fn(true)
     } else {
@@ -146,17 +147,19 @@ export default function handleSocket(
     const { nickname, roomId } = payload
 
     if (!rooms[roomId]) {
-      fn && fn({error:'ROOM_NOT_EXIST'})
+      fn && fn({ error: 'ROOM_NOT_EXIST' })
       return
     }
 
     const nicknameFree = !Object.values(rooms[roomId].users).some((user: any) => user.nickname === nickname)
-    fn({nicknameFree})
+    fn({ nicknameFree })
   })
 
   //TODO сделать обычный гет запрос после переноса rooms в базу
   socket.on('getRooms', async payload => {
-    socket.emit('rooms', rooms)
+    var result = pickBy(rooms,(room)=>!room.privateRoom);
+
+    socket.emit('rooms', result)
   })
 
   async function getUsers(room: string) {
