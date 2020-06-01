@@ -9,12 +9,13 @@ import { joinRoomForm, JoinRoomFormValues } from '../../redux/forms/joinRoomForm
 
 export type Props = {
   roomId: string
+  privateRoom: boolean
 }
 
 type TProps = Props & InjectedFormProps<JoinRoomFormValues, Props>
 
 const JoinRoomFormComponent: FC<TProps> = (props: TProps) => {
-  const { handleSubmit, invalid, submitting } = props
+  const { handleSubmit, invalid, submitting, privateRoom } = props
 
   return (
     <Form>
@@ -26,11 +27,21 @@ const JoinRoomFormComponent: FC<TProps> = (props: TProps) => {
         placeholder={'Enter your name'}
         validate={[required({ message: 'Field is required' }), format({ with: /^[a-zA-Z0-9-_]+$/g, message: 'Invalid characters' })]}
       />
+      {privateRoom &&
+        <Field
+          name="password"
+          label={'Password'}
+          type="text"
+          component={InputField}
+          placeholder={'Enter password'}
+          validate={[required({ message: 'Field is required' })]}
+        />
+      }
 
-      <Button 
+      <Button
         disabled={invalid || submitting}
-        variant="primary" 
-        type="submit" 
+        variant="primary"
+        type="submit"
         onClick={handleSubmit}
       >
         Join Room

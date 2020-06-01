@@ -3,10 +3,10 @@ import { JoinRoomForm } from './JoinRoomForm'
 import { Col, Row, Container, Modal } from 'react-bootstrap'
 import { history } from '../../history'
 import { connectModal } from 'redux-modal'
-import {JOIN_ROOM_MODAL} from '../../constants'
+import { JOIN_ROOM_MODAL } from '../../constants'
 
 const JoinRoom = (props: any) => {
-  const { show, handleHide, roomId } = props
+  const { show, handleHide, roomId, privateRoom } = props
 
   return (
     <Modal
@@ -29,6 +29,7 @@ const JoinRoom = (props: any) => {
             <Col>
               <JoinRoomForm
                 roomId={roomId}
+                privateRoom={privateRoom}
               />
             </Col>
           </Row>
@@ -38,4 +39,4 @@ const JoinRoom = (props: any) => {
   )
 }
 
-export const JoinRoomFormModal= connectModal({ name: JOIN_ROOM_MODAL })(JoinRoom)
+export const JoinRoomFormModal = connectModal({ name: JOIN_ROOM_MODAL })(JoinRoom)

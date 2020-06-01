@@ -18,11 +18,11 @@ export const Room: FunctionComponent<RoomProps> = () => {
   const [pending, setPending] = useState(true)
   const { roomId } = useParams()
 
-  const dispatch=useDispatch()
+  const dispatch = useDispatch()
 
   useEffect(() => {
-    socket.emit('checkRoom', { roomId: roomId }, (roomIsExist: any): void => {
-      if (roomIsExist) showModal(JOIN_ROOM_MODAL, { roomId })
+    socket.emit('checkRoom', { roomId: roomId }, ({ roomIsExist, privateRoom }: any): void => {
+      if (roomIsExist) showModal(JOIN_ROOM_MODAL, { roomId, privateRoom })
       dispatch(setRoomNotExist(!roomIsExist))
       setPending(false)
     })
@@ -50,7 +50,7 @@ export const Room: FunctionComponent<RoomProps> = () => {
         <UsersListSidebar />
       </Col>
     </Row>
-    <InviteFriendModal/>
+    <InviteFriendModal />
     <JoinRoomFormModal />
     <App />
   </Container>

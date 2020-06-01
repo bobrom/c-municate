@@ -10,33 +10,52 @@ import { ME } from '../../constants'
 import socket from '../../socket'
 import store from '../store'
 import { setRoomNotExist } from '../reducers/rooms'
+import { SubmissionError } from 'redux-form'
 
 const JOIN_ROOM_FORM = 'joinRoomForm'
 
 interface JoinRoomFormValues {
   nickname: string
+  password: string
 }
 
-const handleSubmit = async (values: JoinRoomFormValues, dispatch: Dispatch, props: Props) => {//TODO переделать чтоб возвращал promise
-  console.log('handleSubmit props', props)
-  // const { audio, video } = props //TODO разобраться
-  try {
-    await dispatch(getMediaStream({ audio: true, video: { 'facingMode': 'user' } }))
-  } catch (err) {
-    console.log('getMediaStream error ', err)
-  }
+const handleSubmit = (values: JoinRoomFormValues, dispatch: Dispatch, props: Props) => {
 
-  try {
-    dispatch(setNickname({
-      nickname: values.nickname,
-      userId: ME,
-    }))
-    await dispatch(dial({ roomId: props.roomId, nickname: values.nickname }))
-    hideModal(JOIN_ROOM_MODAL)
-  } catch (err) {
-    console.log('Error dialling ', err)
-  }
+  return checkPassword(values.password, props.roomId)
+    .then(async (error) => {
+      console.log('handleSubmit props', props)
+      // const { audio, video } = props //TODO разобраться
+
+      if (error==='BAD_PASSWORD') throw new SubmissionError({
+        password: 'Wrong password',
+        _error: 'Wrong password'
+      })
+
+      try {
+        await dispatch(getMediaStream({ audio: true, video: { 'facingMode': 'user' } }))
+      } catch (err) {
+        console.log('getMediaStream error ', err)
+      }
+
+      try {
+        dispatch(setNickname({
+          nickname: values.nickname,
+          userId: ME,
+        }))
+        await dispatch(dial({ roomId: props.roomId, nickname: values.nickname }))
+        hideModal(JOIN_ROOM_MODAL)
+      } catch (err) {
+        console.log('Error dialling ', err)
+      }
+    })
 }
+
+export const checkPassword = (password: any, roomId: any) => new Promise((resolve, reject) => {
+  socket.emit('checkRoomPassword', { password, roomId },
+    ({ error }: { error: string }) => {
+        resolve(error)
+    })
+})
 
 export const checkRoomNickname = (nickname: any, roomId: any) => new Promise((resolve, reject) => {
   socket.emit('checkRoomNickname', { nickname, roomId },
@@ -68,6 +87,7 @@ const joinRoomForm = {
   onSubmit: handleSubmit,
   initialValues: {
     nickname: '',
+    password: '',
   },
 }
 
