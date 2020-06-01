@@ -180,7 +180,7 @@ export default function handleSocket(
     })
   }
 
-  const removeRoom = (roomId: string, users:any) => {
+  const removeRoom = (roomId: string, users: any) => {
     //Удаление комнаты после таймаута
     if (Object.keys(users).length === 0) {
       setTimeout((roomId: string) => {

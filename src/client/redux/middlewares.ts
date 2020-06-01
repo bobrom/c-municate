@@ -4,10 +4,9 @@ import thunk from 'redux-thunk'
 import { middleware as asyncMiddleware } from '../async'
 
 const loggerRedux = (store: any) => (next: any) => (action: any) => {
-  let result
   console.group(action.type)
   console.info('dispatching', action)
-  result = next(action)
+  const result = next(action)
   console.log('next state', store.getState())
   console.groupEnd()
   return result

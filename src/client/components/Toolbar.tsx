@@ -7,7 +7,7 @@ import { StreamWithURL } from '../redux/reducers/streams'
 import { ME, DIAL_STATE_IN_CALL, DialState } from '../constants'
 import { toggleModal } from '../actions/ModalActions'
 import { SIDEBAR_MODAL } from '../constants'
-import '@fortawesome/fontawesome-free/js/all.js';
+import '@fortawesome/fontawesome-free/js/all.js'
 
 const hidden = {
   display: 'none',
@@ -43,7 +43,7 @@ export interface ToolbarButtonProps {
   offIcon?: string
   on?: boolean
   title: string
-  fa?:boolean
+  fa?: boolean
 }
 
 

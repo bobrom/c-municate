@@ -11,7 +11,7 @@ export type Rooms = {
 const defaultState: Rooms = {
   rooms: {},
   currentRoom: null,
-  roomNotExist: false
+  roomNotExist: false,
 }
 
 export default function rooms(
