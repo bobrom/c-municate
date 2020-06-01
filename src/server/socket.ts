@@ -68,7 +68,7 @@ export default function handleSocket(
     ])
 
     if (!rooms[room]) {
-      fn && fn()
+      fn && fn({error:'ROOM_NOT_EXIST'})
       return
     }
 
@@ -144,13 +144,14 @@ export default function handleSocket(
 
   socket.on('checkRoomNickname', (payload, fn?) => {
     const { nickname, roomId } = payload
-    //TODO добавить проверку если комната не существует и возвращать ошибку через fn
-    const nicknameFree = !Object.values(rooms[roomId].users).some((user: any) => user.nickname === nickname)
-    if (nicknameFree) {
-      fn(true)
-    } else {
-      fn(false)
+
+    if (!rooms[roomId]) {
+      fn && fn({error:'ROOM_NOT_EXIST'})
+      return
     }
+
+    const nicknameFree = !Object.values(rooms[roomId].users).some((user: any) => user.nickname === nickname)
+    fn({nicknameFree})
   })
 
   //TODO сделать обычный гет запрос после переноса rooms в базу

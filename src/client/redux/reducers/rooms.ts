@@ -1,14 +1,17 @@
 const ROOMS_SET = 'ROOMS_SET'
 const CURRENT_ROOM_SET = 'CURRENT_ROOM_SET'
+const ROOM_NOT_EXIST = 'ROOM_NOT_EXIST'
 
 export type Rooms = {
   rooms: any
   currentRoom: any
+  roomNotExist: boolean
 }
 
 const defaultState: Rooms = {
   rooms: {},
   currentRoom: null,
+  roomNotExist: false
 }
 
 export default function rooms(
@@ -26,6 +29,11 @@ export default function rooms(
         ...state,
         currentRoom: action.room,
       }
+    case ROOM_NOT_EXIST:
+      return {
+        ...state,
+        roomNotExist: action.roomNotExist,
+      }
     default:
       return state
   }
@@ -42,5 +50,12 @@ export function setCurrentRoom(room: any) {
   return {
     type: CURRENT_ROOM_SET,
     room,
+  }
+}
+
+export function setRoomNotExist(roomNotExist: boolean) {
+  return {
+    type: ROOM_NOT_EXIST,
+    roomNotExist,
   }
 }

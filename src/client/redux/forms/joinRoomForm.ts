@@ -8,6 +8,8 @@ import { setNickname } from '../../actions/NicknameActions'
 import { dial } from '../../actions/CallActions'
 import { ME } from '../../constants'
 import socket from '../../socket'
+import store from '../store'
+import { setRoomNotExist } from '../reducers/rooms'
 
 const JOIN_ROOM_FORM = 'joinRoomForm'
 
@@ -38,8 +40,15 @@ const handleSubmit = async (values: JoinRoomFormValues, dispatch: Dispatch, prop
 
 export const checkRoomNickname = (nickname: any, roomId: any) => new Promise((resolve, reject) => {
   socket.emit('checkRoomNickname', { nickname, roomId },
-    (nicknameFree: boolean) => {
-      resolve(nicknameFree)
+    ({ nicknameFree, error }: { nicknameFree: boolean, error: string }) => {
+      if (error) {
+        if (error === 'ROOM_NOT_EXIST') {
+          hideModal(JOIN_ROOM_MODAL)
+          store.dispatch(setRoomNotExist(true))
+        }
+      } else {
+        resolve(nicknameFree)
+      }
     })
 })
 

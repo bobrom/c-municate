@@ -25,10 +25,8 @@ const App = () => {
 
   return (
     <Switch>
-      <Route exact path="/" component={Home}>
-      </Route>
-      <Route path="/room/:roomId" component={Room}>
-      </Route>
+      <Route exact path="/" component={Home}/>
+      <Route path="/room/:roomId" component={Room}/>
     </Switch>
   )
 }

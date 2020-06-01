@@ -6,7 +6,7 @@ import {CREATE_ROOM_MODAL} from '../../constants'
 
 const CreateRoom = (props: any) => {
   const { show, handleHide } = props
-  console.log('modal props',props)
+  
   return (
     <Modal
       show={show}
