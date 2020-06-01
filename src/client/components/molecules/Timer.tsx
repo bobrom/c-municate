@@ -10,6 +10,10 @@ import moment from 'moment'
 
 export const getTimerValue = (startTime = 0) => (moment().valueOf()- startTime)
 
+const getTime2Char = (time: number) => {
+  return time > 9 ? time : '0' + time
+}
+
 export const getTimerText = (time = 0) => {
   const b = moment()
   const a = moment().add(time, 'milliseconds')
@@ -17,7 +21,7 @@ export const getTimerText = (time = 0) => {
   const min = (a.diff(b, 'minutes')) % 60
   const sec = (a.diff(b, 'seconds')) % 60
 
-  const timeText = `${hour}:${min}:${sec}`
+  const timeText = `${getTime2Char(hour)}:${getTime2Char(min)}:${getTime2Char(sec)}`
 
   return timeText
 }
