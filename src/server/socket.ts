@@ -42,7 +42,7 @@ export default function handleSocket(
         })
       })
 
-      io.sockets.emit('rooms', rooms)
+      io.sockets.emit('rooms', getPublickRooms(rooms))
     }
   })
 
@@ -78,7 +78,7 @@ export default function handleSocket(
     rooms[room].users[userId] = { nickname, joinTime: new Date().getTime() }
     rooms[room].userCount = rooms[room].userCount + 1
 
-    io.sockets.emit('rooms', rooms)
+    io.sockets.emit('rooms', getPublickRooms(rooms))
 
     const users = await getUsers(room)
 
@@ -105,7 +105,7 @@ export default function handleSocket(
 
     removeRoom(roomId, users)
 
-    io.sockets.emit('rooms', rooms)
+    io.sockets.emit('rooms', getPublickRooms(rooms))
 
     fn()
 
@@ -113,23 +113,22 @@ export default function handleSocket(
       currentRoom: rooms[roomId],
     })
 
-
   })
 
   socket.on('createRoom', (payload, fn?) => {
     rooms[payload.title] = { ...payload, createTime: new Date().getTime(), users: {}, userCount: 0 }
 
     fn(payload.title)
-    io.sockets.emit('rooms', rooms)
+    io.sockets.emit('rooms', getPublickRooms(rooms))
   })
 
   socket.on('checkRoom', (payload, fn?) => {
     const { roomId } = payload
 
     if (rooms[roomId]) {
-      fn(true)
+      fn({ privateRoom: rooms[roomId].privateRoom, roomIsExist: true })
     } else {
-      fn(false)
+      fn({ roomIsExist: false })
     }
   })
 
@@ -155,11 +154,22 @@ export default function handleSocket(
     fn({ nicknameFree })
   })
 
-  //TODO сделать обычный гет запрос после переноса rooms в базу
-  socket.on('getRooms', async payload => {
-    var result = pickBy(rooms,(room)=>!room.privateRoom);
+  socket.on('checkRoomPassword', (payload, fn?) => {
+    const { password, roomId } = payload
 
-    socket.emit('rooms', result)
+    if (!rooms[roomId]) {
+      fn && fn({ error: 'ROOM_NOT_EXIST' })
+      return
+    }
+
+    if (rooms[roomId].password !== password) fn({ error: 'BAD_PASSWORD' })
+
+    fn({})
+  })
+
+  socket.on('getRooms', async payload => {
+
+    socket.emit('rooms', getPublickRooms(rooms))
   })
 
   async function getUsers(room: string) {
@@ -189,9 +199,13 @@ export default function handleSocket(
       setTimeout((roomId: string) => {
         const users = rooms[roomId].users
         if (Object.keys(users).length === 0) delete rooms[roomId]
-        io.sockets.emit('rooms', rooms)
+        io.sockets.emit('rooms', getPublickRooms(rooms))
       }, config.timeoutRemoveRoom, roomId)
     }
+  }
+
+  const getPublickRooms=(rooms: any) => {
+    return pickBy(rooms, (room) => !room.privateRoom)
   }
 }
 

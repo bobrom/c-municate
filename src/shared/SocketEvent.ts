@@ -31,6 +31,7 @@ export interface SocketEvent {
   checkRoom: any
   checkRoomTitle: any
   checkRoomNickname: any
+  checkRoomPassword: any
   leaveRoom: any
   currentRoom: any
 }
