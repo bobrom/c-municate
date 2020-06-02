@@ -12,14 +12,14 @@ export interface NicknameProps {
 
 export class Nickname extends React.PureComponent<NicknameProps> {
   render() {
-    if (this.props.localUser) {
-      return (
-        <MemoEditableNickname
-          value={this.props.value}
-          onChange={this.props.onChange}
-        />
-      )
-    }
+    // if (this.props.localUser) {
+    //   return (
+    //     <MemoEditableNickname
+    //       value={this.props.value}
+    //       onChange={this.props.onChange}
+    //     />
+    //   )
+    // }
     return <ReadOnlyNickname value={this.props.value} />
   }
 }
