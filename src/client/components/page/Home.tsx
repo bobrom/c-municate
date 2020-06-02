@@ -11,7 +11,7 @@ export interface HomeProps { }
 export const Home: FunctionComponent<HomeProps> = () => {
 
   return (<Container>
-    <Row>
+    <Row className="mb-3">
       <Col>
         <h1 className="display-1  text-center">C-COMUNICATE</h1>
         <h1 className="display-4 text-center">Create new room or join to room</h1>
@@ -19,10 +19,13 @@ export const Home: FunctionComponent<HomeProps> = () => {
     </Row>
     <Row>
       <Col>
+      <h1 className="display-4 text-center">Room list</h1>
+      </Col>
+    </Row>
+    <Row className="justify-content-center">
         <Button variant="primary" type="submit" onClick={() => { showModal(CREATE_ROOM_MODAL) }}>
           Create new Room
         </Button>
-      </Col>
     </Row>
     <Row>
       <Col>

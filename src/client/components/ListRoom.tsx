@@ -13,7 +13,6 @@ export const ListRoomComponent: FunctionComponent<ListRoomProps> = () => {
   const rooms: any = useSelector((state: State) => state.rooms.rooms) as any
 
   return (<Container>
-    <h1 className="display-4 text-center">Room list</h1>
     {Object.keys(rooms).map((key) => {
       return (<Card
         bg={'light'}
