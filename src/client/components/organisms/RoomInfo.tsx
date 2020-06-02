@@ -24,7 +24,7 @@ export const RoomInfo: FC<Props> = (props) => {
         <small className="text-muted">{currentRoom.description}</small>
       </Col>
       <Col>
-        <h3 className="text-muted">Users: {Object.keys(currentRoom.users).length}/{currentRoom.userCount}</h3>
+        <h3 className="text-muted">Users: {Object.keys(currentRoom.users).length}</h3>
         <Timer
         Component={(props: any)=><h6 className="text-muted">{props.children}</h6>}
         startTime={currentRoom.createTime}

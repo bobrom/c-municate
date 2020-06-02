@@ -25,7 +25,7 @@ export const ListRoomComponent: FunctionComponent<ListRoomProps> = () => {
               <Card.Text>{rooms[key].description}</Card.Text>
             </Col>
             <Col>
-              <h3 className="text-muted">Users: {Object.keys(rooms[key].users).length}/{rooms[key].userCount}</h3>
+              <h3 className="text-muted">Users: {Object.keys(rooms[key].users).length}</h3>
               <Timer
                 Component={(props: any) => <h6 className="text-muted">{props.children}</h6>}
                 startTime={rooms[key].createTime}
