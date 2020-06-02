@@ -149,91 +149,96 @@ export default class Toolbar
 
     return (
       <div className="toolbar active">
-        {/* <input
+        {this.props.dialState === DIAL_STATE_IN_CALL
+          ? <>
+            {/* <input
           style={hidden}
           type="file"
           multiple
           ref={this.file}
           onChange={this.handleSelectFiles}
         /> */}
-        <div className="users-list-button-wraper">
-          <ToolbarButton
-            onClick={this.handleUserListClick}
-            className='users-list'
-            icon='fas fa-users'
-            offIcon='fas fa-users'
-            title='Toggle Users List'
-            fa
-          />
-        </div>
-        <div className="chat-button-wraper">
-          <ToolbarButton
-            badge={unreadCount}
-            className='chat'
-            icon='icon-question_answer'
-            blink={!this.props.chatVisible && hasUnread}
-            onClick={this.handleToggleChat}
-            on={this.props.chatVisible}
-            title='Toggle Chat'
-            tooltipClassname='tooltip-right'
-          />
-        </div>
-        <div className="fullscreen-button-wraper">
-          <ToolbarButton
-            onClick={this.handleFullscreenClick}
-            className='fullscreen'
-            icon='icon-fullscreen_exit'
-            offIcon='icon-fullscreen'
-            on={this.state.fullScreenEnabled}
-            title='Toggle Fullscreen'
-            tooltipClassname='tooltip-right'
-          />
-        </div>
-        {/* <ToolbarButton
+            <div className="users-list-button-wraper">
+              <ToolbarButton
+                onClick={this.handleUserListClick}
+                className='users-list'
+                icon='fas fa-users'
+                offIcon='fas fa-users'
+                title='Toggle Users List'
+                fa
+              />
+            </div>
+            <div className="chat-button-wraper">
+              <ToolbarButton
+                badge={unreadCount}
+                className='chat'
+                icon='icon-question_answer'
+                blink={!this.props.chatVisible && hasUnread}
+                onClick={this.handleToggleChat}
+                on={this.props.chatVisible}
+                title='Toggle Chat'
+                tooltipClassname='tooltip-right'
+              />
+            </div>
+            <div className="fullscreen-button-wraper">
+              <ToolbarButton
+                onClick={this.handleFullscreenClick}
+                className='fullscreen'
+                icon='icon-fullscreen_exit'
+                offIcon='icon-fullscreen'
+                on={this.state.fullScreenEnabled}
+                title='Toggle Fullscreen'
+                tooltipClassname='tooltip-right'
+              />
+            </div>
+            {/* <ToolbarButton
           className='send-file'
           icon='icon-file-text2'
           onClick={this.handleSendFile}
           title='Send File'
         /> */}
-        <div className="other-button-wraper">
-          <ToolbarButton
-            className='stream-desktop'
-            icon='icon-display'
-            onClick={this.handleToggleShareDesktop}
-            on={!!this.props.desktopStream}
-            title='Share Desktop'
-          />
-
-          {stream && (
-            <React.Fragment>
+            <div className="other-button-wraper">
               <ToolbarButton
-                onClick={this.handleMicClick}
-                className='mute-audio'
-                on={this.state.micMuted}
-                icon='icon-mic_off'
-                offIcon='icon-mic'
-                title='Toggle Microphone'
+                className='stream-desktop'
+                icon='icon-display'
+                onClick={this.handleToggleShareDesktop}
+                on={!!this.props.desktopStream}
+                title='Share Desktop'
               />
-              <ToolbarButton
-                onClick={this.handleCamClick}
-                className='mute-video'
-                on={this.state.camDisabled}
-                icon='icon-videocam_off'
-                offIcon='icon-videocam'
-                title='Toggle Camera'
-              />
-            </React.Fragment>
-          )}
 
-          {this.props.dialState === DIAL_STATE_IN_CALL && (
-            <ToolbarButton
-              onClick={this.props.onHangup}
-              className='hangup'
-              icon='icon-call_end'
-              title="Hang Up"
-            />
-          )}
-        </div>
+              {stream && (
+                <React.Fragment>
+                  <ToolbarButton
+                    onClick={this.handleMicClick}
+                    className='mute-audio'
+                    on={this.state.micMuted}
+                    icon='icon-mic_off'
+                    offIcon='icon-mic'
+                    title='Toggle Microphone'
+                  />
+                  <ToolbarButton
+                    onClick={this.handleCamClick}
+                    className='mute-video'
+                    on={this.state.camDisabled}
+                    icon='icon-videocam_off'
+                    offIcon='icon-videocam'
+                    title='Toggle Camera'
+                  />
+                </React.Fragment>
+              )}
+
+              {this.props.dialState === DIAL_STATE_IN_CALL && (
+                <ToolbarButton
+                  onClick={this.props.onHangup}
+                  className='hangup'
+                  icon='icon-call_end'
+                  title="Hang Up"
+                />
+              )}
+            </div>
+          </>
+          : null
+        }
       </div>
     )
   }
