@@ -18,7 +18,7 @@ export const RoomInfo: FC<Props> = (props) => {
   console.log('currentRoom', currentRoom)
 
   if (currentRoom) {
-    return (<Row className="bg-white">
+    return (<>
       <Col>
         <h1 className="display-4 align-text-start">{currentRoom.title}</h1>
         <small className="text-muted">{currentRoom.description}</small>
@@ -48,7 +48,7 @@ export const RoomInfo: FC<Props> = (props) => {
           >Leave room</Button>
         </Row>
       </Col>
-    </Row>)
+    </>)
   }
   return <></>
 }

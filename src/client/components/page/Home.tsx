@@ -22,7 +22,7 @@ export const Home: FunctionComponent<HomeProps> = () => {
       <h1 className="display-4 text-center">Room list</h1>
       </Col>
     </Row>
-    <Row className="justify-content-center">
+    <Row className="justify-content-center mb-3">
         <Button variant="primary" type="submit" onClick={() => { showModal(CREATE_ROOM_MODAL) }}>
           Create new Room
         </Button>

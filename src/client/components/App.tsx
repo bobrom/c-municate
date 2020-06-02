@@ -96,7 +96,6 @@ class App extends React.PureComponent<AppProps, AppState> {
 
     return (
       <div className="app">
-        <Side align='flex-end' left zIndex={2}>
           <Toolbar
             chatVisible={this.state.chatVisible}
             dialState={this.props.dialState}
@@ -109,7 +108,6 @@ class App extends React.PureComponent<AppProps, AppState> {
             onGetDesktopStream={this.props.getDesktopStream}
             onRemoveStream={this.props.removeStream}
           />
-        </Side>
         {/* <Side className={chatVisibleClassName} top zIndex={1}>
           <Notifications
             dismiss={dismissNotification}

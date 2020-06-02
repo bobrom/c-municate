@@ -43,16 +43,16 @@ export const Room: FunctionComponent<RoomProps> = () => {
     )
   }
 
-  return (<Container fluid>
-    <Row>
-      <Col>
+  return (<>
+    <Container fluid>
+      <Row className="bg-white">
         <RoomInfo />
         <UsersListSidebar />
-      </Col>
-    </Row>
+      </Row>
+    </Container>
     <InviteFriendModal />
     <JoinRoomFormModal />
     <App />
-  </Container>
+  </>
   )
 }

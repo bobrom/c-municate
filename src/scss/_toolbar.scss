@@ -1,6 +1,4 @@
 .toolbar {
-  margin: 0 0 1rem 1rem;
-  /* on icons are hidden by default */
 
   .icon {
     position: relative;
@@ -48,6 +46,13 @@
     bottom: 0;
     white-space: nowrap;
     line-height: 48px;
+
+    &-right {
+      margin-right: 0.5rem;
+      right: 100%;
+      margin-left: unset;
+      left: unset;
+    }
   }
 
   .button {
@@ -58,6 +63,7 @@
     align-items: center;
     cursor: pointer;
     position: relative;
+    margin: 1rem;
 
     &:hover {
       .icon {
@@ -87,6 +93,21 @@
     -webkit-animation: bg-blink 1s infinite;
     -moz-animation: bg-blink 1s infinite;
     animation: bg-blink 1s infinite;
+  }
+
+  .users-list-button-wraper {
+    position: absolute;
+    left: 0;
+  }
+
+  .chat-button-wraper {
+    position: absolute;
+    right: 0;
+  }
+
+  .other-button-wraper {
+    position: absolute;
+    bottom: 0;
   }
 
 }
