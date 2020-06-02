@@ -43,7 +43,7 @@ export interface ToolbarButtonProps {
   on?: boolean
   title: string
   fa?: boolean
-  tooltipClassname?:string
+  tooltipClassname?: string
 }
 
 
@@ -178,6 +178,16 @@ export default class Toolbar
             tooltipClassname='tooltip-right'
           />
         </div>
+        <div className="fullscreen-button-wraper">
+          <ToolbarButton
+            onClick={this.handleFullscreenClick}
+            className='fullscreen'
+            icon='icon-fullscreen_exit'
+            offIcon='icon-fullscreen'
+            on={this.state.fullScreenEnabled}
+            title='Toggle Fullscreen'
+          />
+        </div>
         {/* <ToolbarButton
           className='send-file'
           icon='icon-file-text2'
@@ -213,15 +223,6 @@ export default class Toolbar
               />
             </React.Fragment>
           )}
-
-          <ToolbarButton
-            onClick={this.handleFullscreenClick}
-            className='fullscreen'
-            icon='icon-fullscreen_exit'
-            offIcon='icon-fullscreen'
-            on={this.state.fullScreenEnabled}
-            title='Toggle Fullscreen'
-          />
 
           {this.props.dialState === DIAL_STATE_IN_CALL && (
             <ToolbarButton
