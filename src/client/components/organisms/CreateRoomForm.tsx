@@ -45,10 +45,10 @@ const CreateRoomFormComponent: FC<TProps> = (props: TProps) => {
       {privateRoom &&
         <Field
           name="password"
-          label={'Password'}
+          label={'Pin code'}
           type="text"
           component={InputField}
-          placeholder={'Enter password'}
+          placeholder={'Enter pin code'}
           validate={[required({ message: 'Field is required' })]}
         />
       }

@@ -27,8 +27,8 @@ const handleSubmit = (values: JoinRoomFormValues, dispatch: Dispatch, props: Pro
       // const { audio, video } = props //TODO разобраться
 
       if (error==='BAD_PASSWORD') throw new SubmissionError({
-        password: 'Wrong password',
-        _error: 'Wrong password'
+        password: 'Wrong pin code',
+        _error: 'Wrong pin code'
       })
 
       try {
