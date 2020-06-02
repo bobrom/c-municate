@@ -181,12 +181,12 @@ export default class Toolbar
           title='Toggle Chat'
         />
 
-        <ToolbarButton
+        {/* <ToolbarButton
           className='send-file'
           icon='icon-file-text2'
           onClick={this.handleSendFile}
           title='Send File'
-        />
+        /> */}
 
         <ToolbarButton
           className='stream-desktop'
