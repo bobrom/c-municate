@@ -21,6 +21,7 @@ export const UsersList: FunctionComponent<ListUsersProps> = () => {
         const comp = (<Card
           bg={'light'}
           key={key}
+          className="mb-3"
         >
           <Card.Body>
             <Row className="bg-white">
