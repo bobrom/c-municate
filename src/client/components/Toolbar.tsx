@@ -186,6 +186,7 @@ export default class Toolbar
             offIcon='icon-fullscreen'
             on={this.state.fullScreenEnabled}
             title='Toggle Fullscreen'
+            tooltipClassname='tooltip-right'
           />
         </div>
         {/* <ToolbarButton
