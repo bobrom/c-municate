@@ -18,7 +18,7 @@ import Chat from './Chat'
 import { Media } from './Media'
 import Notifications from './Notifications'
 import { Side } from './Side'
-import Toolbar from './Toolbar'
+import { Toolbar } from './molecules'
 import Videos from './Videos'
 import { init, hangUp } from '../actions/CallActions'
 import { sendFile, sendMessage } from '../actions/PeerActions'
@@ -76,8 +76,8 @@ class App extends React.PureComponent<AppProps, AppState> {
     const ls = this.props.streams[constants.ME]
     return ls ? keyBy(ls.streams, 'type') : {}
   }
-  
-  render () {
+
+  render() {
     const {
       dismissNotification,
       notifications,
@@ -96,18 +96,18 @@ class App extends React.PureComponent<AppProps, AppState> {
 
     return (
       <div className="app">
-          <Toolbar
-            chatVisible={this.state.chatVisible}
-            dialState={this.props.dialState}
-            messagesCount={messagesCount}
-            onToggleChat={this.handleToggleChat}
-            onSendFile={onSendFile}
-            onHangup={this.onHangup}
-            stream={localStreams[constants.STREAM_TYPE_CAMERA]}
-            desktopStream={localStreams[constants.STREAM_TYPE_DESKTOP]}
-            onGetDesktopStream={this.props.getDesktopStream}
-            onRemoveStream={this.props.removeStream}
-          />
+        <Toolbar
+          chatVisible={this.state.chatVisible}
+          dialState={this.props.dialState}
+          messagesCount={messagesCount}
+          onToggleChat={this.handleToggleChat}
+          onSendFile={onSendFile}
+          onHangup={this.onHangup}
+          stream={localStreams[constants.STREAM_TYPE_CAMERA]}
+          desktopStream={localStreams[constants.STREAM_TYPE_DESKTOP]}
+          onGetDesktopStream={this.props.getDesktopStream}
+          onRemoveStream={this.props.removeStream}
+        />
         {/* <Side className={chatVisibleClassName} top zIndex={1}>
           <Notifications
             dismiss={dismissNotification}
@@ -137,7 +137,7 @@ class App extends React.PureComponent<AppProps, AppState> {
   }
 }
 
-function mapStateToProps (state: State) {
+function mapStateToProps(state: State) {
   return {
     dialState: state.media.dialState,
     streams: state.streams,

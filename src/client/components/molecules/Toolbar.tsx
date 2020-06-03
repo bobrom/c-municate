@@ -1,12 +1,13 @@
 import classnames from 'classnames'
 import React from 'react'
 import screenfull from 'screenfull'
-import { removeStream } from '../actions/StreamActions'
-import { getDesktopStream } from '../actions/MediaActions'
-import { StreamWithURL } from '../redux/reducers/streams'
-import { ME, DIAL_STATE_IN_CALL, DialState } from '../constants'
-import { toggleModal } from '../actions/ModalActions'
-import { SIDEBAR_MODAL } from '../constants'
+import { removeStream } from '../../actions/StreamActions'
+import { getDesktopStream } from '../../actions/MediaActions'
+import { StreamWithURL } from '../../redux/reducers/streams'
+import { ME, DIAL_STATE_IN_CALL, DialState } from '../../constants'
+import { toggleModal } from '../../actions/ModalActions'
+import { SIDEBAR_MODAL } from '../../constants'
+import { ToolbarButton } from '../atom'
 import '@fortawesome/fontawesome-free/js/all.js'
 
 const hidden = {
@@ -47,30 +48,7 @@ export interface ToolbarButtonProps {
 }
 
 
-function ToolbarButton(props: ToolbarButtonProps) {
-  const { blink, on, fa, tooltipClassname } = props
-  const icon = !on && props.offIcon ? props.offIcon : props.icon
-
-  return (
-    <a
-      className={classnames('button', props.className, { blink, on })}
-      onClick={props.onClick}
-      href='#'
-    >
-      {fa
-        ? <span className={classnames('icon', 'flex-center')}>
-          <i className={classnames(icon)}></i>
-        </span>
-        : <span className={classnames('icon', icon)}>
-          {!!props.badge && <span className='badge'>{props.badge}</span>}
-        </span>
-      }
-      <span className={classnames("tooltip", tooltipClassname)}>{props.title}</span>
-    </a>
-  )
-}
-
-export default class Toolbar
+export class Toolbar
   extends React.PureComponent<ToolbarProps, ToolbarState> {
   file = React.createRef<HTMLInputElement>()
 

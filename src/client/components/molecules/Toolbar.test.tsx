@@ -2,12 +2,12 @@ jest.mock('../window')
 import React from 'react'
 import ReactDOM from 'react-dom'
 import TestUtils from 'react-dom/test-utils'
-import { getDesktopStream } from '../actions/MediaActions'
-import { AddStreamPayload, removeStream } from '../actions/StreamActions'
-import { STREAM_TYPE_CAMERA, STREAM_TYPE_DESKTOP, DIAL_STATE_IN_CALL, DialState } from '../constants'
-import { StreamWithURL } from '../redux/reducers/streams'
-import { MediaStream } from '../window'
-import Toolbar, { ToolbarProps } from './Toolbar'
+import { getDesktopStream } from '../../actions/MediaActions'
+import { AddStreamPayload, removeStream } from '../../actions/StreamActions'
+import { STREAM_TYPE_CAMERA, STREAM_TYPE_DESKTOP, DIAL_STATE_IN_CALL, DialState } from '../../constants'
+import { StreamWithURL } from '../../redux/reducers/streams'
+import { MediaStream } from '../../window'
+import { Toolbar, ToolbarProps } from './Toolbar'
 
 describe('components/Toolbar', () => {
 
@@ -20,7 +20,7 @@ describe('components/Toolbar', () => {
       stream: null,
       desktopStream: null,
     }
-    render () {
+    render() {
       return <Toolbar
         chatVisible={this.props.chatVisible}
         dialState={this.props.dialState}
@@ -46,7 +46,7 @@ describe('components/Toolbar', () => {
   let onRemoveStream: jest.MockedFunction<typeof removeStream>
   let desktopStream: StreamWithURL | undefined
   let dialState: DialState
-  async function render () {
+  async function render() {
     dialState = DIAL_STATE_IN_CALL
     mediaStream = new MediaStream()
     onToggleChat = jest.fn()
@@ -146,7 +146,7 @@ describe('components/Toolbar', () => {
           files,
         } as any,
       })
-      expect(onSendFile.mock.calls).toEqual([[ files[0] ]])
+      expect(onSendFile.mock.calls).toEqual([[files[0]]])
     })
   })
 
