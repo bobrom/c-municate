@@ -77,13 +77,7 @@ export default class Video extends React.PureComponent<VideoProps> {
           ref={this.videoRef}
           muted={muted}
         />
-        <div className='video-footer'>
-          <Nickname
-            value={this.props.nickname}
-            onChange={this.props.onChangeNickname}
-            localUser={this.props.localUser}
-          />
-          <Dropdown label={'☰'}>
+        <Dropdown label={'☰'}>
             <li className='action-minimize' onClick={this.handleMinimize}>
               Toggle Minimize
             </li>
@@ -91,6 +85,12 @@ export default class Video extends React.PureComponent<VideoProps> {
               Toggle Fit
             </li>
           </Dropdown>
+        <div className='video-footer'>
+          <Nickname
+            value={this.props.nickname}
+            onChange={this.props.onChangeNickname}
+            localUser={this.props.localUser}
+          />
         </div>
       </div>
     )

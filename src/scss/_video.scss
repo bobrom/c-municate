@@ -23,6 +23,8 @@ $shadow-size: 2px;
   box-shadow: 0px 0px 1px rgba(black, 0.3);
   position: relative;
   display: flex;
+  justify-content: center;
+  align-items: center;
 
   .video-footer {
     position: absolute;
