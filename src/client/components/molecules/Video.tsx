@@ -1,11 +1,11 @@
 import React, { ReactEventHandler } from 'react'
 import classnames from 'classnames'
-import { StreamWithURL } from '../redux/reducers/streams'
-import { NicknameMessage } from '../actions/PeerActions'
-import { Nickname } from './Nickname'
-import { Dropdown } from './Dropdown'
-import { WindowState } from '../redux/reducers/windowStates'
-import { MinimizeTogglePayload } from '../actions/StreamActions'
+import { StreamWithURL } from '../../redux/reducers/streams'
+import { NicknameMessage } from '../../actions/PeerActions'
+import { Nickname } from '../Nickname'
+import { Dropdown } from '../Dropdown'
+import { WindowState } from '../../redux/reducers/windowStates'
+import { MinimizeTogglePayload } from '../../actions/StreamActions'
 
 export interface VideoProps {
   onMinimizeToggle: (payload: MinimizeTogglePayload) => void
@@ -20,7 +20,7 @@ export interface VideoProps {
   localUser?: boolean
 }
 
-export default class Video extends React.PureComponent<VideoProps> {
+export class Video extends React.PureComponent<VideoProps> {
   videoRef = React.createRef<HTMLVideoElement>()
 
   static defaultProps = {

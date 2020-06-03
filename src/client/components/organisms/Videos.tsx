@@ -1,13 +1,13 @@
 import React from 'react'
-import { StreamWithURL, StreamsState } from '../redux/reducers/streams'
+import { StreamWithURL, StreamsState } from '../../redux/reducers/streams'
 import forEach from 'lodash/forEach'
-import { ME } from '../constants'
-import { getNickname } from '../nickname'
-import Video from './Video'
-import { Nicknames } from '../redux/reducers/nicknames'
-import { NicknameMessage } from '../actions/PeerActions'
-import { getStreamKey, WindowStates, WindowState } from '../redux/reducers/windowStates'
-import { MinimizeTogglePayload } from '../actions/StreamActions'
+import { ME } from '../../constants'
+import { getNickname } from '../../nickname'
+import { Video } from '../molecules'
+import { Nicknames } from '../../redux/reducers/nicknames'
+import { NicknameMessage } from '../../actions/PeerActions'
+import { getStreamKey, WindowStates, WindowState } from '../../redux/reducers/windowStates'
+import { MinimizeTogglePayload } from '../../actions/StreamActions'
 
 export interface VideosProps {
   onChangeNickname: (message: NicknameMessage) => void
@@ -29,7 +29,7 @@ interface StreamProps {
   windowState: WindowState
 }
 
-export default class Videos extends React.PureComponent<VideosProps> {
+export class Videos extends React.PureComponent<VideosProps> {
   private getStreams() {
     const { windowStates, peers, streams } = this.props
 
@@ -61,7 +61,7 @@ export default class Videos extends React.PureComponent<VideosProps> {
         return
       }
 
-      userStreams.streams.forEach((stream, i) => {
+      userStreams.streams.forEach((stream: StreamWithURL, i: number) => {
         const key = getStreamKey(userId, stream.stream.id)
         const props: StreamProps = {
           key,
