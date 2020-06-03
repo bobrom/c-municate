@@ -1,4 +1,4 @@
-.toolbar {
+// .toolbar {
 
   .icon {
     position: relative;
@@ -56,8 +56,7 @@
     }
 
     &-bottom {
-      margin-bottom: 0.5rem;
-      bottom: 100%;
+      top: 50%;
     }
 
 
@@ -103,28 +102,28 @@
     animation: bg-blink 1s infinite;
   }
 
-  .users-list-button-wraper {
+  .users-list-button-wrapper {
     position: absolute;
     left: 0;
   }
 
-  .chat-button-wraper {
+  .chat-button-wrapper {
     position: absolute;
     right: 0;
   }
 
-  .other-button-wraper {
+  .other-button-wrapper {
     position: absolute;
     bottom: 0;
   }
 
-  .fullscreen-button-wraper {
+  .fullscreen-button-wrapper {
     position: absolute;
     bottom: 0;
     right: 0;
   }
 
-}
+// }
 
 @-webkit-keyframes bg_blink {
   50% {

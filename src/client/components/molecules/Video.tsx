@@ -6,6 +6,7 @@ import { Nickname } from '../Nickname'
 import { Dropdown } from '../Dropdown'
 import { WindowState } from '../../redux/reducers/windowStates'
 import { MinimizeTogglePayload } from '../../actions/StreamActions'
+import { ToolbarButton, ToolbarButtonOn } from '../atom'
 
 export interface VideoProps {
   onMinimizeToggle: (payload: MinimizeTogglePayload) => void
@@ -30,10 +31,10 @@ export class Video extends React.PureComponent<VideoProps> {
   handleClick: ReactEventHandler<HTMLVideoElement> = e => {
     this.props.play()
   }
-  componentDidMount () {
+  componentDidMount() {
     this.componentDidUpdate()
   }
-  componentDidUpdate () {
+  componentDidUpdate() {
     const { stream } = this.props
     const video = this.videoRef.current!
     const mediaStream = stream && stream.stream || null
@@ -58,13 +59,56 @@ export class Video extends React.PureComponent<VideoProps> {
       v.style.objectFit = v.style.objectFit ? '' : 'contain'
     }
   }
-  render () {
+  render() {
     const { mirrored, muted, userId, windowState } = this.props
+    const minimized=windowState === 'minimized'
     const className = classnames('video-container', {
-      minimized: windowState === 'minimized',
+      minimized: minimized,
       mirrored,
     })
 
+    if (minimized) {
+      return (
+        <div className={className}>
+        <video
+          id={`video-${userId}`}
+          autoPlay
+          onClick={this.handleClick}
+          onLoadedMetadata={() => this.props.play()}
+          playsInline
+          ref={this.videoRef}
+          muted={muted}
+        />
+        <div className='button-wrapper'>
+          <ToolbarButtonOn
+            onClick={this.handleMinimize}
+            className='toggle-minimize'
+            icon='fas fa-search-plus'
+            title='Toggle Maximize'
+            fa
+            tooltipClassname='tooltip-bottom'
+          />
+          <ToolbarButtonOn
+            onClick={this.handleToggleCover}
+            className='toggle-fit'
+            icon='fas fa-arrows-alt'
+            offIcon='fas fa-compress-arrows-alt'
+            title='Toggle Fit'
+            offTitle='Toggle Cover'
+            fa
+            tooltipClassname='tooltip-bottom'
+          />
+        </div >
+        <div className='video-footer'>
+          <Nickname
+            value={this.props.nickname}
+            onChange={this.props.onChangeNickname}
+            localUser={this.props.localUser}
+          />
+        </div>
+      </div>
+      )
+    }
 
     return (
       <div className={className}>
@@ -77,14 +121,26 @@ export class Video extends React.PureComponent<VideoProps> {
           ref={this.videoRef}
           muted={muted}
         />
-        <Dropdown label={'☰'}>
-            <li className='action-minimize' onClick={this.handleMinimize}>
-              Toggle Minimize
-            </li>
-            <li className='action-toggle-fit' onClick={this.handleToggleCover}>
-              Toggle Fit
-            </li>
-          </Dropdown>
+        <div className='button-wrapper'>
+          <ToolbarButtonOn
+            onClick={this.handleMinimize}
+            className='toggle-minimize'
+            icon='fas fa-search-minus'
+            title='Toggle Minimize'
+            fa
+            tooltipClassname='tooltip-bottom'
+          />
+          <ToolbarButtonOn
+            onClick={this.handleToggleCover}
+            className='toggle-fit'
+            icon='fas fa-arrows-alt'
+            offIcon='fas fa-compress-arrows-alt'
+            title='Toggle Fit'
+            offTitle='Toggle Cover'
+            fa
+            tooltipClassname='tooltip-bottom'
+          />
+        </div >
         <div className='video-footer'>
           <Nickname
             value={this.props.nickname}

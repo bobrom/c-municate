@@ -8,7 +8,6 @@ import { ME, DIAL_STATE_IN_CALL, DialState } from '../../constants'
 import { toggleModal } from '../../actions/ModalActions'
 import { SIDEBAR_MODAL } from '../../constants'
 import { ToolbarButton } from '../atom'
-import '@fortawesome/fontawesome-free/js/all.js'
 
 const hidden = {
   display: 'none',
@@ -136,17 +135,16 @@ export class Toolbar
           ref={this.file}
           onChange={this.handleSelectFiles}
         /> */}
-            <div className="users-list-button-wraper">
+            <div className="users-list-button-wrapper">
               <ToolbarButton
                 onClick={this.handleUserListClick}
                 className='users-list'
                 icon='fas fa-users'
-                offIcon='fas fa-users'
                 title='Toggle Users List'
                 fa
               />
             </div>
-            <div className="chat-button-wraper">
+            <div className="chat-button-wrapper">
               <ToolbarButton
                 badge={unreadCount}
                 className='chat'
@@ -158,13 +156,14 @@ export class Toolbar
                 tooltipClassname='tooltip-right'
               />
             </div>
-            <div className="fullscreen-button-wraper">
+            <div className="fullscreen-button-wrapper">
               <ToolbarButton
                 onClick={this.handleFullscreenClick}
                 className='fullscreen'
                 icon='icon-fullscreen_exit'
                 offIcon='icon-fullscreen'
                 on={this.state.fullScreenEnabled}
+                toggle={this.state.fullScreenEnabled}
                 title='Toggle Fullscreen'
                 tooltipClassname='tooltip-right'
               />
@@ -175,7 +174,7 @@ export class Toolbar
           onClick={this.handleSendFile}
           title='Send File'
         /> */}
-            <div className="other-button-wraper">
+            <div className="other-button-wrapper">
               <ToolbarButton
                 className='stream-desktop'
                 icon='icon-display'
@@ -190,6 +189,7 @@ export class Toolbar
                     onClick={this.handleMicClick}
                     className='mute-audio'
                     on={this.state.micMuted}
+                    toggle={this.state.micMuted}
                     icon='icon-mic_off'
                     offIcon='icon-mic'
                     title='Toggle Microphone'
@@ -198,6 +198,7 @@ export class Toolbar
                     onClick={this.handleCamClick}
                     className='mute-video'
                     on={this.state.camDisabled}
+                    toggle={this.state.camDisabled}
                     icon='icon-videocam_off'
                     offIcon='icon-videocam'
                     title='Toggle Camera'

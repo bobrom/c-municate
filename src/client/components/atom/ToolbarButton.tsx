@@ -1,5 +1,5 @@
 import classnames from 'classnames'
-import React from 'react'
+import React, { useState } from 'react'
 import '@fortawesome/fontawesome-free/js/all.js'
 
 export interface ToolbarButtonProps {
@@ -11,14 +11,17 @@ export interface ToolbarButtonProps {
   offIcon?: string
   on?: boolean
   title: string
+  offTitle?:string
   fa?: boolean
   tooltipClassname?: string
+  toggle?:boolean
 }
 
 
-export const ToolbarButton=(props: ToolbarButtonProps)=> {
-  const { blink, on, fa, tooltipClassname='tooltip-left' } = props
-  const icon = !on && props.offIcon ? props.offIcon : props.icon
+export const ToolbarButton = (props: ToolbarButtonProps) => {
+  const { blink, on, fa, tooltipClassname = 'tooltip-left',toggle } = props
+  const icon = !toggle && props.offIcon ? props.offIcon : props.icon
+  const title = !toggle && props.offTitle ? props.offTitle : props.title
 
   return (
     <a
@@ -28,13 +31,31 @@ export const ToolbarButton=(props: ToolbarButtonProps)=> {
     >
       {fa
         ? <span className={classnames('icon', 'flex-center')}>
-          <i className={classnames(icon)}></i>
+          <i key={icon}>
+             <span className={icon} />
+        </i>
         </span>
         : <span className={classnames('icon', icon)}>
           {!!props.badge && <span className='badge'>{props.badge}</span>}
         </span>
       }
-      <span className={classnames("tooltip", tooltipClassname)}>{props.title}</span>
+      <span className={classnames("tooltip", tooltipClassname)}>{title}</span>
     </a>
+  )
+}
+
+export const ToolbarButtonOn = (props: ToolbarButtonProps) => {
+  const [toggle, setToggle] = useState(false)
+  const onClick = () => {
+    setToggle(!toggle)
+    props.onClick()
+  }
+
+  return (
+    <ToolbarButton
+      {...props}
+      toggle={toggle}
+      onClick={onClick}
+    />
   )
 }

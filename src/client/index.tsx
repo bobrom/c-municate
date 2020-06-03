@@ -3,7 +3,7 @@ import 'webrtc-adapter'
 import { Room } from './components/page/Room'
 import {Home} from './components/page/Home'
 import { init } from './actions/CallActions'
-
+import '@fortawesome/fontawesome-free/js/all.js'
 
 import React, { useEffect } from 'react'
 import ReactDOM from 'react-dom'
