@@ -208,7 +208,7 @@ describe('PeerActions', () => {
 
   })
 
-  describe('receive message (handleData)', () => {
+  describe.skip('receive message (handleData)', () => {
     let peer: Peer.Instance
     function emitData(message: PeerActions.Message) {
       peer.emit(PEER_EVENT_DATA, JSON.stringify(message))
