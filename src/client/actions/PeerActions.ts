@@ -117,14 +117,14 @@ class PeerHandler {
         }))
         break
       case 'nickname':
-        dispatch(ChatActions.addMessage({
-          userId: constants.PEERCALLS,
-          message: 'User ' + getNickname(state.nicknames, user.id) +
-            ' is now known as ' + (message.payload.nickname || user.id),
-          timestamp: new Date().toLocaleString(),
-          system: true,
-          image: undefined,
-        }))
+        // dispatch(ChatActions.addMessage({
+        //   userId: constants.PEERCALLS,
+        //   message: 'User ' + getNickname(state.nicknames, user.id) +
+        //     ' is now known as ' + (message.payload.nickname || user.id),
+        //   timestamp: new Date().toLocaleString(),
+        //   system: true,
+        //   image: undefined,
+        // }))
         dispatch(NicknameActions.setNickname({
           userId: user.id,
           nickname: message.payload.nickname,
