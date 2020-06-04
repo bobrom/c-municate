@@ -6,6 +6,8 @@ $shadow-size: 2px;
 }
 
 .videos-grid {
+  @import '_buttons';
+  
   position: absolute;
   bottom: 0;
   left: 0;
@@ -118,6 +120,8 @@ $shadow-size: 2px;
 }
 
 .videos-toolbar {
+  @import '_buttons';
+
   display: flex;
   flex-wrap: nowrap;
   justify-content: flex-end;
