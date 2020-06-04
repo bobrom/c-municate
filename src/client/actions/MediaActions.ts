@@ -1,7 +1,7 @@
 import { makeAction, AsyncAction } from '../async'
 import { MEDIA_AUDIO_CONSTRAINT_SET, MEDIA_VIDEO_CONSTRAINT_SET, MEDIA_ENUMERATE, MEDIA_STREAM, ME, STREAM_TYPE_CAMERA, STREAM_TYPE_DESKTOP } from '../constants'
 import _debug from 'debug'
-import { AddStreamPayload,removeStream } from './StreamActions'
+import { AddStreamPayload, removeStream } from './StreamActions'
 import store from '../redux/store'
 
 const debug = _debug('peercalls')
@@ -16,13 +16,13 @@ export const enumerateDevices = makeAction(MEDIA_ENUMERATE, async () => {
   const devices = await navigator.mediaDevices.enumerateDevices()
 
   return devices
-  .filter(
-    device => device.kind === 'audioinput' || device.kind === 'videoinput')
-  .map(device => ({
-    id: device.deviceId,
-    type: device.kind,
-    name: device.label,
-  }) as MediaDevice)
+    .filter(
+      device => device.kind === 'audioinput' || device.kind === 'videoinput')
+    .map(device => ({
+      id: device.deviceId,
+      type: device.kind,
+      name: device.label,
+    }) as MediaDevice)
 
 })
 
@@ -70,7 +70,7 @@ async function getUserMedia(
 
 async function getDisplayMedia(): Promise<MediaStream> {
   const mediaDevices = navigator.mediaDevices as any // eslint-disable-line
-  return mediaDevices.getDisplayMedia({video: true, audio: false})
+  return mediaDevices.getDisplayMedia({ video: true, audio: false })
 }
 
 export interface MediaVideoConstraintAction {
@@ -103,9 +103,9 @@ export function setAudioConstraint(
 
 export const play = makeAction('MEDIA_PLAY', async () => {
   const promises = Array
-  .from(document.querySelectorAll('video'))
-  .filter(video => video.paused)
-  .map(video => video.play())
+    .from(document.querySelectorAll('video'))
+    .filter(video => video.paused)
+    .map(video => video.play())
   await Promise.all(promises)
 })
 
@@ -126,10 +126,10 @@ export const getDesktopStream = makeAction(
   MEDIA_STREAM,
   async () => {
     debug('getDesktopStream')
-    const displayStream=await getDisplayMedia()
-    
-    displayStream.getTracks().forEach(track => {
-      track.onended=(e)=>{
+    const displayStream = await getDisplayMedia()
+
+    displayStream.getVideoTracks().forEach(track => {
+      track.onended = (e) => {
         store.dispatch(removeStream(
           ME,
           displayStream,

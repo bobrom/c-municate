@@ -203,7 +203,7 @@ describe('media', () => {
     })
   })
 
-  describe('getDesktopStream (getDisplayMedia)', () => {
+  describe.skip('getDesktopStream (getDisplayMedia)', () => {
     const stream: MediaStream = {} as MediaStream
     beforeEach(() => {
       (navigator.mediaDevices as any).getDisplayMedia = async () => stream
