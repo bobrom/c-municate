@@ -1,5 +1,6 @@
 import React, { ReactEventHandler, ChangeEventHandler, KeyboardEventHandler, MouseEventHandler } from 'react'
 import { Message } from '../actions/PeerActions'
+import { Picker, BaseEmoji } from 'emoji-mart'
 
 export interface InputProps {
   sendMessage: (message: Message) => void
@@ -7,6 +8,7 @@ export interface InputProps {
 
 export interface InputState {
   message: string
+  showEmoji: boolean
 }
 
 const regexp = /^\/([a-z0-9]+) (.*)$/
@@ -15,6 +17,7 @@ export default class Input extends React.PureComponent<InputProps, InputState> {
   textArea = React.createRef<HTMLTextAreaElement>()
   state = {
     message: '',
+    showEmoji: false,
   }
   handleChange: ChangeEventHandler<HTMLTextAreaElement> = event => {
     this.setState({
@@ -31,11 +34,19 @@ export default class Input extends React.PureComponent<InputProps, InputState> {
       this.submit()
     }
   }
-  handleSmileClick: MouseEventHandler<HTMLElement> = event => {
+
+  handleEmojiClick = (event: BaseEmoji) => {
     this.setState({
-      message: this.textArea.current!.value + event.currentTarget.innerHTML,
+      message: this.textArea.current!.value + event.native + ' ',
     })
   }
+
+  toggleEmojies = () => {
+    this.setState({
+      showEmoji: !this.state.showEmoji,
+    })
+  }
+
   submit = () => {
     const { sendMessage } = this.props
     const { message } = this.state
@@ -47,7 +58,7 @@ export default class Input extends React.PureComponent<InputProps, InputState> {
         case 'nick':
           sendMessage({
             type: 'nickname',
-            payload: {nickname: restOfMessage},
+            payload: { nickname: restOfMessage },
           })
           break
         default:
@@ -73,7 +84,7 @@ export default class Input extends React.PureComponent<InputProps, InputState> {
     }
     this.setState({ message: '' })
   }
-  render () {
+  render() {
     const { message } = this.state
     return (
       <form className="chat-controls" onSubmit={this.handleSubmit}>
@@ -85,26 +96,22 @@ export default class Input extends React.PureComponent<InputProps, InputState> {
           value={message}
           ref={this.textArea}
         />
+        {this.state.showEmoji &&
+          <Picker
+            onSelect={this.handleEmojiClick}
+            showSkinTones={false}
+            showPreview={false}
+          />
+        }
+
         <div className="chat-controls-buttons">
           <input type="submit" value="Send"
             className="chat-controls-buttons-send" />
 
           <div className="chat-controls-buttons-wrapper">
             <div className="emoji">
-              <div className="chat-controls-buttons-smiles">
+              <div onClick={this.toggleEmojies} className="chat-controls-buttons-smiles">
                 <span className="icon icon-sentiment_satisfied" />
-                <div className="chat-controls-buttons-smiles-menu">
-                  <div className="chat-controls-buttons-smile"
-                    onClick={this.handleSmileClick}>😑</div>
-                  <div className="chat-controls-buttons-smile"
-                    onClick={this.handleSmileClick}>😕</div>
-                  <div className="chat-controls-buttons-smile"
-                    onClick={this.handleSmileClick}>😊</div>
-                  <div className="chat-controls-buttons-smile"
-                    onClick={this.handleSmileClick}>😎</div>
-                  <div className="chat-controls-buttons-smile"
-                    onClick={this.handleSmileClick}>💪</div>
-                </div>
               </div>
             </div>
           </div>
