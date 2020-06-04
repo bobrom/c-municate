@@ -1,7 +1,8 @@
 import { makeAction, AsyncAction } from '../async'
 import { MEDIA_AUDIO_CONSTRAINT_SET, MEDIA_VIDEO_CONSTRAINT_SET, MEDIA_ENUMERATE, MEDIA_STREAM, ME, STREAM_TYPE_CAMERA, STREAM_TYPE_DESKTOP } from '../constants'
 import _debug from 'debug'
-import { AddStreamPayload } from './StreamActions'
+import { AddStreamPayload,removeStream } from './StreamActions'
+import store from '../redux/store'
 
 const debug = _debug('peercalls')
 
@@ -125,8 +126,19 @@ export const getDesktopStream = makeAction(
   MEDIA_STREAM,
   async () => {
     debug('getDesktopStream')
+    const displayStream=await getDisplayMedia()
+    
+    displayStream.getTracks().forEach(track => {
+      track.onended=(e)=>{
+        store.dispatch(removeStream(
+          ME,
+          displayStream,
+        ))
+      }
+    })
+
     const payload: AddStreamPayload = {
-      stream: await getDisplayMedia(),
+      stream: displayStream,
       type: STREAM_TYPE_DESKTOP,
       userId: ME,
     }
