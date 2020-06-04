@@ -6,12 +6,13 @@ import { Nicknames } from '../redux/reducers/nicknames'
 import Input from './Input'
 import { ME } from '../constants'
 import { getNickname } from '../nickname'
+import { Avatar } from './atom'
 
 export interface MessageProps {
   message: ChatMessage
 }
 
-function MessageEntry (props: MessageProps) {
+function MessageEntry(props: MessageProps) {
   const { message } = props
   return (
     <p className="message-text">
@@ -39,11 +40,11 @@ export default class Chat extends React.PureComponent<ChatProps> {
     const chatHistoryRef = this.chatHistoryRef.current!
     chatHistoryRef.scrollTop = chatHistoryRef.scrollHeight
   }
-  componentDidMount () {
+  componentDidMount() {
     this.scrollToBottom()
     this.focus()
   }
-  componentDidUpdate () {
+  componentDidUpdate() {
     this.scrollToBottom()
     this.focus()
   }
@@ -52,7 +53,7 @@ export default class Chat extends React.PureComponent<ChatProps> {
       this.inputRef.current?.textArea.current?.focus()
     }
   }
-  render () {
+  render() {
     const { messages, sendMessage } = this.props
     return (
       <div className={classnames('chat-container', {
@@ -84,34 +85,38 @@ export default class Chat extends React.PureComponent<ChatProps> {
                     {message.image ? (
                       <img className="chat-item-img" src={message.image} />
                     ) : (
-                      <span className="chat-item-img icon icon-face" />
-                    )}
+                        <Avatar
+                          title={getNickname(this.props.nicknames, message.userId)}
+                        />
+                      )}
                   </div>
                 ) : (
-                  <div className="chat-item chat-item-other">
-                    {message.image ? (
-                      <img className="chat-item-img" src={message.image} />
-                    ) : (
-                      <span className="chat-item-img icon icon-face" />
-                    )}
-                    <div className="message">
-                      <span className="message-user-name">
-                        {getNickname(this.props.nicknames, message.userId)}
-                      </span>
-                      <span className="icon icon-schedule" />
-                      <time className="message-time">{message.timestamp}</time>
-                      <MessageEntry message={message} />
+                    <div className="chat-item chat-item-other">
+                      {message.image ? (
+                        <img className="chat-item-img" src={message.image} />
+                      ) : (
+                          <Avatar
+                            title={getNickname(this.props.nicknames, message.userId)}
+                          />
+                        )}
+                      <div className="message">
+                        <span className="message-user-name">
+                          {getNickname(this.props.nicknames, message.userId)}
+                        </span>
+                        <span className="icon icon-schedule" />
+                        <time className="message-time">{message.timestamp}</time>
+                        <MessageEntry message={message} />
+                      </div>
                     </div>
-                  </div>
-                )}
+                  )}
               </div>
             ))
           ) : (
-            <div className="chat-empty">
-              <span className="chat-empty-icon icon icon-question_answer" />
-              <div className="chat-empty-message">No Notifications</div>
-            </div>
-          )}
+              <div className="chat-empty">
+                <span className="chat-empty-icon icon icon-question_answer" />
+                <div className="chat-empty-message">No Notifications</div>
+              </div>
+            )}
 
         </div>
 
