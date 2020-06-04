@@ -25,11 +25,12 @@ export default function messages (
   state = defaultState, action: MessageAddAction | NotificationAddAction,
 ): MessagesState {
   switch (action.type) {
-    case constants.NOTIFY:
-      return {
-        ...state,
-        list: [...state.list, convertNotificationToMessage(action)],
-      }
+    //remove notify from chat
+    // case constants.NOTIFY:
+    //   return {
+    //     ...state,
+    //     list: [...state.list, convertNotificationToMessage(action)],
+    //   }
     case constants.MESSAGE_ADD:
       return {
         count: action.payload.system ? state.count : state.count + 1,
