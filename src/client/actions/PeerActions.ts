@@ -67,7 +67,7 @@ class PeerHandler {
         peer.addTrack(track, s.stream)
       })
     })
-    const nickname = state.nicknames[constants.ME]
+    const nickname = state.nicknames[constants.ME].nickname
     if (nickname) {
       sendData(peer, {
         payload: {nickname},
@@ -109,12 +109,12 @@ class PeerHandler {
     debug('peer: %s, message: %o', user.id, message)
     switch (message.type) {
       case 'file':
-        dispatch(ChatActions.addMessage({
-          userId: user.id,
-          message: message.payload.name,
-          timestamp: new Date().toLocaleString(),
-          image: message.payload.data,
-        }))
+        // dispatch(ChatActions.addMessage({
+        //   userId: user.id,
+        //   message: message.payload.name,
+        //   timestamp: new Date().toLocaleString(),
+        //   image: message.payload.data,
+        // }))
         break
       case 'nickname':
         // dispatch(ChatActions.addMessage({
@@ -277,22 +277,22 @@ export const sendMessage = (message: Message) =>
     message.type, Object.keys(peers).length)
   switch (message.type) {
     case 'file':
-      dispatch(ChatActions.addMessage({
-        userId: constants.ME,
-        message: 'Send file: "' +
-          message.payload.name + '" to all peers',
-        timestamp: new Date().toLocaleString(),
-        image: message.payload.data,
-      }))
+      // dispatch(ChatActions.addMessage({
+      //   userId: constants.ME,
+      //   message: 'Send file: "' +
+      //     message.payload.name + '" to all peers',
+      //   timestamp: new Date().toLocaleString(),
+      //   image: message.payload.data,
+      // }))
       break
     case 'nickname':
-      dispatch(ChatActions.addMessage({
-        userId: constants.PEERCALLS,
-        message: 'You are now known as: ' + message.payload.nickname,
-        timestamp: new Date().toLocaleString(),
-        system: true,
-        image: undefined,
-      }))
+      // dispatch(ChatActions.addMessage({
+      //   userId: constants.PEERCALLS,
+      //   message: 'You are now known as: ' + message.payload.nickname,
+      //   timestamp: new Date().toLocaleString(),
+      //   system: true,
+      //   image: undefined,
+      // }))
       dispatch(NicknameActions.setNickname({
         userId: constants.ME,
         nickname: message.payload.nickname,

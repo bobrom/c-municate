@@ -22,13 +22,13 @@ export type MediaProps = MediaState & {
   logWarning: typeof warning
   logError: typeof error
   onSetNickname: typeof setNickname
-  nickname?: string
+  nickname: string
 }
 
 function mapStateToProps(state: State) {
   return {
     ...state.media,
-    nickname: state.nicknames[ME],
+    nickname: state.nicknames[ME].nickname,
     visible: state.media.dialState === DIAL_STATE_HUNG_UP,
   }
 }

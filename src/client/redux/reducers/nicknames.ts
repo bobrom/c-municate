@@ -3,15 +3,24 @@ import { NicknameActions } from '../../actions/NicknameActions'
 import { RemovePeerAction } from '../../actions/PeerActions'
 import omit from 'lodash/omit'
 
-export type Nicknames = Record<string, string | undefined>
+const generateColor = () => {
+  return '#' + Math.random().toString(16).substr(-6);
+}
+
+export interface Nicknames {
+  [name: string]: { nickname: string; avatarColor: string; }
+}
 
 const defaultState: Nicknames = {
-  [ME]: '',
+  [ME]: {
+    nickname: '',
+    avatarColor: '#000'
+  },
 }
 
 export default function nicknames(
   state = defaultState,
-    action: NicknameActions | RemovePeerAction,
+  action: NicknameActions | RemovePeerAction,
 ) {
   switch (action.type) {
     case PEER_REMOVE:
@@ -19,7 +28,10 @@ export default function nicknames(
     case NICKNAME_SET:
       return {
         ...state,
-        [action.payload.userId]: action.payload.nickname,
+        [action.payload.userId]: {
+          nickname: action.payload.nickname,
+          avatarColor: generateColor()
+        }
       }
     default:
       return state

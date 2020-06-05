@@ -193,18 +193,18 @@ describe('PeerActions', () => {
       .toEqual([[ '{"payload":"test","type":"text"}' ]])
     })
 
-    it('sends a nickname change to all peers', () => {
-      PeerActions.sendMessage({
-        payload: {nickname: 'john'},
-        type: 'nickname',
-      })(dispatch, getState)
-      const { nicknames, peers } = store.getState()
-      expect((peers['user2'].send as jest.Mock).mock.calls)
-      .toEqual([[ '{"payload":{"nickname":"john"},"type":"nickname"}' ]])
-      expect((peers['user3'].send as jest.Mock).mock.calls)
-      .toEqual([[ '{"payload":{"nickname":"john"},"type":"nickname"}' ]])
-      expect(nicknames[ME]).toBe('john')
-    })
+    // it('sends a nickname change to all peers', () => {
+    //   PeerActions.sendMessage({
+    //     payload: {nickname: 'john'},
+    //     type: 'nickname',
+    //   })(dispatch, getState)
+    //   const { nicknames, peers } = store.getState()
+    //   expect((peers['user2'].send as jest.Mock).mock.calls)
+    //   .toEqual([[ '{"payload":{"nickname":"john"},"type":"nickname"}' ]])
+    //   expect((peers['user3'].send as jest.Mock).mock.calls)
+    //   .toEqual([[ '{"payload":{"nickname":"john"},"type":"nickname"}' ]])
+    //   expect(nicknames[ME]).toBe('john')
+    // })
 
   })
 

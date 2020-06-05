@@ -32,7 +32,7 @@ interface EditableNicknameProps {
 const MemoEditableNickname = React.memo(EditableNickname)
 
 function EditableNickname(props: EditableNicknameProps) {
-  const nickname: string=useSelector((state: State) => state.nicknames[constants.ME]) as string
+  const nickname: string=useSelector((state: State) => state.nicknames[constants.ME].nickname) as string
 
   const [value, setValue] = React.useState(props.value)
   const handleChange =
