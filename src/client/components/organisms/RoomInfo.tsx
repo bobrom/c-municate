@@ -38,7 +38,7 @@ export const RoomInfo: FC<Props> = (props) => {
             onClick={() => {
               showModal(INVITE_FRIEND_MODAL)
             }}
-          >Invite a friend</Button>
+          >Invite person</Button>
           <Button
             className="mx-2"
             variant="danger"

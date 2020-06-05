@@ -1,13 +1,17 @@
 import React from 'react'
 import { Col, Row, Container, Modal, Form, Button } from 'react-bootstrap'
+import { useSelector } from 'react-redux'
+
+import { State } from '../../redux/store'
 import { history } from '../../history'
 import { connectModal } from 'redux-modal'
 import { INVITE_FRIEND_MODAL } from '../../constants'
 
 const InviteFriend = (props: any) => {
   const { show, handleHide } = props
-
-  const roomAddress=`${document.location.host}${history.location.pathname}`
+  const currentRoom: any = useSelector((state: State) => state.rooms.currentRoom)
+  const { password, privateRoom } = { ...currentRoom } as any
+  const roomAddress = `${document.location.host}${history.location.pathname}`
 
   return (
     <Modal
@@ -19,29 +23,40 @@ const InviteFriend = (props: any) => {
     >
       <Modal.Header closeButton onHide={() => { }}>
         <Modal.Title id="contained-modal-title-vcenter">
-          Invite Friend
+          Invite person
         </Modal.Title>
       </Modal.Header>
       <Modal.Body>
-        <p>Copy room address and send your friends</p>
         <Container>
+          <Form.Row className={'mb-3 align-items-end'}>
+            <Col>
+              <Form.Label>{'Copy room address'}</Form.Label>
+              <Form.Control
+                disabled={true}
+                value={roomAddress}
+              />
+            </Col>
+            <Col md="auto">
+              <Button
+                variant="primary"
+                type="submit"
+                onClick={() => { navigator.clipboard.writeText(roomAddress) }}
+              >
+                Copy Room address
+                </Button>
+            </Col>
+          </Form.Row>
+          {privateRoom &&
             <Form.Row>
               <Col>
+                <Form.Label>{'And inform pin code'}</Form.Label>
                 <Form.Control
                   disabled={true}
-                  value={roomAddress}
+                  value={password}
                 />
               </Col>
-              <Col md="auto">
-                <Button
-                  variant="primary"
-                  type="submit"
-                  onClick={() => {navigator.clipboard.writeText(roomAddress)}}
-                >
-                  Copy Room address
-                </Button>
-              </Col>
             </Form.Row>
+          }
         </Container>
       </Modal.Body>
     </Modal>
