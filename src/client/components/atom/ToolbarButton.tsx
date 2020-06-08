@@ -39,7 +39,7 @@ export const ToolbarButton = (props: ToolbarButtonProps) => {
           {!!props.badge && <span className='badge'>{props.badge}</span>}
         </span>
       }
-      <span className={classnames("tooltip", tooltipClassname)}>{title}</span>
+      <span className={classnames('tooltip', tooltipClassname)}>{title}</span>
     </a>
   )
 }
