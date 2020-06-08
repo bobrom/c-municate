@@ -1,52 +1,31 @@
 import { createRoom } from '../../actions/CallActions'
 import { CREATE_ROOM_MODAL } from '../../constants'
 import { hideModal } from '../../actions/ModalActions'
-import socket from '../../socket'
-
+import { NewRoom } from '../../../shared'
 
 const CREATE_ROOM_FORM = 'createRoomForm'
 
-interface CreateRoomFormValues {
-  title: string
-  description: string
-  privateRoom: boolean
-  password: string
-}
+type CreateRoomFormValues = NewRoom
 
-const handleSubmit = (values: CreateRoomFormValues) => {//TODO переделать чтоб возвращал promise (submitting заработает)
-  console.log('handleSubmit')
-
-  try {
-    createRoom({
+const handleSubmit = (values: CreateRoomFormValues) => createRoom({
       title: values.title,
       description: values.description,
       privateRoom: values.privateRoom,
       password: values.password,
     })
-    hideModal(CREATE_ROOM_MODAL)
-  } catch (err) {
-    // props.logError('Error dialling: {0}', err)
-  }
-}
-
-export const checkRoomTitle = (title: any) => new Promise((resolve, reject) => {
-  socket.emit('checkRoomTitle', { title },
-    (titleFree: boolean) => {
-      resolve(titleFree)
+    .then(()=>{
+      hideModal(CREATE_ROOM_MODAL)
     })
-})
-
-const asyncValidate = (values: CreateRoomFormValues) => {
-  return checkRoomTitle(values.title).then((titleFree) => {
-    if (!titleFree) throw { title: 'That title is taken' }
-  })
-}
+    .catch(
+      (e)=>{
+        console.log(e)
+      },
+    )
 
 const createRoomForm = {
   form: CREATE_ROOM_FORM,
   destroyOnUnmount: false,
   enableReinitialize: true,
-  asyncValidate,
   asyncChangeFields: ['title'],
   onSubmit: handleSubmit,
   initialValues: {

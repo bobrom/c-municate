@@ -1,11 +1,11 @@
 'use strict'
 import _debug from 'debug'
-import { ServerSocket, TypedIO } from '../shared'
+import { ServerSocket, TypedIO, Rooms, Room, NewRoom } from '../shared'
 import { Store } from './store'
 import { config } from './config'
 import pickBy from 'lodash/pickBy'
 
-const rooms: any = {}
+const rooms: Rooms = {}
 
 const debug = _debug('peercalls:socket')
 
@@ -116,10 +116,21 @@ export default function handleSocket(
   })
 
   socket.on('createRoom', (payload, fn?) => {
-    rooms[payload.title] = { ...payload, createTime: new Date().getTime(), users: {}, userCount: 0 }
+    try {
+      let roomUrl = payload.title.replace(' ', '-')
 
-    fn(payload.title)
-    io.sockets.emit('rooms', getPublickRooms(rooms))
+      if (rooms[roomUrl]) {
+        roomUrl = generateUrl(roomUrl)
+      }
+
+      rooms[roomUrl] = { ...payload, createTime: new Date().getTime(), users: {}, userCount: 0 }
+
+      fn(roomUrl)
+      io.sockets.emit('rooms', getPublickRooms(rooms))
+    } catch (e) {
+      fn({ error: e })
+    }
+
   })
 
   socket.on('checkRoom', (payload, fn?) => {
@@ -129,16 +140,6 @@ export default function handleSocket(
       fn({ privateRoom: rooms[roomId].privateRoom, roomIsExist: true })
     } else {
       fn({ roomIsExist: false })
-    }
-  })
-
-  socket.on('checkRoomTitle', (payload, fn?) => {
-    const { title } = payload
-    const titleFree = !Object.values(rooms).some((room: any) => room.title === title)
-    if (titleFree) {
-      fn(true)
-    } else {
-      fn(false)
     }
   })
 
@@ -204,8 +205,16 @@ export default function handleSocket(
     }
   }
 
-  const getPublickRooms=(rooms: any) => {
+  const getPublickRooms = (rooms: any) => {
     return pickBy(rooms, (room) => !room.privateRoom)
+  }
+
+  const generateUrl = (roomUrl: string): string => {
+    let n = 1
+    while (rooms[`${roomUrl}${n}`]) {
+      n++
+    }
+    return `${roomUrl}${n}`
   }
 }
 

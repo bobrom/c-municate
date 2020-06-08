@@ -1,10 +1,12 @@
+import { Room } from '../../../shared'
+
 const ROOMS_SET = 'ROOMS_SET'
 const CURRENT_ROOM_SET = 'CURRENT_ROOM_SET'
 const ROOM_NOT_EXIST = 'ROOM_NOT_EXIST'
 
 export type Rooms = {
   rooms: any
-  currentRoom: any
+  currentRoom: Room | null
   roomNotExist: boolean
 }
 
@@ -46,7 +48,7 @@ export function setRooms(rooms: any) {
   }
 }
 
-export function setCurrentRoom(room: any) {
+export function setCurrentRoom(room: Room | null) {
   return {
     type: CURRENT_ROOM_SET,
     room,

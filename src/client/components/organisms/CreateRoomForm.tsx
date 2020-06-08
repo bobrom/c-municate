@@ -32,7 +32,7 @@ const CreateRoomFormComponent: FC<TProps> = (props: TProps) => {
         type="text"
         component={InputField}
         placeholder={'Enter room title'}
-        validate={[required({ message: 'Field is required' }), format({ with: /^[a-zA-Z0-9-_]+$/g, message: 'Invalid characters' })]}
+        validate={[required({ message: 'Field is required' }), format({ with: /^[a-zA-Z0-9-_ ]+$/g, message: 'Invalid characters' })]}
       />
       <Field
         name="description"

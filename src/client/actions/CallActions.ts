@@ -19,6 +19,7 @@ import { setRooms, setCurrentRoom } from '../redux/reducers/rooms'
 import { history } from '../history'
 import * as constants from '../constants'
 import { removeStream } from '../actions/StreamActions'
+import { NewRoom } from '../../shared'
 
 let currentRoomId = '' //TODO писать в редукс
 
@@ -78,12 +79,14 @@ export const dial = makeAction(
   }),
 )
 
-export const createRoom = (room: any) => {//TODO разобраться как организовать со статусами запросов через makeAction
+export const createRoom = (room: NewRoom) => new Promise<void>((resolve, reject)=>{//TODO разобраться как организовать со статусами запросов через makeAction
   socket.emit(SOCKET_EVENT_CREATE_ROOM, room, (roomId: string) => {
-    console.log('roomCreated', room)
+    console.log('roomCreated', roomId)
     history.push(`/room/${roomId}`)
+    resolve()
   })
-}
+  setTimeout(reject, 10000, new Error('CREATE_ROOM_ERROR_TIMEOUT'))
+})
 
 export type HangUpAction = {
   type: 'HANG_UP'

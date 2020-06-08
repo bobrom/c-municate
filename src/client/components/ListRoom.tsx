@@ -21,6 +21,7 @@ export const ListRoomComponent: FunctionComponent<ListRoomProps> = () => {
         <Card.Body>
           <Row className="bg-white">
             <Col>
+              <Card.Text>{`ID: ${key}`}</Card.Text>
               <Card.Title>{rooms[key].title}</Card.Title>
               <Card.Text>{rooms[key].description}</Card.Text>
             </Col>
