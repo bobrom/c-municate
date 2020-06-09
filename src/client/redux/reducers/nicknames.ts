@@ -23,8 +23,8 @@ export default function nicknames(
   action: NicknameActions | RemovePeerAction,
 ) {
   switch (action.type) {
-    case PEER_REMOVE:
-      return omit(state, [action.payload.userId])
+    // case PEER_REMOVE:
+    //   return omit(state, [action.payload.userId])
     case NICKNAME_SET:
       return {
         ...state,
