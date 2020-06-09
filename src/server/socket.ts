@@ -73,9 +73,20 @@ export default function handleSocket(
       return
     }
 
+    if (rooms[room].users[userId] && rooms[room].users[userId].online) {
+      fn && fn({ error: 'USER_DUBLICATE' })
+      return
+    }
+
     socket.join(room)
 
-    rooms[room].users[userId] = { nickname, joinTime: new Date().getTime(), online: true }
+    if (rooms[room].users[userId]) {
+      const joinTimeArray=rooms[room].users[userId].joinTime
+      joinTimeArray.push(new Date().getTime())
+      rooms[room].users[userId] = { nickname, joinTime: joinTimeArray, online: true }
+    }else{
+      rooms[room].users[userId] = { nickname, joinTime: [new Date().getTime()], online: true }
+    }
     rooms[room].userCount = rooms[room].userCount + 1
 
     io.sockets.emit('rooms', getPublickRooms(rooms))

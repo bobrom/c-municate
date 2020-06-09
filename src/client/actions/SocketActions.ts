@@ -96,6 +96,8 @@ export function handshake (options: HandshakeOptions) {
     room: roomName,
     userId,
     nickname,
+  },(res: any)=>{
+    console.log('res',res)//TODO обработка ошибок
   })
 }
 
