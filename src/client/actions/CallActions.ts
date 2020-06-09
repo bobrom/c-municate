@@ -15,7 +15,7 @@ import store, { ThunkResult } from '../redux/store'
 import { userId } from '../window'
 import * as NotifyActions from './NotifyActions'
 import * as SocketActions from './SocketActions'
-import { setRooms, setCurrentRoom } from '../redux/reducers/rooms'
+import { setRooms, setCurrentRoom, setLocalUserId } from '../redux/reducers/rooms'
 import { history } from '../history'
 import * as constants from '../constants'
 import { removeStream } from '../actions/StreamActions'
@@ -43,6 +43,15 @@ const initialize = (): InitializeAction => ({
 
 export const init = (): ThunkResult<Promise<void>> => async dispatch => {
   return new Promise(resolve => {
+
+    const localUserId=localStorage.getItem('userId')
+    if (!localUserId) {
+      localStorage.setItem('userId',userId) 
+      dispatch(setLocalUserId(userId))
+    }else {
+      dispatch(setLocalUserId(localUserId))
+    }
+
     socket.on('connect', () => {
       dispatch(NotifyActions.warning('Connected to server socket'))
       dispatch(initialize())
@@ -66,12 +75,15 @@ export const init = (): ThunkResult<Promise<void>> => async dispatch => {
 export const dial = makeAction(
   DIAL,
   ({ roomId, nickname }: DialActionProps) => new Promise<void>((resolve, reject) => {
+    const state = store.getState()
+    const localUserId=state.rooms.localUserId
+
     currentRoomId = roomId
     SocketActions.handshake({
       socket,
       roomName: roomId,
       nickname,
-      userId,
+      userId:localUserId,
       store,
     })
     socket.once(SOCKET_EVENT_USERS, () => resolve())
@@ -98,12 +110,14 @@ export const hangUp = (): HangUpAction => {
   const ls = state.streams[constants.ME]
   const localStreams = ls ? keyBy(ls.streams, 'type') : {}
 
+  const localUserId=state.rooms.localUserId
+
   forEach(localStreams, s => {
     store.dispatch(removeStream(constants.ME, s.stream))
   })
 
   SocketActions.removeEventListeners(socket)
-  socket.emit('leaveRoom', { userId, roomId: currentRoomId }, () => {
+  socket.emit('leaveRoom', { userId:localUserId, roomId: currentRoomId }, () => {
     store.dispatch(setCurrentRoom(null))
     history.push(`/`)
   })
