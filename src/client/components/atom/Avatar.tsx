@@ -11,7 +11,7 @@ export const Avatar = (props: AvatarProps) => {
   const {
     online,
     backgroundColor,
-    title
+    title,
   } = props
 
   return (
