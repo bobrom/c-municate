@@ -4,6 +4,7 @@ import { ServerSocket, TypedIO, Rooms, Room, NewRoom } from '../shared'
 import { Store } from './store'
 import { config } from './config'
 import pickBy from 'lodash/pickBy'
+import filter from 'lodash/filter'
 
 const rooms: Rooms = {}
 
@@ -31,11 +32,10 @@ export default function handleSocket(
 
       Object.keys(rooms).map((roomId) => { //TODO почему то socket.rooms пустой, надо придумать как удалять юзеров не перебирая все румы
         console.log('disconnect roomId', roomId)
-        const users = rooms[roomId].users
-        delete users[userId]
-        rooms[roomId].users = users
 
-        removeRoom(roomId, users)
+        rooms[roomId].users[userId].online = false
+
+        removeRoom(roomId, rooms[roomId].users)
 
         io.to(roomId).emit('currentRoom', {
           currentRoom: rooms[roomId],
@@ -75,7 +75,7 @@ export default function handleSocket(
 
     socket.join(room)
 
-    rooms[room].users[userId] = { nickname, joinTime: new Date().getTime() }
+    rooms[room].users[userId] = { nickname, joinTime: new Date().getTime(), online: true }
     rooms[room].userCount = rooms[room].userCount + 1
 
     io.sockets.emit('rooms', getPublickRooms(rooms))
@@ -98,12 +98,10 @@ export default function handleSocket(
     const { userId, roomId } = payload
 
     socket.leave(roomId)
+    
+    rooms[roomId].users[userId].online = false
 
-    const users = rooms[roomId].users
-    delete users[userId]
-    rooms[roomId].users = users
-
-    removeRoom(roomId, users)
+    removeRoom(roomId, rooms[roomId].users)
 
     io.sockets.emit('rooms', getPublickRooms(rooms))
 
@@ -195,11 +193,11 @@ export default function handleSocket(
   }
 
   const removeRoom = (roomId: string, users: any) => {
-    //Удаление комнаты после таймаута
-    if (Object.keys(users).length === 0) {
+    //Удаление комнаты после таймаута если все юзеры оффлайн
+    if (filter(users, 'online').length === 0) {
       setTimeout((roomId: string) => {
         const users = rooms[roomId].users
-        if (Object.keys(users).length === 0) delete rooms[roomId]
+        if (filter(users, 'online').length === 0) delete rooms[roomId]
         io.sockets.emit('rooms', getPublickRooms(rooms))
       }, config.timeoutRemoveRoom, roomId)
     }
