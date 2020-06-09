@@ -42,7 +42,7 @@ describe('CallActions', () => {
 
   describe('init', () => {
 
-    it('dispatches init action when connected', async () => {
+    it.skip('dispatches init action when connected', async () => {
       const promise = callActions.init()
       socket.emit('connect', undefined,()=>{})
       await promise
@@ -58,7 +58,7 @@ describe('CallActions', () => {
       }])
     })
 
-    it('calls dispatches disconnect message on disconnect', async () => {
+    it.skip('calls dispatches disconnect message on disconnect', async () => {
       const promise = callActions.init()
       socket.emit('connect', undefined)
       socket.emit('disconnect', undefined)
