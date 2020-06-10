@@ -9,33 +9,56 @@ import { useParams } from 'react-router-dom'
 import socket from '../../socket'
 import { JOIN_ROOM_MODAL } from '../../constants'
 import { showModal } from '../../actions/ModalActions'
-import { setRoomNotExist } from '../../redux/reducers/rooms'
+import { setRoomError } from '../../redux/reducers/rooms'
+import { joinToRoom } from '../../redux/forms/joinRoomForm'
+
+const getDescription = (key: string): string => {
+  switch (key) {
+    case 'ROOM_NOT_EXIST':
+      return 'The room does not exist or has been abandoned by all participants.'
+    case 'USER_DUBLICATE':
+      return 'You are already connected to this room, please check other browser tabs.'
+    default:
+      return ''
+  }
+}
 
 export interface RoomProps { }
 
 export const Room: FunctionComponent<RoomProps> = () => {
-  const roomNotExist: any = useSelector((state: State) => state.rooms.roomNotExist)
+  const roomError = useSelector((state: State) => state.rooms.roomError)
   const [pending, setPending] = useState(true)
   const { roomId } = useParams()
+  const localUserId = useSelector((state: State) => state.rooms.localUserId)
 
   const dispatch = useDispatch()
 
   useEffect(() => {
-    socket.emit('checkRoom', { roomId: roomId }, ({ roomIsExist, privateRoom }: any): void => {
-      if (roomIsExist) showModal(JOIN_ROOM_MODAL, { roomId, privateRoom })
-      dispatch(setRoomNotExist(!roomIsExist))
-      setPending(false)
-    })
-  }, [])
+    if (localUserId) {
+      socket.emit('checkRoom', { roomId: roomId, userId: localUserId }, ({ error, privateRoom, userData, currentRoom }: any): void => {
+        if (error === 'ROOM_NOT_EXIST') dispatch(setRoomError(error))
+        if (error === 'USER_DUBLICATE') dispatch(setRoomError(error))
 
-  if (roomNotExist) {
+        if (error === 'USER_EXIST_IN_ROOM') {
+          joinToRoom(currentRoom, userData, roomId)
+        }
+
+        if (!error) {
+          showModal(JOIN_ROOM_MODAL, { roomId, privateRoom })
+        }
+        setPending(false)
+      })
+    }
+  }, [localUserId])
+
+  if (roomError) {
     return (<Container fluid>
       <Row>
         <Col>
           <h1 className="display-1  text-center">C-COMUNICATE</h1>
           {pending
             ? <h1 className="display-4  text-center">Connecting ...</h1>
-            : <h1 className="display-4  text-center">The room does not exist or has been abandoned by all participants.</h1>
+            : <h1 className="display-4  text-center">{getDescription(roomError)}</h1>
           }
         </Col>
       </Row>

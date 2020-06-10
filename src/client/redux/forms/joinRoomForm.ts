@@ -9,7 +9,7 @@ import { dial } from '../../actions/CallActions'
 import { ME } from '../../constants'
 import socket from '../../socket'
 import store from '../store'
-import { setRoomNotExist } from '../reducers/rooms'
+import { setRoomError } from '../reducers/rooms'
 import { SubmissionError } from 'redux-form'
 
 const JOIN_ROOM_FORM = 'joinRoomForm'
@@ -17,6 +17,26 @@ const JOIN_ROOM_FORM = 'joinRoomForm'
 interface JoinRoomFormValues {
   nickname: string
   password: string
+}
+
+export const joinToRoom=async (currentRoom:any,userData:any,roomId:string)=>{
+  const dispatch=store.dispatch
+  try {
+    await dispatch(getMediaStream({ audio: true, video: { 'facingMode': 'user' } }))
+  } catch (err) {
+    console.log('getMediaStream error ', err)
+  }
+
+  try {
+    dispatch(setNickname({
+      nickname: userData.nickname,
+      userId: ME,
+    }))
+    await dispatch(dial({ roomId: roomId, nickname: userData.nickname }))
+    hideModal(JOIN_ROOM_MODAL)
+  } catch (err) {
+    console.log('Error dialling ', err)
+  }
 }
 
 const handleSubmit = (values: JoinRoomFormValues, dispatch: Dispatch, props: Props) => {
@@ -63,7 +83,7 @@ export const checkRoomNickname = (nickname: any, roomId: any) => new Promise((re
       if (error) {
         if (error === 'ROOM_NOT_EXIST') {
           hideModal(JOIN_ROOM_MODAL)
-          store.dispatch(setRoomNotExist(true))
+          store.dispatch(setRoomError(error))
         }
       } else {
         resolve(nicknameFree)

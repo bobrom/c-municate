@@ -31,7 +31,6 @@ export default function handleSocket(
       ])
 
       Object.keys(rooms).map((roomId) => { //TODO почему то socket.rooms пустой, надо придумать как удалять юзеров не перебирая все румы
-        console.log('disconnect roomId', roomId)
 
         rooms[roomId].users[userId].online = false
 
@@ -63,10 +62,6 @@ export default function handleSocket(
     debug('ready: %s, room: %s', userId, room)
     // no need to leave rooms because there will be only one room for the
     // duration of the socket connection
-    await Promise.all([
-      stores.socketIdByUserId.set(userId, socket.id),
-      stores.userIdBySocketId.set(socket.id, userId),
-    ])
 
     if (!rooms[room]) {
       fn && fn({ error: 'ROOM_NOT_EXIST' })
@@ -78,13 +73,18 @@ export default function handleSocket(
       return
     }
 
+    await Promise.all([
+      stores.socketIdByUserId.set(userId, socket.id),
+      stores.userIdBySocketId.set(socket.id, userId),
+    ])
+
     socket.join(room)
 
     if (rooms[room].users[userId]) {
-      const joinTimeArray=rooms[room].users[userId].joinTime
+      const joinTimeArray = rooms[room].users[userId].joinTime
       joinTimeArray.push(new Date().getTime())
       rooms[room].users[userId] = { nickname, joinTime: joinTimeArray, online: true }
-    }else{
+    } else {
       rooms[room].users[userId] = { nickname, joinTime: [new Date().getTime()], online: true }
     }
     rooms[room].userCount = rooms[room].userCount + 1
@@ -109,7 +109,7 @@ export default function handleSocket(
     const { userId, roomId } = payload
 
     socket.leave(roomId)
-    
+
     rooms[roomId].users[userId].online = false
 
     removeRoom(roomId, rooms[roomId].users)
@@ -143,12 +143,28 @@ export default function handleSocket(
   })
 
   socket.on('checkRoom', (payload, fn?) => {
-    const { roomId } = payload
+    try {
+      const { roomId, userId } = payload
+      const currentRoom = rooms[roomId]
 
-    if (rooms[roomId]) {
-      fn({ privateRoom: rooms[roomId].privateRoom, roomIsExist: true })
-    } else {
-      fn({ roomIsExist: false })
+      if (!currentRoom) {
+        throw 'ROOM_NOT_EXIST'
+      }
+
+      const userData = currentRoom.users[userId]
+
+      if (userData && userData.online) {
+        throw 'USER_DUBLICATE'
+      }
+
+      if (userData && !userData.online) {
+        fn({ error: 'USER_EXIST_IN_ROOM', currentRoom: currentRoom, userData: userData })
+        return
+      }
+
+      fn({ privateRoom: currentRoom.privateRoom })
+    } catch (e) {
+      fn({ error: e })
     }
   })
 
@@ -207,9 +223,11 @@ export default function handleSocket(
     //Удаление комнаты после таймаута если все юзеры оффлайн
     if (filter(users, 'online').length === 0) {
       setTimeout((roomId: string) => {
-        const users = rooms[roomId].users
-        if (filter(users, 'online').length === 0) delete rooms[roomId]
-        io.sockets.emit('rooms', getPublickRooms(rooms))
+        if (rooms[roomId]) {
+          const users = rooms[roomId].users
+          if (filter(users, 'online').length === 0) delete rooms[roomId]
+          io.sockets.emit('rooms', getPublickRooms(rooms))
+        }
       }, config.timeoutRemoveRoom, roomId)
     }
   }

@@ -4,19 +4,20 @@ const ROOMS_SET = 'ROOMS_SET'
 const CURRENT_ROOM_SET = 'CURRENT_ROOM_SET'
 const ROOM_NOT_EXIST = 'ROOM_NOT_EXIST'
 const LOCAL_USER_ID_SET = 'LOCAL_USER_ID_SET'
+const ROOM_ERROR_SET = 'ROOM_ERROR_SET'
 
 export type Rooms = {
   localUserId: string | null
   rooms: any
   currentRoom: Room | null
-  roomNotExist: boolean
+  roomError: string|null
 }
 
 const defaultState: Rooms = {
   localUserId: null,
   rooms: {},
   currentRoom: null,
-  roomNotExist: false,
+  roomError: null,
 }
 
 export default function rooms(
@@ -34,10 +35,10 @@ export default function rooms(
         ...state,
         currentRoom: action.room,
       }
-    case ROOM_NOT_EXIST:
+    case ROOM_ERROR_SET:
       return {
         ...state,
-        roomNotExist: action.roomNotExist,
+        roomError: action.roomError,
       }
     case LOCAL_USER_ID_SET:
       return {
@@ -70,9 +71,9 @@ export function setLocalUserId(userId: string | null) {
   }
 }
 
-export function setRoomNotExist(roomNotExist: boolean) {
+export function setRoomError(roomError: string|null) {
   return {
-    type: ROOM_NOT_EXIST,
-    roomNotExist,
+    type: ROOM_ERROR_SET,
+    roomError,
   }
 }
