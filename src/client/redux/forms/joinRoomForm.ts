@@ -19,7 +19,7 @@ interface JoinRoomFormValues {
   password: string
 }
 
-export const joinToRoom=async (currentRoom:any,userData:any,roomId:string)=>{
+export const joinToRoom=async (currentRoom: any,userData: any,roomId: string)=>{
   const dispatch=store.dispatch
   try {
     await dispatch(getMediaStream({ audio: true, video: { 'facingMode': 'user' } }))
