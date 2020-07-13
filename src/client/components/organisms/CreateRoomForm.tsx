@@ -40,7 +40,7 @@ const CreateRoomFormComponent: FC<TProps> = (props: TProps) => {
         type="text"
         component={InputField}
         placeholder={'Enter room description'}
-        validate={[required({ message: 'Field is required' })]}
+        validate={[]}
       />
       {privateRoom &&
         <Field
