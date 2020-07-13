@@ -11,7 +11,7 @@ const InviteFriend = (props: any) => {
   const { show, handleHide } = props
   const currentRoom: any = useSelector((state: State) => state.rooms.currentRoom)
   const { password, privateRoom } = { ...currentRoom } as any
-  const roomAddress = `${document.location.host}${history.location.pathname}`
+  const roomAddress = `https://${document.location.host}${history.location.pathname}`
 
   return (
     <Modal
