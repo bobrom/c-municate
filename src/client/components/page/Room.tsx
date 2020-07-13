@@ -36,6 +36,7 @@ export const Room: FunctionComponent<RoomProps> = () => {
   useEffect(() => {
     if (localUserId) {
       socket.emit('checkRoom', { roomId: roomId, userId: localUserId }, ({ error, privateRoom, userData, currentRoom }: any): void => {
+        console.log('currentRoom',currentRoom)
         if (error === 'ROOM_NOT_EXIST') dispatch(setRoomError(error))
         if (error === 'USER_DUBLICATE') dispatch(setRoomError(error))
 
@@ -44,7 +45,7 @@ export const Room: FunctionComponent<RoomProps> = () => {
         }
 
         if (!error) {
-          showModal(JOIN_ROOM_MODAL, { roomId, privateRoom })
+          showModal(JOIN_ROOM_MODAL, { roomId, privateRoom, isOwner: currentRoom.owner===localUserId  })
         }
         setPending(false)
       })

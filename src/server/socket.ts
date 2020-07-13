@@ -162,7 +162,7 @@ export default function handleSocket(
         return
       }
 
-      fn({ privateRoom: currentRoom.privateRoom })
+      fn({ privateRoom: currentRoom.privateRoom, currentRoom: { owner: currentRoom.owner } })
     } catch (e) {
       fn({ error: e })
     }

@@ -17,6 +17,7 @@ export interface NewRoom {
   description: string
   privateRoom: boolean
   password: string
+  owner?: string
 }
 
 export interface Room extends  NewRoom {

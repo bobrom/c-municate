@@ -41,6 +41,10 @@ export const joinToRoom=async (currentRoom: any,userData: any,roomId: string)=>{
 
 const handleSubmit = (values: JoinRoomFormValues, dispatch: Dispatch, props: Props) => {
 
+  if (props.isOwner) {
+    return joinToRoom({}, {nickname: values.nickname}, props.roomId)
+  }
+
   return checkPassword(values.password, props.roomId)
     .then(async (error) => {
       console.log('handleSubmit props', props)

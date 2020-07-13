@@ -6,7 +6,7 @@ import { connectModal } from 'redux-modal'
 import { JOIN_ROOM_MODAL } from '../../constants'
 
 const JoinRoom = (props: any) => {
-  const { show, handleHide, roomId, privateRoom } = props
+  const { show, handleHide, roomId, privateRoom, isOwner } = props
 
   return (
     <Modal
@@ -30,6 +30,7 @@ const JoinRoom = (props: any) => {
               <JoinRoomForm
                 roomId={roomId}
                 privateRoom={privateRoom}
+                isOwner={isOwner}
               />
             </Col>
           </Row>

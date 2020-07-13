@@ -10,12 +10,13 @@ import { joinRoomForm, JoinRoomFormValues } from '../../redux/forms/joinRoomForm
 export type Props = {
   roomId: string
   privateRoom: boolean
+  isOwner: string
 }
 
 type TProps = Props & InjectedFormProps<JoinRoomFormValues, Props>
 
 const JoinRoomFormComponent: FC<TProps> = (props: TProps) => {
-  const { handleSubmit, invalid, submitting, privateRoom } = props
+  const { handleSubmit, invalid, submitting, privateRoom, isOwner } = props
 
   return (
     <Form>
@@ -27,7 +28,7 @@ const JoinRoomFormComponent: FC<TProps> = (props: TProps) => {
         placeholder={'Enter your name'}
         validate={[required({ message: 'Field is required' }), format({ with: /^[a-zA-Z0-9-_]+$/g, message: 'Invalid characters' })]}
       />
-      {privateRoom &&
+      {privateRoom && !isOwner &&
         <Field
           name="password"
           label={'Pin code'}
