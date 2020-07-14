@@ -94,7 +94,7 @@ export const dial = makeAction(
 export const createRoom = (room: NewRoom) => new Promise<void>((resolve, reject)=>{//TODO разобраться как организовать со статусами запросов через makeAction
   const state = store.getState()
 
-  const localUserId:string=state.rooms.localUserId;
+  const localUserId: string=state.rooms.localUserId
 
   socket.emit(SOCKET_EVENT_CREATE_ROOM, {...room, owner: localUserId}, (roomId: string) => {
     console.log('roomCreated', roomId)
